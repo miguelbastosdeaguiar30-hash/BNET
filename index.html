@@ -248,9 +248,13 @@ h3.cardt{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
 .incoming .row .btn{padding:15px 26px;border-radius:99px;font-size:16px}
 
 /* toasts */
-#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(94vw,480px);pointer-events:none}
-.toast{background:#241c52;color:#fff;font-weight:700;font-size:14.5px;line-height:1.45;padding:13px 18px;border-radius:15px;box-shadow:0 14px 34px rgba(0,0,0,.35);text-align:center;animation:tin .25s ease}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,430px);pointer-events:none}
+/* na chamada o aviso vai pro topo: nunca tampa os controles de baixo */
+body[data-view="call"] #toasts{top:calc(14px + env(safe-area-inset-top,0px));bottom:auto}
+.toast{pointer-events:auto;display:flex;align-items:flex-start;gap:8px;background:#241c52;color:#fff;font-weight:700;font-size:13.5px;line-height:1.4;padding:10px 8px 10px 15px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.35);text-align:left;animation:tin .25s ease;transition:opacity .3s ease;max-width:100%}
 .toast.err{background:#8f1d22}
+.toast .toast-x{flex:none;width:30px;height:30px;margin:-4px 0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:16px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.toast .toast-x:hover{background:rgba(255,255,255,.3)}
 @keyframes tin{from{opacity:0;transform:translateY(10px)}}
 .bottomnav{display:none}
 .hiddenfile{display:none}
@@ -598,10 +602,12 @@ h1,h2,h3,.sora,.brand,.bigcode,.invitecode,.codeinput input,.joinrow input,.rail
   .tile .fallback .nm{font-size:17px}
   .screenwrap{padding:0 12px 4px}
   .screenwrap video{max-height:46dvh}
-  .controls{gap:9px;padding:14px 8px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .ctl{width:57px;height:57px;font-size:10px}
-  .ctl svg{width:26px;height:26px}
-  .ctl.hang{width:88px}
+  /* controles da chamada sempre numa fileira só, todos visíveis e tocáveis */
+  .controls{flex-wrap:nowrap;gap:7px;padding:12px 10px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .ctl{flex:1 1 0;min-width:0;width:auto;max-width:58px;height:56px;font-size:9.5px;border-radius:99px}
+  .ctl span{white-space:nowrap}
+  .ctl svg{width:24px;height:24px;flex:none}
+  .ctl.hang{flex:1.5 1 0;width:auto;max-width:96px}
   #callStarters{flex-direction:column;align-items:stretch}
   #callStarters .btn{min-height:56px;font-size:16.5px}
 
@@ -648,7 +654,9 @@ h1,h2,h3,.sora,.brand,.bigcode,.invitecode,.codeinput input,.joinrow input,.rail
   .welcome .artside h2{font-size:23px}
   .welcome .artside ul{gap:10px;font-size:15px}
   #toasts{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  body[data-view="grupo"] #toasts,body[data-view="call"] #toasts{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body[data-view="grupo"] #toasts{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* chamada no celular: aviso pequeno no topo, embaixo do cabeçalho — controles livres */
+  body[data-view="call"] #toasts{top:calc(66px + env(safe-area-inset-top,0px));bottom:auto}
 }
 /* celular deitado: voz em grade larga, controles menores, login sem rolagem infinita */
 @media (max-width:950px) and (max-height:500px){
@@ -1290,10 +1298,20 @@ let editingGroupId = null, groupDraft = { emoji:"🎮", color:COLORS[0], photo:"
 let groupMsgImage = "", confirmCb = null, presenceTimer = null, deafened = false;
 
 function toast(msg, err){
+  const box = $("#toasts");
+  /* no máximo 2 avisos por vez: nunca vira um blocão tampando a tela */
+  while(box.children.length >= 2) box.firstChild.remove();
   const t = document.createElement("div");
-  t.className = "toast" + (err ? " err" : ""); t.textContent = msg;
-  $("#toasts").appendChild(t);
-  setTimeout(()=>{ t.style.opacity="0"; setTimeout(()=>t.remove(),300); }, err ? 5600 : 3800);
+  t.className = "toast" + (err ? " err" : "");
+  const txt = document.createElement("span"); txt.textContent = msg;
+  const x = document.createElement("button");
+  x.type = "button"; x.className = "toast-x"; x.textContent = "×";
+  x.setAttribute("aria-label", "Fechar aviso");
+  const dismiss = ()=>{ t.style.opacity = "0"; setTimeout(()=>t.remove(), 300); };
+  x.onclick = dismiss;
+  t.appendChild(txt); t.appendChild(x);
+  box.appendChild(t);
+  setTimeout(dismiss, err ? 4500 : 3400);
 }
 function beep(freq, dur){
   try{
@@ -2663,7 +2681,7 @@ if(speakerBtn) speakerBtn.onclick = async ()=>{
   const canSink = typeof HTMLMediaElement !== "undefined" && "setSinkId" in HTMLMediaElement.prototype;
   const outs = canSink ? await listAudioOutputs() : [];
   if(!canSink || outs.length < 2){
-    toast("Este navegador não deixa a BNET trocar a saída de som por aqui. No celular, o viva-voz funciona no app Android da BNET; no PC, troca a saída nas configurações de som do sistema.", true);
+    toast("Este navegador não deixa trocar a saída de som aqui. No celular, usa o app Android da BNET; no PC, troca nas configurações de som.", true);
     return;
   }
   if(isMobile()){
