@@ -868,7 +868,7 @@ body[data-view="dm"] .bottomnav{display:none!important}
         </div>
         <div class="settings-sec">
           <h3>🎛️ Câmera, microfone e saída de áudio</h3>
-          <p class="note" style="margin:0 0 12px">Escolhe qual aparelho a BNET usa — vale na hora, mesmo no meio da chamada, e a escolha fica salva na sua conta. No PC dá pra trocar fone, caixa de som, webcam e microfone aqui.</p>
+          <p class="note" style="margin:0 0 12px">Escolhe qual aparelho a BNET usa — vale na hora, mesmo no meio da chamada, e a escolha fica salva neste aparelho (PC e celular têm escolhas separadas). No PC dá pra trocar fone, caixa de som, webcam e microfone aqui.</p>
           <div class="devgrid">
             <div class="field"><label for="setCam">📷 Câmera</label><select id="setCam"></select></div>
             <div class="field"><label for="setMic">🎙️ Microfone</label><select id="setMic"></select></div>
@@ -1069,7 +1069,7 @@ body[data-view="dm"] .bottomnav{display:none!important}
         <div class="callstatus" id="callStatus" role="status"></div>
         <button class="btn coral" id="unmuteAll" type="button" style="display:none;margin:10px auto 0">🔊 Tocar pra ouvir e ver a chamada</button>
         <div class="tiles" id="tiles"></div>
-        <div id="remoteAudioBox" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
+        <div id="remoteAudioBox" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:.01;pointer-events:none;overflow:hidden"></div>
         <div id="audioOutMenu" class="aoutmenu" style="display:none"></div>
         <div id="deviceMenu" class="devmenu">
           <div class="aout-title" style="color:#fff">🎛️ Aparelhos da chamada</div>
@@ -1078,7 +1078,7 @@ body[data-view="dm"] .bottomnav{display:none!important}
             <div class="field"><label for="callMic">🎙️ Microfone</label><select id="callMic"></select></div>
             <div class="field" style="grid-column:1/-1"><label for="callOut">🔊 Saída de áudio</label><select id="callOut"></select></div>
           </div>
-          <p class="note" style="color:rgba(255,255,255,.75);margin:10px 0 0">Troca na hora, sem sair da chamada. A escolha fica salva.</p>
+          <p class="note" style="color:rgba(255,255,255,.75);margin:10px 0 0">Troca na hora, sem sair da chamada. A escolha fica salva neste aparelho.</p>
         </div>
         <div class="controls" id="callControls" style="display:none">
           <button class="ctl" id="ctlMute" type="button"></button>
@@ -1470,10 +1470,37 @@ let currentGroupId = "", groupMessages = [], unsubGroupMsgs = null, groupMsgsLoa
 let editingGroupId = null, groupDraft = { emoji:"🎮", color:COLORS[0], photo:"" };
 let groupMsgImage = "", confirmCb = null, presenceTimer = null, deafened = false;
 /* ================= aparelhos (câmera/mic/saída) + notificações =================
-   Escolha salva na conta (users/{uid}.devicePrefs) pra valer no PC e no
-   celular; aparelho que não existe neste dispositivo cai pro padrão. */
+   Câmera/mic/saída são escolha DESTE aparelho e ficam salvas só aqui
+   (localStorage): id de aparelho é diferente no PC e no celular, e a
+   escolha compartilhada na conta fazia o PC tentar tocar a voz do
+   celular numa saída que só existe no celular -- o contorno verde
+   acendia (a voz chegava) mas não saía som nenhum. Na conta
+   (users/{uid}.devicePrefs) ficam só as notificações. */
 let devicePrefs = { micId:"", camId:"", outId:"", notif:{ enabled:true, sound:true, messages:true, calls:true, groups:true } };
 let deviceList = { audioinput:[], videoinput:[], audiooutput:[] };
+let localPrefsUid = "";
+function localDeviceKey(uid){ return "bnet-devices:" + (uid || "este-aparelho"); }
+function readLocalDeviceIds(uid){
+  try{
+    const raw = localStorage.getItem(localDeviceKey(uid));
+    if(!raw) return null;
+    const d = JSON.parse(raw);
+    if(!d || typeof d !== "object") return null;
+    return { micId:cleanStr(d.micId,200), camId:cleanStr(d.camId,200), outId:cleanStr(d.outId,200) };
+  }catch(e){ return null; }
+}
+function loadLocalDeviceIds(uid){
+  const ids = readLocalDeviceIds(uid) || (uid ? readLocalDeviceIds("") : null) || { micId:"", camId:"", outId:"" };
+  devicePrefs.micId = ids.micId; devicePrefs.camId = ids.camId; devicePrefs.outId = ids.outId;
+  audioOutId = devicePrefs.outId || "";
+}
+function saveLocalDeviceIds(){
+  try{
+    localStorage.setItem(localDeviceKey(localPrefsUid),
+      JSON.stringify({ micId:devicePrefs.micId, camId:devicePrefs.camId, outId:devicePrefs.outId }));
+  }catch(e){ /* sem localStorage: a escolha vale nesta sessão */ }
+}
+loadLocalDeviceIds("");
 let settingsStream = null, micMeterRAF = 0, micAnalyser = null, savePrefsTimer = null;
 /* Audio remoto mora em <audio> proprio por pessoa (nunca no <video> do
    tile, que nasce mudo, some com display:none e e recriado a cada render
@@ -1488,19 +1515,27 @@ function sanitizeDevicePrefs(d){
     notif:{ enabled:n.enabled!==false, sound:n.sound!==false, messages:n.messages!==false, calls:n.calls!==false, groups:n.groups!==false } };
 }
 function applyDevicePrefs(d){
-  devicePrefs = sanitizeDevicePrefs(d);
-  audioOutId = devicePrefs.outId || "";
-  /* a escolha salva na conta pode ser de OUTRO aparelho (PC x celular):
-     so vale se esse id existir aqui; senao fica no padrao audivel */
-  refreshDeviceList().then(()=>{ remoteAudioEls.forEach(applySinkTo); const sv=$("#screenVideo"); if(sv) applySinkTo(sv); });
+  const cloud = sanitizeDevicePrefs(d);
+  devicePrefs.notif = cloud.notif;
+  /* ids de aparelho NUNCA vêm da conta: são deste aparelho. Se a conta
+     ainda guarda ids antigos (versão que compartilhava PC x celular),
+     limpa lá pra eles pararem de circular entre os aparelhos. */
+  if(typeof fbUser !== "undefined" && fbUser && fbUser.uid) localPrefsUid = fbUser.uid;
+  loadLocalDeviceIds(localPrefsUid);
+  refreshDeviceList().then(()=>{ remoteAudioEls.forEach(el=> applySinkTo(el, true)); const sv=$("#screenVideo"); if(sv) applySinkTo(sv, true); });
   refreshDeviceSelects(); renderNotifSettings();
+  if(cloud.micId || cloud.camId || cloud.outId) saveDevicePrefs();
 }
 function saveDevicePrefs(){
+  saveLocalDeviceIds();
   clearTimeout(savePrefsTimer);
   savePrefsTimer = setTimeout(()=>{
     if(typeof fbUser !== "undefined" && fbUser && typeof FB !== "undefined" && FB && typeof fbDb !== "undefined" && fbDb){
-      FB.setDoc(FB.doc(fbDb, "users", fbUser.uid), { devicePrefs }, { merge:true })
-        .catch(e=> console.warn("Salvar aparelhos/notificações (regras publicadas?)", e));
+      /* na conta só notificações; ids vazios apagam a escolha antiga
+         compartilhada que envenenava o outro aparelho */
+      const cloudPrefs = { micId:"", camId:"", outId:"", notif:devicePrefs.notif };
+      FB.setDoc(FB.doc(fbDb, "users", fbUser.uid), { devicePrefs:cloudPrefs }, { merge:true })
+        .catch(e=> console.warn("Salvar notificações (regras publicadas?)", e));
     }
   }, 400);
 }
@@ -1521,18 +1556,48 @@ async function refreshDeviceList(){
     const ds = await navigator.mediaDevices.enumerateDevices();
     deviceList = { audioinput:ds.filter(d=>d.kind==="audioinput"), videoinput:ds.filter(d=>d.kind==="videoinput"), audiooutput:ds.filter(d=>d.kind==="audiooutput") };
   }catch(e){ console.warn("enumerateDevices", e); }
+  pruneMissingDevicePrefs();
+  /* botão viva-voz reflete a saída salva neste aparelho (fone/ouvido =
+     desligado); no app Android quem manda é a ponte nativa */
+  const outDev = deviceList.audiooutput.find(d=> d.deviceId && d.deviceId === devicePrefs.outId);
+  if(outDev && outDev.label && !androidSpeakerBridge())
+    speakerOn = !/earpiece|ouvido|headset|fone|headphone/i.test(outDev.label);
   refreshDeviceSelects();
-  remoteAudioEls.forEach(applySinkTo);
-  const sv = $("#screenVideo"); if(sv && sv.srcObject && !sharingScreen) applySinkTo(sv);
+  remoteAudioEls.forEach(el=> applySinkTo(el, true));
+  const sv = $("#screenVideo"); if(sv && sv.srcObject && !sharingScreen) applySinkTo(sv, true);
   return deviceList;
+}
+/* Escolha salva que não existe NESTE aparelho (fone desplugado, ou id
+   vindo de outro aparelho numa versão antiga) é apagada e cai pro
+   padrão do sistema -- nunca fica apontando pro vazio. Só poda com a
+   lista "de verdade" (com nomes = permissão já concedida); antes da
+   permissão o navegador esconde ids/nomes e a lista não prova nada. */
+function pruneMissingDevicePrefs(){
+  let changed = false, outPruned = false;
+  const prune = (list, key)=>{
+    if(!devicePrefs[key]) return;
+    if(!list.some(d=> d.deviceId && d.label)) return;
+    if(list.some(d=> d.deviceId === devicePrefs[key])) return;
+    devicePrefs[key] = ""; changed = true;
+    if(key === "outId") outPruned = true;
+  };
+  prune(deviceList.audioinput, "micId");
+  prune(deviceList.videoinput, "camId");
+  prune(deviceList.audiooutput, "outId");
+  if(changed){
+    audioOutId = devicePrefs.outId || "";
+    saveLocalDeviceIds();
+    if(outPruned && inCall)
+      toast("A saída de áudio salva não existe neste aparelho — voltei pro padrão do sistema pra você ouvir a chamada. 🔊", true);
+  }
 }
 function deviceOptions(list, current, kindLabel){
   let html = '<option value="">Padrão do sistema</option>';
   list.forEach((d,i)=>{
     html += '<option value="'+esc(d.deviceId)+'"'+(d.deviceId===current?" selected":"")+'>'+esc(d.label || (kindLabel+" "+(i+1)))+'</option>';
   });
-  if(current && !list.some(d=>d.deviceId===current))
-    html += '<option value="'+esc(current)+'" selected>Aparelho salvo (não achei neste dispositivo)</option>';
+  /* aparelho salvo que não está nesta lista NÃO vira opção selecionável:
+     o seletor mostra "Padrão do sistema", que é pra onde o som vai */
   return html;
 }
 function refreshDeviceSelects(){
@@ -1600,10 +1665,10 @@ async function switchCam(deviceId){
 }
 function switchOutput(deviceId){
   devicePrefs.outId = deviceId || ""; saveDevicePrefs();
-  setAudioOutput(devicePrefs.outId, "");
-  speakerOn = true;
-  refreshDeviceSelects(); updateCallUI();
   const d = deviceList.audiooutput.find(x=>x.deviceId===deviceId);
+  setAudioOutput(devicePrefs.outId, d ? d.label : "");
+  speakerOn = !(d && /earpiece|ouvido|headset|fone|headphone/i.test(d.label || ""));
+  refreshDeviceSelects(); updateCallUI();
   toast("Saída de áudio: " + (d && d.label ? d.label : "padrão do sistema") + " 🔊");
   if(deviceId && !(typeof HTMLMediaElement!=="undefined" && "setSinkId" in HTMLMediaElement.prototype))
     toast("Este navegador não deixa trocar a saída por aqui — no PC usa Chrome/Edge, ou troca nas configurações de som do sistema.", true);
@@ -1655,8 +1720,9 @@ function testOutputSound(){
     const a = new Audio(URL.createObjectURL(wav));
     a.volume = 1;
     const tocar = ()=> a.play().then(()=> toast("Tocando o teste na saída escolhida 🔊")).catch(()=> toast("Não consegui tocar o teste neste navegador.", true));
-    if(devicePrefs.outId && typeof a.setSinkId === "function" && sinkIdValid(devicePrefs.outId))
-      a.setSinkId(devicePrefs.outId).then(tocar).catch(()=>{ a.setSinkId("").catch(()=>{}); tocar(); });
+    const want = desiredSinkId();
+    if(want && typeof a.setSinkId === "function")
+      a.setSinkId(want).then(tocar).catch(()=>{ a.setSinkId("").catch(()=>{}); tocar(); });
     else tocar();
   }catch(e){ beep(880,.3); }
 }
@@ -2787,6 +2853,7 @@ async function getMedia(video){
       try{
         localStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:videoConstraints() });
         camOn = true;
+        refreshDeviceList().catch(()=>{}); /* com permissão, ids/nomes reais: valida a saída salva aqui */
         return localStream;
       }catch(e){
         /* câmera negada/sem câmera não impede entrar só com voz */
@@ -2802,6 +2869,7 @@ async function getMedia(video){
     if(d && !localStream.getVideoTracks().length) localStream.addTrack(d);
     const at = localStream.getAudioTracks()[0];
     if(at) at.enabled = true; /* entra na chamada com o mic ligado */
+    refreshDeviceList().catch(()=>{}); /* com permissão, ids/nomes reais: valida a saída salva aqui */
     return localStream;
   }
   if(video && !camOn) await setCamera(true);
@@ -3038,7 +3106,7 @@ function endCall(silent){
    era recriado a cada render -- resultado: ninguém ouvia ninguém.
    Se o navegador bloquear o autoplay com som, aparece o botão
    "tocar pra ouvir" e qualquer toque na tela destrava. */
-function ensureRemoteAudio(pid, stream){
+function ensureRemoteAudio(pid, stream, forceDefault){
   const track = stream && stream.getAudioTracks()[0];
   if(!track){ removeRemoteAudio(pid); return null; }
   let el = remoteAudioEls.get(pid);
@@ -3050,8 +3118,12 @@ function ensureRemoteAudio(pid, stream){
     if(box) box.appendChild(el); else document.body.appendChild(el);
     remoteAudioEls.set(pid, el);
   }
+  if(forceDefault) el._bnetForceDefault = true;
   if(el._bnetTrack !== track){
     el._bnetTrack = track;
+    el._bnetBlocked = false;
+    el._bnetSinkFallbackTried = false;
+    el._bnetBadTicks = 0; el._bnetStallTicks = 0; el._bnetLastTime = -1;
     el.srcObject = new MediaStream([track]);
   }
   el.volume = 1;
@@ -3066,7 +3138,46 @@ function playRemoteAudio(el){
   el.volume = 1;
   el.muted = !!deafened;
   const p = el.play();
-  if(p && p.catch) p.catch(()=>{ el._bnetBlocked = true; showUnmuteBtn(); });
+  if(p && p.catch) p.catch(()=>{
+    /* tocar falhou com saída personalizada: tenta na padrão antes de
+       desistir e pedir toque (saída errada/muda é a causa clássica) */
+    if(typeof el.setSinkId === "function" && normSink(el.sinkId) && !el._bnetSinkFallbackTried){
+      el._bnetSinkFallbackTried = true;
+      el._bnetForceDefault = true;
+      applySinkTo(el, true);
+      setTimeout(()=>{ if(el.srcObject && el.paused) playRemoteAudio(el); }, 400);
+      return;
+    }
+    el._bnetBlocked = true; showUnmuteBtn();
+  });
+}
+/* Autorrecuperação: a voz do amigo CHEGA (nível no detector/contorno
+   verde) mas o elemento está pausado, mutado, bloqueado, preso numa
+   saída que não é a desejada ou com o tempo congelado. Recria o
+   elemento do zero, desmutado e na saída padrão do sistema. */
+let audioRecoverToasted = false;
+function recoverRemoteAudio(pid){
+  const stream = remoteStreams.get(pid);
+  if(!stream || !stream.getAudioTracks().length) return;
+  const old = remoteAudioEls.get(pid);
+  if(old && Date.now() - (old._bnetRecoveredAt || 0) < 15000) return;
+  if(old){
+    try{ old.pause(); }catch(e){}
+    old.srcObject = null; old._bnetTrack = null;
+    if(old.parentNode) old.parentNode.removeChild(old);
+    remoteAudioEls.delete(pid);
+  }
+  const el = ensureRemoteAudio(pid, stream, true);
+  if(el){
+    el._bnetRecoveredAt = Date.now();
+    el._bnetBlocked = false;
+    el.volume = 1; el.muted = !!deafened;
+    playRemoteAudio(el);
+  }
+  if(!audioRecoverToasted){
+    audioRecoverToasted = true;
+    toast("O som de um amigo travou aqui — recriei o canal de áudio na saída padrão. 🔊");
+  }
 }
 function removeRemoteAudio(pid){
   const el = remoteAudioEls.get(pid);
@@ -3080,6 +3191,7 @@ function removeRemoteAudio(pid){
 }
 function clearRemoteAudio(){
   [...remoteAudioEls.keys()].forEach(removeRemoteAudio);
+  audioRecoverToasted = false;
   dropAnalyser("self");
   const b = $("#unmuteAll"); if(b) b.style.display = "none";
 }
@@ -3102,24 +3214,46 @@ function unlockAudio(){
 document.addEventListener("pointerdown", unlockAudio, { passive:true });
 document.addEventListener("keydown", unlockAudio);
 /* vigia: se algo pausar/mutar o áudio remoto no meio da chamada
-   (render, troca de saída, autoplay), volta a tocar sozinho */
+   (render, troca de saída, autoplay), volta a tocar sozinho. E cruza
+   com o detector de fala: se a voz do amigo tem nível (contorno verde
+   aceso) mas o elemento está pausado/mutado/bloqueado, numa saída que
+   não é a desejada ou com o tempo de reprodução congelado, é som
+   chegando e não saindo -- autorrecupera recriando o elemento na
+   saída padrão. */
 function startAudioWatchdog(){
   if(audioWatchdog) return;
   audioWatchdog = setInterval(()=>{
     if(!inCall && !remoteAudioEls.size){ clearInterval(audioWatchdog); audioWatchdog = null; return; }
-    remoteAudioEls.forEach(el=>{
-      if(!el.srcObject || el._bnetBlocked) return;
+    remoteAudioEls.forEach((el, pid)=>{
+      if(!el.srcObject) return;
       el.volume = 1;
       if(el.muted && !deafened) el.muted = false;
-      if(el.paused){ const p = el.play(); if(p && p.catch) p.catch(()=>{ el._bnetBlocked = true; showUnmuteBtn(); }); }
+      const want = el._bnetForceDefault ? "" : desiredSinkId();
+      const sinkWrong = typeof el.setSinkId === "function" && normSink(el.sinkId) !== want;
+      if(sinkWrong) applySinkTo(el, true);
+      if(el.paused && !el._bnetBlocked) playRemoteAudio(el);
+      const a = speakAnalysers.get(pid);
+      const voiceArriving = !!(a && a.level > .016 && Date.now() < a.until + 600);
+      if(!voiceArriving || deafened){ el._bnetBadTicks = 0; el._bnetStallTicks = 0; el._bnetLastTime = el.currentTime; return; }
+      const stalled = !el.paused && el._bnetLastTime >= 0 && Math.abs(el.currentTime - el._bnetLastTime) < .05;
+      el._bnetStallTicks = stalled ? (el._bnetStallTicks || 0) + 1 : 0;
+      el._bnetLastTime = el.currentTime;
+      const inaudible = el.paused || el.muted || el.volume < .5 || el._bnetBlocked || sinkWrong || el._bnetStallTicks >= 2;
+      el._bnetBadTicks = inaudible ? (el._bnetBadTicks || 0) + 1 : 0;
+      if(el._bnetBadTicks >= 2){
+        el._bnetBadTicks = 0; el._bnetStallTicks = 0;
+        recoverRemoteAudio(pid);
+      }
     });
     const sv = $("#screenVideo");
     if(sv && sv.srcObject && !sharingScreen && !sv._bnetBlocked){
       sv.volume = 1;
       if(sv.muted && !deafened) sv.muted = false;
+      if(typeof sv.setSinkId === "function" && normSink(sv.sinkId) !== (sv._bnetForceDefault ? "" : desiredSinkId()))
+        applySinkTo(sv, true);
       if(sv.paused){ const p = sv.play(); if(p && p.catch) p.catch(()=>{}); }
     }
-  }, 2500);
+  }, 2000);
 }
 /* ---- contorno verde em quem está falando ----
    Nível de áudio local e de cada remoto via AnalyserNode (sem conectar
@@ -3382,53 +3516,84 @@ async function applySpeakerphone(){
     try{ await bridge.setSpeakerphone({ on: speakerOn }); return true; }
     catch(e){ console.warn("Viva-voz Android", e); return false; }
   }
-  remoteAudioEls.forEach(applySinkTo);
-  const sv = $("#screenVideo"); if(sv) applySinkTo(sv);
-  return !!audioOutId;
+  remoteAudioEls.forEach(el=> applySinkTo(el, true));
+  const sv = $("#screenVideo"); if(sv) applySinkTo(sv, true);
+  return !!desiredSinkId();
 }
 async function restoreSpeakerphone(){
   const bridge = androidSpeakerBridge();
   if(bridge){ try{ await bridge.setSpeakerphone({ on:false, restore:true }); }catch(e){} }
 }
-/* A saída salva na conta pode ser de outro aparelho (escolheu no PC,
-   abriu no celular): id que não existe aqui NÃO é aplicado -- fica no
-   padrão do sistema, que é audível. Se o setSinkId falhar mesmo assim,
-   volta pro padrão e avisa uma vez, em vez de tocar no vazio. */
+/* Saída só é aplicada se o id EXISTE neste aparelho, confirmado na
+   lista de saídas daqui. Lista vazia/sem ids (antes da permissão) não
+   prova nada: fica no padrão do sistema, que é audível, até a lista
+   de verdade chegar -- era o contrário antes ("sem lista, tenta"),
+   e o PC acabava tocando a voz do celular numa saída do celular.
+   "default" é o padrão do sistema: normaliza pra "". */
 function sinkIdValid(id){
-  if(!id) return false;
-  const real = (deviceList.audiooutput || []).filter(d=> d.deviceId);
-  if(!real.length) return true; /* lista ainda sem ids (antes da permissão): tenta, com fallback no erro */
-  return real.some(d=> d.deviceId === id);
+  if(!id || id === "default") return false;
+  return (deviceList.audiooutput || []).some(d=> d.deviceId && d.deviceId === id);
 }
-function applySinkTo(el){
+function desiredSinkId(){
+  return sinkIdValid(audioOutId) ? audioOutId : "";
+}
+function normSink(id){ return (!id || id === "default") ? "" : id; }
+function applySinkTo(el, force){
   if(!el || typeof el.setSinkId !== "function") return;
-  const want = sinkIdValid(audioOutId) ? audioOutId : "";
-  if(el._bnetSink === want) return;
+  const want = el._bnetForceDefault ? "" : desiredSinkId();
+  if(!force && el._bnetSink === want && normSink(el.sinkId) === want) return;
   el._bnetSink = want;
-  el.setSinkId(want).catch(()=>{
-    el._bnetSink = "";
-    if(want){
-      el.setSinkId("").catch(()=>{});
-      if(!sinkWarned){
-        sinkWarned = true;
-        toast("A saída de áudio salva não funcionou neste aparelho — voltei pro padrão do sistema pra você ouvir a chamada. 🔊", true);
+  /* setSinkId é assíncrono: sem serializar, um pedido antigo (saída de
+     outro aparelho) podia terminar DEPOIS do pedido certo e deixar o
+     elemento tocando no vazio com o cache dizendo que estava certo.
+     A fila + número de sequência garantem que o último pedido vence. */
+  const seq = (el._bnetSinkSeq = (el._bnetSinkSeq || 0) + 1);
+  const run = async ()=>{
+    if(seq !== el._bnetSinkSeq) return;
+    try{
+      await el.setSinkId(want);
+    }catch(e){
+      if(seq !== el._bnetSinkSeq) return;
+      el._bnetSink = "";
+      try{ await el.setSinkId(""); }catch(e2){}
+      if(want){
+        /* saída escolhida falhou aqui: apaga a escolha e fica no
+           padrão, em vez de tentar a mesma saída muda toda chamada */
+        if(audioOutId === want){
+          audioOutId = ""; devicePrefs.outId = "";
+          saveLocalDeviceIds(); refreshDeviceSelects();
+        }
+        if(!sinkWarned){
+          sinkWarned = true;
+          toast("A saída de áudio escolhida não funcionou neste aparelho — voltei pro padrão do sistema pra você ouvir a chamada. 🔊", true);
+        }
       }
     }
-  });
+    if(seq === el._bnetSinkSeq && el.srcObject && el.paused && !el._bnetBlocked){
+      const p = el.play(); if(p && p.catch) p.catch(()=>{});
+    }
+  };
+  el._bnetSinkChain = (el._bnetSinkChain || Promise.resolve()).then(run, run);
 }
 async function listAudioOutputs(){
   if(!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return [];
   try{
     const ds = await navigator.mediaDevices.enumerateDevices();
-    return ds.filter(d=> d.kind === "audiooutput");
+    const outs = ds.filter(d=> d.kind === "audiooutput");
+    if(outs.length) deviceList.audiooutput = outs;
+    return outs;
   }catch(e){ return []; }
 }
 function setAudioOutput(deviceId, label){
-  audioOutId = deviceId; audioOutLabel = label || "";
+  audioOutId = deviceId || ""; audioOutLabel = label || "";
   sinkWarned = false;
-  if(devicePrefs.outId !== (deviceId || "")){ devicePrefs.outId = deviceId || ""; saveDevicePrefs(); refreshDeviceSelects(); }
-  remoteAudioEls.forEach(applySinkTo);
-  const sv = $("#screenVideo"); if(sv) applySinkTo(sv);
+  /* escolha feita aqui, a partir da lista deste aparelho: registra na
+     lista pra validação reconhecer o id na hora */
+  if(audioOutId && audioOutId !== "default" && !deviceList.audiooutput.some(d=> d.deviceId === audioOutId))
+    deviceList.audiooutput.push({ deviceId:audioOutId, kind:"audiooutput", label:audioOutLabel, groupId:"" });
+  if(devicePrefs.outId !== audioOutId){ devicePrefs.outId = audioOutId; saveDevicePrefs(); refreshDeviceSelects(); }
+  remoteAudioEls.forEach(el=>{ el._bnetForceDefault = false; el._bnetSinkFallbackTried = false; applySinkTo(el, true); });
+  const sv = $("#screenVideo"); if(sv){ sv._bnetForceDefault = false; applySinkTo(sv, true); }
 }
 function toggleAudioOutMenu(outs){
   const menu = $("#audioOutMenu");
@@ -3852,6 +4017,7 @@ async function onFbUser(user){
   fbUser = user;
   if(user) lastFbUid = user.uid;
   if(!user){
+    localPrefsUid = ""; loadLocalDeviceIds(""); refreshDeviceSelects();
     stopCloudListeners();
     clearGroupsState();
     clearFriendsDmState();
