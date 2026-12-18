@@ -772,6 +772,17 @@ body{background:var(--mainbg)}
 .devmenu.on{display:block}
 .devmenu .field label{color:#fff}
 .devmenu .field select{background:#1e1f22;border-color:#3f4147;color:#fff}
+.diagrow{display:flex;justify-content:center;padding:0 16px 4px}
+.diagbtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:8px 16px;font-weight:800;font-size:13px;min-height:38px;cursor:pointer}
+.diagbtn:hover{background:rgba(255,255,255,.2)}
+.diagpanel{margin:0 auto 12px;width:min(640px,calc(100% - 24px));background:#1e1f22;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px;font-size:13.5px;line-height:1.6;text-align:left;overflow-wrap:anywhere}
+.diagpanel .dhead{font-weight:900;font-size:15px;margin-bottom:6px}
+.diagpanel .dname{font-weight:900;margin-top:10px}
+.diagpanel .ok{color:#57f287;font-weight:900}
+.diagpanel .bad{color:#ff8a80;font-weight:900}
+.diagpanel .warn{color:#fee75c;font-weight:900}
+.diagpanel .dhint{opacity:.75;font-weight:700;margin-top:10px}
+.diagpanel .btn{margin-top:10px}
 .dmrow{width:100%;background:transparent;text-align:left;color:var(--ink)}
 .side .dmrow{color:var(--side-ink);border-bottom-color:rgba(255,255,255,.12)}
 .side .dmrow .st{color:rgba(239,234,255,.72)}
@@ -1080,6 +1091,11 @@ body[data-view="dm"] .bottomnav{display:none!important}
           </div>
           <p class="note" style="color:rgba(255,255,255,.75);margin:10px 0 0">Troca na hora, sem sair da chamada. A escolha fica salva neste aparelho.</p>
         </div>
+        <div id="diagPanel" class="diagpanel" style="display:none" role="status" aria-label="Diagnóstico do áudio da chamada">
+          <div id="diagBody">🩺 Medindo o áudio… fala por uns 5 segundos.</div>
+          <button class="btn ghost small" id="diagCopy" type="button">📋 Copiar diagnóstico</button>
+        </div>
+        <div class="diagrow"><button class="diagbtn" id="ctlDiag" type="button" style="display:none" aria-expanded="false">🩺 Diagnóstico do áudio</button></div>
         <div class="controls" id="callControls" style="display:none">
           <button class="ctl" id="ctlMute" type="button"></button>
           <button class="ctl" id="ctlCam" type="button"></button>
@@ -1508,6 +1524,15 @@ let settingsStream = null, micMeterRAF = 0, micAnalyser = null, savePrefsTimer =
 let remoteAudioEls = new Map();   // peerId -> <audio> da voz remota
 let speakAnalysers = new Map();   // "self"|peerId -> detector de fala
 let speakTimer = null, audioWatchdog = null, sinkWarned = false;
+/* diagnóstico + autorrecuperação do ENVIO de áudio: mic capturando
+   (contorno verde local) mas a voz não chegando no outro aparelho é
+   sender com trilha morta/muda ou sem trilha. O vigia confere o
+   sender de cada chamada, mede bytes/energia enviados (getStats) e,
+   se estou falando mas só sai silêncio, religa o microfone do zero. */
+let diagTimer = null, diagOpen = false, diagPrev = new Map(), diagText = "";
+let silentTicksByPid = new Map(), lastMicHealAt = 0, micHealCount = 0;
+let reacquiringMic = null, micMuteTimer = null, selfAnalyserOff = false, micFixAttemptAt = 0;
+let settingsBorrowed = false;
 function sanitizeDevicePrefs(d){
   d = (d && typeof d === "object") ? d : {};
   const n = (d.notif && typeof d.notif === "object") ? d.notif : {};
@@ -1613,18 +1638,105 @@ function refreshDeviceSelects(){
       : "Toca em “Testar aparelhos” pra ver sua câmera, o nível do microfone e os nomes certos dos aparelhos (o navegador só mostra os nomes depois da permissão).";
   }
 }
+/* Sender certo pelo transceiver: a trilha de RECEBIMENTO diz de que
+   tipo é cada m-line, mesmo se o sender estiver sem trilha (null) ou
+   com trilha trocada. Procurar só por sender.track.kind podia pegar
+   o sender errado e deixar o áudio sem dono. */
+function senderForKind(pc, kind){
+  if(!pc) return null;
+  try{
+    const trs = pc.getTransceivers ? pc.getTransceivers() : [];
+    const tr = trs.find(t=> t.receiver && t.receiver.track && t.receiver.track.kind === kind);
+    if(tr && tr.sender) return tr.sender;
+  }catch(e){}
+  const senders = pc.getSenders ? pc.getSenders() : [];
+  return senders.find(s=> s.track && s.track.kind === kind) || senders.find(s=> !s.track) || null;
+}
+function micTrack(){ return (localStream && localStream.getAudioTracks()[0]) || null; }
 async function replaceAudioTrackEverywhere(track){
   const jobs = [];
   mediaCalls.forEach((c,pid)=>{
     jobs.push((async ()=>{
       try{
         const pc = c.peerConnection; if(!pc) return;
-        const sender = pc.getSenders().find(s=>s.track && s.track.kind==="audio") || pc.getSenders().find(s=>!s.track);
+        const sender = senderForKind(pc, "audio");
         if(sender) await sender.replaceTrack(track); else recallPeer(pid);
       }catch(e){ console.warn("replaceTrack microfone", e); recallPeer(pid); }
     })());
   });
   await Promise.all(jobs);
+}
+/* Mic que cai (ended) ou trava mudo (muted pelo sistema/WebView) no
+   meio da chamada é religado do zero e reanexado em toda chamada --
+   nunca fica enviando uma trilha morta enquanto o contorno verde
+   local (ou a falta dele) conta outra história. */
+function watchMicTrack(t){
+  if(!t || t._bnetWatched) return;
+  t._bnetWatched = true;
+  t.onended = ()=>{
+    if(inCall && localStream && micTrack() === t){
+      toast("Seu microfone caiu — religando ele… 🎙️", true);
+      reacquireMic("caiu");
+    }
+    updateCallUI();
+  };
+  t.onmute = ()=>{
+    clearTimeout(micMuteTimer);
+    micMuteTimer = setTimeout(()=>{
+      if(inCall && localStream && micTrack() === t && t.muted && t.readyState === "live"){
+        toast("Seu microfone travou mudo — religando ele… 🎙️", true);
+        reacquireMic("mudo");
+      }
+    }, 2500);
+  };
+  t.onunmute = ()=> clearTimeout(micMuteTimer);
+}
+function reacquireMic(mode){
+  if(reacquiringMic) return reacquiringMic;
+  if(!localStream || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve(null);
+  reacquiringMic = (async ()=>{
+    const old = micTrack();
+    const wasEnabled = old ? old.enabled : true;
+    /* Enviando silêncio: tenta sem o processamento pesado (AEC/NS/AGC
+       e mic salvo podem entregar trilha muda no WebView Android),
+       depois áudio puro, depois o caminho normal. Mic caído/mudo:
+       caminho normal primeiro. A trilha velha para ANTES de capturar
+       a nova: duas capturas do mesmo mic ao mesmo tempo se mutam em
+       vários Androids. */
+    let ladder = mode === "silencio"
+      ? [{ echoCancellation:true, noiseSuppression:false, autoGainControl:false }, true, audioConstraints()]
+      : [audioConstraints(), { echoCancellation:true }, true];
+    if(mode === "silencio" && micHealCount > 1)
+      ladder = ladder.slice(micHealCount - 1).concat(ladder.slice(0, micHealCount - 1));
+    if(old){ localStream.removeTrack(old); try{ old.stop(); }catch(e){} }
+    for(const a of ladder){
+      try{
+        const s = await navigator.mediaDevices.getUserMedia({ audio:a, video:false });
+        const nt = s.getAudioTracks()[0];
+        if(nt && nt.readyState === "live"){
+          nt.enabled = wasEnabled;
+          localStream.addTrack(nt);
+          watchMicTrack(nt);
+          dropAnalyser("self"); /* detector religa na trilha nova */
+          await replaceAudioTrackEverywhere(nt);
+          broadcastMediaState();
+          updateCallUI();
+          return nt;
+        }
+      }catch(e){ console.warn("Religar microfone", e); }
+    }
+    toast("Não consegui religar seu microfone. Sai e entra de novo no canal pra galera te ouvir.", true);
+    broadcastMediaState();
+    updateCallUI();
+    return null;
+  })().finally(()=>{ reacquiringMic = null; });
+  return reacquiringMic;
+}
+async function ensureLiveMic(){
+  const t = micTrack();
+  if(t && t.readyState === "live" && !t.muted) return t;
+  if(!localStream) return null;
+  return reacquireMic(t ? "mudo" : "caiu");
 }
 async function switchMic(deviceId){
   devicePrefs.micId = deviceId || ""; saveDevicePrefs(); refreshDeviceSelects();
@@ -1636,6 +1748,8 @@ async function switchMic(deviceId){
         nt.enabled = ot ? ot.enabled : true;
         if(ot) localStream.removeTrack(ot);
         localStream.addTrack(nt);
+        watchMicTrack(nt);
+        dropAnalyser("self");
         await replaceAudioTrackEverywhere(nt);
         if(ot) ot.stop();
         toast("Microfone trocado 🎙️ A galera já te ouve pelo novo.");
@@ -1675,7 +1789,9 @@ function switchOutput(deviceId){
 }
 function stopDeviceTest(){
   cancelAnimationFrame(micMeterRAF); micMeterRAF = 0; micAnalyser = null;
-  if(settingsStream){ settingsStream.getTracks().forEach(t=>t.stop()); settingsStream = null; }
+  /* stream emprestado da chamada NUNCA para as trilhas: é o mic vivo */
+  if(settingsStream && !settingsBorrowed) settingsStream.getTracks().forEach(t=>t.stop());
+  settingsStream = null; settingsBorrowed = false;
   const v = $("#devPreview"); if(v){ v.style.display="none"; v.srcObject=null; }
   const lvl = $("#micLevel"); if(lvl) lvl.style.width = "0";
   const stop = $("#devStopBtn"); if(stop) stop.style.display = "none";
@@ -1683,13 +1799,22 @@ function stopDeviceTest(){
 async function startDeviceTest(restart){
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast("Este navegador não deixa acessar câmera/microfone.", true); return; }
   stopDeviceTest();
-  try{
-    try{ settingsStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:videoConstraints() }); }
-    catch(e){ settingsStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:false }); }
-  }catch(e){ mediaError(e, "microfone/câmera"); return; }
+  if(localStream){
+    /* Já tem mic capturado (chamada ou pré-aquecimento): o teste usa
+       ELE. Uma segunda captura do mesmo microfone muta a primeira em
+       vários Androids/WebViews -- e parar o teste matava o mic da
+       chamada, que seguia "enviando" uma trilha muda. */
+    settingsStream = localStream; settingsBorrowed = true;
+  }else{
+    try{
+      try{ settingsStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:videoConstraints() }); }
+      catch(e){ settingsStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:false }); }
+    }catch(e){ mediaError(e, "microfone/câmera"); return; }
+  }
   await refreshDeviceList();
   const v = $("#devPreview");
-  if(v && settingsStream.getVideoTracks().length){ v.srcObject = settingsStream; v.style.display="block"; v.play().catch(()=>{}); }
+  if(v && settingsStream.getVideoTracks().length && (!settingsBorrowed || camOn)){ v.srcObject = settingsStream; v.style.display="block"; v.play().catch(()=>{}); }
+  else if(v){ v.style.display="none"; v.srcObject=null; }
   const stop = $("#devStopBtn"); if(stop) stop.style.display = "";
   const note = $("#devNote");
   if(note) note.textContent = "Falando aí: a barrinha tem que mexer. Troca câmera/microfone/saída nos seletores e confere aqui antes de entrar na chamada.";
@@ -2853,6 +2978,8 @@ async function getMedia(video){
       try{
         localStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:videoConstraints() });
         camOn = true;
+        const vt = micTrack();
+        if(vt){ vt.enabled = true; watchMicTrack(vt); }
         refreshDeviceList().catch(()=>{}); /* com permissão, ids/nomes reais: valida a saída salva aqui */
         return localStream;
       }catch(e){
@@ -2868,10 +2995,16 @@ async function getMedia(video){
     const d = makeDummyVideoTrack();
     if(d && !localStream.getVideoTracks().length) localStream.addTrack(d);
     const at = localStream.getAudioTracks()[0];
-    if(at) at.enabled = true; /* entra na chamada com o mic ligado */
+    if(at){ at.enabled = true; watchMicTrack(at); } /* entra na chamada com o mic ligado */
     refreshDeviceList().catch(()=>{}); /* com permissão, ids/nomes reais: valida a saída salva aqui */
     return localStream;
   }
+  /* stream pré-aquecido pode ter mic morto/mudo (Android mata a
+     captura em segundo plano): religa antes de usar, nunca chama
+     nem responde com trilha morta */
+  const cur = micTrack();
+  if(!cur || cur.readyState !== "live" || cur.muted) await reacquireMic(cur ? "mudo" : "caiu");
+  else watchMicTrack(cur);
   if(video && !camOn) await setCamera(true);
   return localStream;
 }
@@ -2891,8 +3024,7 @@ async function replaceVideoTrackEverywhere(track){
       try{
         const pc = c.peerConnection;
         if(!pc) return;
-        const sender = pc.getSenders().find(s=> s.track && s.track.kind === "video")
-                    || pc.getSenders().find(s=> !s.track);
+        const sender = senderForKind(pc, "video");
         if(sender) await sender.replaceTrack(track);
         else recallPeer(pid); /* chamada antiga, sem vídeo negociado: refaz */
       }catch(e){ console.warn("replaceTrack câmera", e); recallPeer(pid); }
@@ -2932,6 +3064,7 @@ async function setCamera(on){
   return true;
 }
 function recallPeer(pid){
+  diagPrev.delete(pid); silentTicksByPid.delete(pid);
   const old = mediaCalls.get(pid);
   if(old){ try{ old.close(); }catch(e){} mediaCalls.delete(pid); }
   if(inCall && localStream && members.has(pid))
@@ -2943,6 +3076,17 @@ function recallPeer(pid){
 function ensureMediaCall(pid, force){
   if(!peer || !inCall || !localStream || !members.has(pid) || pid === myPeerId) return;
   if(mediaCalls.has(pid)) return;
+  const mt = micTrack();
+  if((!mt || mt.readyState !== "live" || mt.muted) && Date.now() - micFixAttemptAt > 15000){
+    /* nunca liga sem áudio vivo: religa o mic e só então chama
+       (uma tentativa por vez; se o mic novo também vier mudo, liga
+       assim mesmo em vez de travar num loop de religamento) */
+    micFixAttemptAt = Date.now();
+    ensureLiveMic().then(()=>{
+      if(inCall && localStream && members.has(pid) && !mediaCalls.has(pid)) ensureMediaCall(pid, true);
+    });
+    return;
+  }
   if(!force && myPeerId > pid){
     setTimeout(()=>{
       if(inCall && localStream && members.has(pid) && !mediaCalls.has(pid)) ensureMediaCall(pid, true);
@@ -2961,10 +3105,12 @@ async function startCall(targetPeerId, video){
   stopDeviceTest(); /* teste aberto segura mic/câmera e pode deixar a chamada muda */
   try{ await (mediaWarmPromise && mediaWarmVideo===!!video ? mediaWarmPromise : getMedia(video)); mediaWarmPromise = null; }
   catch(e){ mediaError(e, video ? "microfone/câmera" : "microfone"); return; }
-  const at = localStream && localStream.getAudioTracks()[0];
-  if(at) at.enabled = true;
+  let at = micTrack();
+  if(!at || at.readyState !== "live" || at.muted) at = await ensureLiveMic();
+  if(at){ at.enabled = true; watchMicTrack(at); }
   inCall = true;
-  startSpeakingMonitor(); startAudioWatchdog();
+  micHealCount = 0; silentTicksByPid.clear(); diagPrev.clear(); selfAnalyserOff = false;
+  startSpeakingMonitor(); startAudioWatchdog(); startDiagTimer();
   callKind = camOn ? "video" : "voice";
   showView("call");
   applySpeakerphone();
@@ -2978,12 +3124,14 @@ async function startCall(targetPeerId, video){
 }
 function setupMediaCall(call, pid){
   mediaCalls.set(pid, call);
+  startDiagTimer();
   call.on("stream", remote=>{
     call._bnetStream = true;
     mediaRetry.delete(pid);
     remoteStreams.set(pid, remote);
     ensureRemoteAudio(pid, remote);
     remote.getVideoTracks().forEach(t=>{ t.onmute = t.onunmute = ()=> updateCallUI(); });
+    remote.getAudioTracks().forEach(t=>{ t.onmute = t.onunmute = t.onended = ()=>{ if(diagOpen) diagTick(); }; });
     const m = members.get(pid);
     if(m && !m.state && remote.getVideoTracks().length) m.state = { mic:true, cam:true, screen:false, inCall:true };
     updateCallUI();
@@ -3046,13 +3194,21 @@ function onIncomingCall(call){
     if(meta.profile) m.profile = sanitizeProfile(meta.profile);
     if(meta.state) m.state = sanitizeMediaState(meta.state);
   }
-  const answerAuto = stream=>{
+  const answerAuto = async stream=>{
     if(mediaCalls.has(call.peer) && mediaCalls.get(call.peer) !== call){ try{ call.close(); }catch(e){} return; }
     stopDeviceTest();
-    const at = stream && stream.getAudioTracks()[0];
-    if(at) at.enabled = true;
+    /* nunca responde sem áudio vivo: mic morto/mudo religa ANTES do
+       answer, senão o outro lado recebe uma chamada muda pra sempre */
+    let at = stream && stream.getAudioTracks()[0];
+    if(!at || at.readyState !== "live" || at.muted){
+      at = await ensureLiveMic();
+      stream = localStream || stream;
+      if(mediaCalls.has(call.peer) && mediaCalls.get(call.peer) !== call){ try{ call.close(); }catch(e){} return; }
+    }
+    if(at){ at.enabled = true; watchMicTrack(at); }
+    if(!inCall){ micHealCount = 0; silentTicksByPid.clear(); diagPrev.clear(); selfAnalyserOff = false; }
     inCall = true;
-    startSpeakingMonitor(); startAudioWatchdog();
+    startSpeakingMonitor(); startAudioWatchdog(); startDiagTimer();
     callKind = camOn ? "video" : "voice";
     call.answer(stream);
     setupMediaCall(call, call.peer);
@@ -3089,6 +3245,9 @@ function endCall(silent){
   mediaCalls.forEach(c=>{ try{c.close();}catch(e){} });
   mediaCalls.clear();
   remoteStreams.clear(); mediaRetry.clear();
+  diagPrev.clear(); silentTicksByPid.clear(); micHealCount = 0; selfAnalyserOff = false;
+  diagOpen = false;
+  const dp = $("#diagPanel"); if(dp) dp.style.display = "none";
   clearRemoteAudio();
   if(localStream){ localStream.getTracks().forEach(t=> t.stop()); localStream = null; }
   mediaWarmPromise = null;
@@ -3255,6 +3414,251 @@ function startAudioWatchdog(){
     }
   }, 2000);
 }
+/* ================= diagnóstico + vigia de envio =================
+   Mede, por amigo, bytes/pacotes/energia de áudio ENVIADOS
+   (outbound-rtp + media-source) e RECEBIDOS (inbound-rtp), o estado
+   do sender (é o meu mic vivo?), da trilha remota e do elemento que
+   toca. Com isso um print mostra onde o som para: mic capturando mas
+   energia enviada parada = envio quebrado aqui; energia saindo mas
+   nada chegando lá = rede/aparelho do amigo; chegando mas elemento
+   pausado/mudo = reprodução aqui.
+   O mesmo vigia se conserta sozinho: sender sem o mic vivo é
+   reanexado na hora; falando (nível local alto) com energia/bytes
+   enviados parados por ~4s = religa o microfone do zero (sem o
+   processamento que pode entregar silêncio no WebView Android);
+   persistindo, religa de novo desligando o detector de fala local
+   (WebAudio na mesma trilha já interferiu no envio em Android) e,
+   por fim, refaz as chamadas. */
+function fmtBytes(n){
+  if(!isFinite(n) || n < 0) n = 0;
+  if(n < 1024) return Math.round(n) + " B";
+  if(n < 1024*1024) return (n/1024).toFixed(1).replace(".", ",") + " KB";
+  return (n/(1024*1024)).toFixed(2).replace(".", ",") + " MB";
+}
+function fmtRate(n){ return fmtBytes(Math.max(0, n)) + "/s"; }
+async function collectCallStats(call){
+  const pc = call && call.peerConnection;
+  if(!pc || !pc.getStats) return null;
+  const out = { outBytes:0, outPackets:0, outEnergy:null, outLevel:null,
+                inBytes:0, inPackets:0, inEnergy:null, inLevel:null, inLost:0,
+                ice:pc.iceConnectionState || "?", conn:pc.connectionState || "", sig:pc.signalingState || "" };
+  try{
+    const stats = await pc.getStats();
+    stats.forEach(s=>{
+      const kind = s.kind || s.mediaType;
+      if(kind !== "audio") return;
+      if(s.type === "outbound-rtp"){
+        out.outBytes += s.bytesSent || 0; out.outPackets += s.packetsSent || 0;
+        if(typeof s.audioLevel === "number") out.outLevel = s.audioLevel;
+      }else if(s.type === "media-source"){
+        if(typeof s.totalAudioEnergy === "number") out.outEnergy = (out.outEnergy || 0) + s.totalAudioEnergy;
+        if(typeof s.audioLevel === "number") out.outLevel = s.audioLevel;
+      }else if(s.type === "inbound-rtp"){
+        out.inBytes += s.bytesReceived || 0; out.inPackets += s.packetsReceived || 0;
+        out.inLost += s.packetsLost || 0;
+        if(typeof s.totalAudioEnergy === "number") out.inEnergy = (out.inEnergy || 0) + s.totalAudioEnergy;
+        if(typeof s.audioLevel === "number") out.inLevel = s.audioLevel;
+      }
+    });
+  }catch(e){ console.warn("getStats", e); }
+  return out;
+}
+function startDiagTimer(){
+  if(diagTimer) return;
+  diagTimer = setInterval(()=>{ diagTick(); }, 1000);
+}
+let diagTickBusy = false;
+async function diagTick(){
+  if(diagTickBusy) return;
+  if(!inCall){
+    if(diagTimer){ clearInterval(diagTimer); diagTimer = null; }
+    return;
+  }
+  diagTickBusy = true;
+  try{
+    const mic = micTrack();
+    const micLive = !!(mic && mic.readyState === "live");
+    const userMuted = !!(mic && !mic.enabled);
+    /* 1) sender de áudio de cada chamada tem que ser o mic vivo */
+    if(micLive){
+      for(const [pid, call] of [...mediaCalls.entries()]){
+        const pc = call.peerConnection;
+        if(!pc) continue;
+        const sender = senderForKind(pc, "audio");
+        if(sender && sender.track !== mic){
+          try{ await sender.replaceTrack(mic); }
+          catch(e){ console.warn("Reanexar mic no sender", e); recallPeer(pid); }
+        }
+      }
+    }
+    /* 2) mede envio/recebimento e detecta "falando mas sai silêncio" */
+    const selfA = speakAnalysers.get("self");
+    const selfLevel = selfA ? selfA.level : 0;
+    const rows = [];
+    const flatPids = [], movingPids = [];
+    for(const [pid, call] of [...mediaCalls.entries()]){
+      const st = await collectCallStats(call);
+      const prev = diagPrev.get(pid);
+      const now = Date.now();
+      const dt = prev ? Math.max(.2, (now - prev.at) / 1000) : 1;
+      const d = { outRate:0, inRate:0, outEnergyRate:null, inEnergyRate:null, hasPrev:!!prev };
+      if(st && prev){
+        d.outRate = Math.max(0, st.outBytes - prev.outBytes) / dt;
+        d.inRate = Math.max(0, st.inBytes - prev.inBytes) / dt;
+        if(st.outEnergy != null && prev.outEnergy != null)
+          d.outEnergyRate = Math.max(0, st.outEnergy - prev.outEnergy) / dt;
+        if(st.inEnergy != null && prev.inEnergy != null)
+          d.inEnergyRate = Math.max(0, st.inEnergy - prev.inEnergy) / dt;
+      }
+      if(st) diagPrev.set(pid, Object.assign({ at:now }, st));
+      const speaking = micLive && !userMuted && !mic.muted &&
+        (selfLevel > .025 || (st && st.outLevel != null && st.outLevel > .02));
+      if(st && prev && speaking){
+        /* energia é a prova de voz; bytes só decidem sem energia
+           (bitrate baixo em rede ruim não é microfone mudo) */
+        const flat = d.outEnergyRate != null ? d.outEnergyRate < .00015 : d.outRate < 1000;
+        if(flat){
+          flatPids.push(pid);
+          silentTicksByPid.set(pid, (silentTicksByPid.get(pid) || 0) + 1);
+        }else{
+          movingPids.push(pid);
+          silentTicksByPid.set(pid, 0);
+        }
+      }else if(userMuted || !micLive){
+        silentTicksByPid.set(pid, 0);
+      }
+      rows.push({ pid, call, st, d });
+    }
+    /* 3) autorrecuperação, com calma pra não virar loop */
+    const worstTicks = Math.max(0, ...[...silentTicksByPid.values()]);
+    if(worstTicks >= 4 && Date.now() - lastMicHealAt > 20000 && !reacquiringMic){
+      lastMicHealAt = Date.now();
+      silentTicksByPid.clear();
+      if(flatPids.length && movingPids.length){
+        /* mic bom pra um amigo e mudo pra outro: o problema é aquela
+           chamada, não o microfone -- refaz só ela */
+        flatPids.forEach(pid=> recallPeer(pid));
+        toast("Uma ligação travou muda — refazendo ela… 🔊", true);
+      }else if(micHealCount < 2){
+        micHealCount++;
+        if(micHealCount >= 2 && !selfAnalyserOff){
+          selfAnalyserOff = true;
+          dropAnalyser("self");
+        }
+        toast("Seu microfone não estava chegando na galera — religando ele do zero… 🎙️", true);
+        reacquireMic("silencio").then(nt=>{
+          if(nt) toast("Microfone religado! Fala aí pra testar. 🎙️");
+        });
+      }else if(micHealCount === 2){
+        micHealCount++;
+        toast("Ainda mudo — refazendo as ligações com o microfone novo… 🔊", true);
+        [...mediaCalls.keys()].forEach(pid=> recallPeer(pid));
+      }
+    }
+    if(diagOpen) renderDiag(rows, { mic, micLive, userMuted, selfLevel });
+  }finally{
+    diagTickBusy = false;
+  }
+}
+function renderDiag(rows, info){
+  const body = $("#diagBody");
+  if(!body) return;
+  const mic = info.mic;
+  const lines = [], html = [];
+  const push = (text, cls)=>{
+    lines.push(text);
+    html.push(cls ? '<div class="'+cls+'">'+esc(text)+"</div>" : "<div>"+esc(text)+"</div>");
+  };
+  const head = "🩺 Diagnóstico do áudio — " + new Date().toLocaleTimeString("pt-BR");
+  lines.push(head);
+  html.push('<div class="dhead">'+esc(head)+"</div>");
+  const ms = mic && mic.getSettings ? mic.getSettings() : {};
+  const proc = ["echoCancellation","noiseSuppression","autoGainControl"]
+    .map(k=> k.replace("echoCancellation","eco").replace("noiseSuppression","ruído").replace("autoGainControl","ganho") + ":" + (ms[k] ? "on" : "off")).join(" ");
+  if(!mic) push("🎙️ Meu microfone: SEM MIC na chamada ❌", "bad");
+  else if(mic.readyState !== "live") push("🎙️ Meu microfone: trilha ENCERRADA ❌ (" + (mic.label || "sem nome") + ")", "bad");
+  else if(mic.muted) push("🎙️ Meu microfone: MUTADO PELO SISTEMA ❌ (" + (mic.label || "sem nome") + ") — o aparelho não está entregando som", "bad");
+  else push("🎙️ Meu microfone: ativo ✅ " + (mic.label || "microfone padrão") +
+    " · nível " + Math.round(Math.min(1, info.selfLevel * 3) * 100) + "%" +
+    (info.userMuted ? " · VOCÊ MUTOU (botão Mutar)" : " · não mutado") + " · " + proc,
+    info.userMuted ? "warn" : "ok");
+  const bridge = androidSpeakerBridge();
+  push("📱 Aparelho: " + (bridge ? "app Android da BNET" : "navegador/programa") +
+    " · viva-voz " + (speakerOn ? "ligado" : "desligado") +
+    " · saída escolhida: " + (desiredSinkId() ? "personalizada" : "padrão do sistema") +
+    " · AudioContext: " + (audioCtx ? audioCtx.state : "—") +
+    (selfAnalyserOff ? " · detector de fala local desligado (teste de envio)" : ""));
+  if(!rows.length) push("Sem ligação ativa com ninguém ainda — entra no canal com um amigo e fala por 5 segundos.", "warn");
+  rows.forEach(({ pid, call, st, d })=>{
+    const m = members.get(pid);
+    const name = m && m.profile ? m.profile.name : "Amigo";
+    lines.push("— " + name + " —");
+    html.push('<div class="dname">— '+esc(name)+" —</div>");
+    if(!st){ push("📊 Sem estatísticas desta ligação ainda…", "warn"); return; }
+    const pc = call.peerConnection;
+    const sender = pc ? senderForKind(pc, "audio") : null;
+    const senderOk = !!(sender && mic && sender.track === mic);
+    const senderTxt = !sender ? "SEM sender de áudio ❌"
+      : !sender.track ? "sender SEM trilha ❌"
+      : senderOk ? "sender = meu mic ✅"
+      : "sender com OUTRA trilha ⚠️ (" + sender.track.kind + "/" + sender.track.readyState + (sender.track.muted ? "/muda" : "") + ")";
+    const sendingVoice = d.hasPrev && (d.outEnergyRate != null ? d.outEnergyRate >= .00015 : d.outRate >= 1000);
+    const sendingSilence = d.hasPrev && !sendingVoice;
+    push("📤 Enviando minha voz: " + (!d.hasPrev ? "medindo…"
+        : sendingVoice ? "SIM ✅ " + fmtRate(d.outRate)
+        : info.selfLevel > .025 ? "SÓ SILÊNCIO ❌ " + fmtRate(d.outRate) + " (você está falando e nada sai daqui!)"
+        : "sem voz neste segundo · " + fmtRate(d.outRate) + " (fala alto por 5s pra testar)") +
+      " · total " + fmtBytes(st.outBytes) + " · " + st.outPackets + " pacotes" +
+      (d.outEnergyRate != null ? " · energia " + (d.outEnergyRate >= .00015 ? "subindo ✅" : "parada") : "") +
+      " · " + senderTxt + " · conexão " + (st.conn || st.ice),
+      sendingVoice && senderOk ? "ok" : !senderOk || (sendingSilence && info.selfLevel > .025) ? "bad" : "warn");
+    const remote = remoteStreams.get(pid);
+    const rt = remote && remote.getAudioTracks()[0];
+    const el = remoteAudioEls.get(pid);
+    const recvVoice = d.hasPrev && (d.inEnergyRate != null ? d.inEnergyRate >= .00015 : d.inRate >= 1000);
+    const recvSilence = d.hasPrev && !recvVoice;
+    const elTxt = !el ? "sem canal de reprodução ❌"
+      : el.paused ? "reprodução PAUSADA ❌ (toca na tela / botão Tocar pra ouvir)"
+      : el.muted ? "reprodução MUTADA ❌" + (deafened ? " (fone silenciado por você)" : "")
+      : "tocando ✅ vol " + Math.round(el.volume * 100) + "% · saída " + (normSink(el.sinkId) ? "personalizada" : "padrão");
+    push("📥 Recebendo a voz dele: " + (!d.hasPrev ? "medindo…"
+        : recvVoice ? "SIM ✅ " + fmtRate(d.inRate)
+        : recvSilence ? "SÓ SILÊNCIO ❌ " + fmtRate(d.inRate) + " (se ele está falando, a voz dele não está chegando aqui)"
+        : fmtRate(d.inRate)) +
+      " · total " + fmtBytes(st.inBytes) + " · " + st.inPackets + " pacotes" +
+      (st.inLevel != null ? " · nível " + Math.round(st.inLevel * 100) + "%" : "") +
+      " · trilha " + (!rt ? "AUSENTE ❌" : rt.readyState + (rt.muted ? "/muda pelo sistema" : "") + (rt.enabled ? "" : "/desligada")) +
+      " · " + elTxt,
+      recvVoice && el && !el.paused && !el.muted ? "ok" : recvSilence || !rt ? "bad" : "warn");
+  });
+  push("Fala por uns 5 segundos com isto aberto e manda print dos DOIS aparelhos — comparando 📤 de um com 📥 do outro dá pra ver onde o som para.", "dhint");
+  diagText = lines.join("\n");
+  body.innerHTML = html.join("");
+}
+const diagBtnEl = $("#ctlDiag");
+if(diagBtnEl) diagBtnEl.onclick = ()=>{
+  diagOpen = !diagOpen;
+  const p = $("#diagPanel");
+  if(p) p.style.display = diagOpen ? "" : "none";
+  diagBtnEl.setAttribute("aria-expanded", diagOpen ? "true" : "false");
+  if(diagOpen){ startDiagTimer(); diagTick(); }
+};
+const diagCopyEl = $("#diagCopy");
+if(diagCopyEl) diagCopyEl.onclick = async ()=>{
+  const text = diagText || "Diagnóstico ainda medindo…";
+  try{
+    await navigator.clipboard.writeText(text);
+    toast("Diagnóstico copiado! Cola no WhatsApp pra mandar. 📋");
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("Diagnóstico copiado! Cola no WhatsApp pra mandar. 📋"); }
+    catch(e2){ toast("Não consegui copiar — manda print do painel mesmo. 🩺", true); }
+    ta.remove();
+  }
+};
+
 /* ---- contorno verde em quem está falando ----
    Nível de áudio local e de cada remoto via AnalyserNode (sem conectar
    na saída, pra não dar eco). Limiar com folga + segurar ~320ms depois
@@ -3302,7 +3706,7 @@ function tickSpeaking(){
     clearInterval(speakTimer); speakTimer = null;
     return;
   }
-  if(localStream) ensureAnalyser("self", localStream); else dropAnalyser("self");
+  if(localStream && !selfAnalyserOff) ensureAnalyser("self", localStream); else dropAnalyser("self");
   remoteStreams.forEach((stream, pid)=> ensureAnalyser(pid, stream));
   [...speakAnalysers.keys()].forEach(k=>{ if(k !== "self" && !remoteStreams.has(k)) dropAnalyser(k); });
   const now = Date.now();
@@ -3447,6 +3851,15 @@ function updateCallUI(){
   $("#ctlHang").innerHTML = IC.hang + "<span>" + (roomKind==="dm" ? "Desligar" : "Sair do canal") + "</span>";
   const devBtn = $("#ctlDevices");
   if(devBtn) devBtn.innerHTML = IC.gear + "<span>Aparelhos</span>";
+  const diagBtn = $("#ctlDiag");
+  if(diagBtn){
+    diagBtn.style.display = inCall ? "" : "none";
+    diagBtn.setAttribute("aria-expanded", diagOpen ? "true" : "false");
+  }
+  if(!inCall && diagOpen){
+    diagOpen = false;
+    const dp = $("#diagPanel"); if(dp) dp.style.display = "none";
+  }
 }
 $("#ctlMute").onclick = ()=>{
   if(!localStream) return;
