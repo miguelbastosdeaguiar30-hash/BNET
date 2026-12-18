@@ -195,12 +195,22 @@ h3.cardt{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
 .tile .tag .muted-ic{color:#ff8a80}
 .tile.speaking{box-shadow:0 0 0 3px var(--good)}
 .screenwrap{display:none;padding:0 16px 6px}
+.screenwrap .frame{position:relative}
+.screenloading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;background:rgba(10,6,30,.55);text-align:center;padding:16px}
+.aoutmenu{margin:0 auto 12px;max-width:420px;background:var(--chan,#2b2d31);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.aout-title{font-weight:800;padding:4px 8px}
+.aout-item{text-align:left;background:transparent;color:var(--ink);border:0;border-radius:8px;padding:10px;font-weight:700;cursor:pointer}
+.aout-item:hover{background:var(--hover)}
+.aout-item.on{background:var(--active);color:#fff}
+#screenSwitch{display:inline-flex}
+#screenSwitch .btn.on{background:var(--accent);color:#fff}
+.voicemember svg.ic{width:15px;height:15px}
 .screenwrap.on{display:block}
 .screenwrap .frame{background:#000;border-radius:18px;overflow:hidden;position:relative}
 .screenwrap video{width:100%;max-height:62dvh;display:block;background:#000}
 .screenwrap .bar{display:flex;align-items:center;gap:10px;padding:12px 4px 4px;flex-wrap:wrap;font-weight:800}
 .controls{display:flex;justify-content:center;gap:12px;padding:16px;flex-wrap:wrap}
-.ctl{width:58px;height:58px;border-radius:50%;background:#322768;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:800;padding:0}
+.ctl{width:56px;height:56px;border-radius:50%;background:#322768;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:800;padding:0}
 .ctl svg{width:23px;height:23px}
 .ctl.off{background:#fff;color:#241c52}
 .ctl.hang{background:var(--bad);width:70px;border-radius:99px}
@@ -588,8 +598,8 @@ h1,h2,h3,.sora,.brand,.bigcode,.invitecode,.codeinput input,.joinrow input,.rail
   .tile .fallback .nm{font-size:17px}
   .screenwrap{padding:0 12px 4px}
   .screenwrap video{max-height:46dvh}
-  .controls{gap:14px;padding:14px 12px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .ctl{width:66px;height:66px;font-size:11px}
+  .controls{gap:9px;padding:14px 8px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .ctl{width:57px;height:57px;font-size:10px}
   .ctl svg{width:26px;height:26px}
   .ctl.hang{width:88px}
   #callStarters{flex-direction:column;align-items:stretch}
@@ -928,19 +938,23 @@ body{background:var(--mainbg)}
           <div class="sub" id="callSub">Chat de voz mora dentro de um grupo: clica num canal 🔊 Voz pra entrar direto.</div>
         </div>
         <div class="screenwrap" id="screenWrap">
-          <div class="frame"><video id="screenVideo" autoplay playsinline></video></div>
+          <div class="frame"><video id="screenVideo" autoplay playsinline muted></video><div class="screenloading" id="screenLoading" style="display:none">Carregando a tela…</div></div>
           <div class="bar">
             <span id="screenWho"></span>
+            <span id="screenSwitch" style="display:none;gap:6px;flex-wrap:wrap"></span>
             <span style="flex:1"></span>
             <button class="btn ghost small" id="screenFull" type="button">Tela cheia</button>
             <button class="btn danger small" id="screenStop" type="button" style="display:none">Parar de compartilhar</button>
           </div>
         </div>
+        <button class="btn coral" id="unmuteAll" type="button" style="display:none;margin:10px auto 0">🔊 Tocar pra ouvir e ver a chamada</button>
         <div class="tiles" id="tiles"></div>
+        <div id="audioOutMenu" class="aoutmenu" style="display:none"></div>
         <div class="controls" id="callControls" style="display:none">
           <button class="ctl" id="ctlMute" type="button"></button>
           <button class="ctl" id="ctlCam" type="button"></button>
           <button class="ctl" id="ctlFlip" type="button"></button>
+          <button class="ctl" id="ctlSpeaker" type="button" aria-pressed="true"></button>
           <button class="ctl share" id="ctlShare" type="button"></button>
           <button class="ctl hang" id="ctlHang" type="button"></button>
         </div>
@@ -1075,7 +1089,7 @@ body{background:var(--mainbg)}
     <ol class="helpsteps">
       <li><b>Authentication → Começar → Sign-in method:</b> ative <b>E-mail/senha</b> e, se quiser o botão do Google, ative também <b>Google</b>.</li>
       <li><b>Firestore Database → Criar banco de dados</b> (modo de produção, região São Paulo se der).</li>
-      <li><b>Firestore → Regras:</b> apague o que estiver lá, cole as regras abaixo e clique em <b>Publicar</b>. Elas incluem os <b>grupos com canais</b> (#chat-de-texto, #novidades, #memes — as mensagens de cada canal ficam separadas pelo campo <b>channel</b> na mesma coleção) e a <b>presença nos canais de voz</b> (quem está em cada 🔊 Voz aparece embaixo do canal). Só membros leem/escrevem no grupo, o admin/dono gerencia, e cada um só edita o próprio perfil, os próprios posts e a própria presença. <b>Atualizou a BNET? Publica estas regras de novo</b> pra presença de voz funcionar (sem elas, a voz funciona igual, só não mostra quem está em cada canal). <b>Se os grupos derem erro de permissão, é quase sempre porque estas regras novas ainda não foram publicadas.</b></li>
+      <li><b>Firestore → Regras:</b> apague o que estiver lá, cole as regras abaixo e clique em <b>Publicar</b>. Elas incluem os <b>grupos com canais</b> (#chat-de-texto, #novidades, #memes — as mensagens de cada canal ficam separadas pelo campo <b>channel</b> na mesma coleção) e a <b>presença nos canais de voz</b> (quem está em cada 🔊 Voz aparece embaixo do canal). Só membros leem/escrevem no grupo, o admin/dono gerencia, e cada um só edita o próprio perfil, os próprios posts e a própria presença. A <b>presença nos canais de voz</b> (quem está em cada 🔊 Voz, com mic/câmera/tela) e o <b>token de entrada do canal</b> (só membro entra na chamada) moram na subcoleção <b>voicePresence</b> do grupo — por isso <b>estas regras precisam estar publicadas</b> pra presença aparecer e pra galera conseguir entrar nos canais de voz. <b>Se os grupos derem erro de permissão, é quase sempre porque estas regras novas ainda não foram publicadas.</b></li>
       <li><b>Authentication → Settings → Domínios autorizados:</b> adicione o domínio onde a Rede está publicada (ex.: <b>seuusuario.github.io</b>). Sem isso, o login com Google é bloqueado.</li>
     </ol>
     <pre class="rules" id="rulesText">rules_version = &#x27;2&#x27;;
@@ -1260,6 +1274,11 @@ let localStream = null, screenStream = null, facing = "user";
 let mediaCalls = new Map();    // peerId -> call (voz/vídeo)
 let screenCalls = new Map();   // peerId -> call (minha tela)
 let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "voice";
+let camOn = false, dummyVideoTrack = null;
+let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
+let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
+let mediaRetry = new Map(), screenReqAt = new Map(), tilesSig = "";
+let roomToken = "", joinToken = "", pendingScreenCalls = new Map();
 let pendingIncoming = null;
 let audioCtx = null;
 let roomKind = "sala", roomGroupId = "", roomGroupName = "";
@@ -1357,11 +1376,26 @@ const VOICE_CHANNELS = [1,2,3,4,5]; // 🔊 Voz 1 … 🔊 Voz 5, cada um com su
 let currentTextChannel = "chat-de-texto";
 let roomVoiceChan = 1, pendingVoiceChan = 1;
 let voicePresence = { gid:"", map:{} }, unsubVoicePresence = null, presenceKey = "", voicePresenceTimer = null, presenceSig = "";
+/* Estado de midia de cada pessoa (mic/camera/tela) — viaja na presenca,
+   na lista de membros e nas mensagens media-state do canal de dados. */
+function sanitizeMediaState(st){
+  st = (st && typeof st === "object") ? st : {};
+  return { mic: st.mic !== false, cam: !!st.cam, screen: !!st.screen, inCall: !!st.inCall };
+}
+function myMediaState(){
+  const a = localStream && localStream.getAudioTracks()[0];
+  return { mic: !a || a.enabled, cam: !!camOn, screen: !!sharingScreen, inCall: !!inCall };
+}
 function closeVoicePresence(){
   if(unsubVoicePresence){ try{ unsubVoicePresence(); }catch(e){} unsubVoicePresence = null; }
   voicePresence = { gid:"", map:{} }; presenceSig = "";
 }
+/* Presenca mora SO na subcolecao voicePresence do grupo, que as regras do
+   Firestore limitam a membros — nada de grupo/canal no perfil users/{uid},
+   que qualquer conta logada consegue ler. */
 function subscribeVoicePresence(gid){
+  if(!gid) return;
+  if(voicePresence.gid === gid && unsubVoicePresence) return;
   closeVoicePresence();
   if(!fbUser || !FB || !fbDb) return;
   voicePresence.gid = gid;
@@ -1370,45 +1404,78 @@ function subscribeVoicePresence(gid){
     const map = {};
     snap.docs.forEach(d=>{ const v = d.data() || {};
       map[d.id] = { channel:Number(v.channel)||0, time:Number(v.time)||0,
+        state:sanitizeMediaState({ mic:v.mic, cam:v.cam, screen:v.screen, inCall:v.inCall }),
         profile:sanitizeProfile({ name:v.name, handle:v.handle, avatar:v.avatar, color:v.color }) };
     });
     voicePresence.map = map;
-    const sig = JSON.stringify(Object.entries(map).map(([u,v])=>[u,v.channel]).sort());
-    renderSideChannels();
-    if(sig !== presenceSig){ presenceSig = sig; if(currentView==="grupo" && currentGroupId===gid) renderGroupDetail(); }
-  }, e=> console.warn("Presença de voz (regras novas publicadas?)", e));
+    const sig = JSON.stringify(Object.entries(map).map(([u,v])=>[u,v.channel,v.state.mic,v.state.cam,v.state.screen]).sort());
+    if(sig !== presenceSig){ presenceSig = sig; renderSideChannels(); }
+  }, e=> console.warn("Presenca de voz (regras do Firestore publicadas?)", e));
 }
+function ensureVoicePresenceSub(){
+  const gid = sideCtx || currentGroupId || (roomKind === "grupo" ? roomGroupId : "");
+  if(gid) subscribeVoicePresence(gid);
+}
+/* Quem esta em cada canal: so a subcolecao do grupo, presenca fresca
+   (<75s) e sem eu mesmo. A foto vem do perfil publico pelo uid. */
 function voicePresenceList(gid, chan){
   if(voicePresence.gid !== gid) return [];
   const now = Date.now();
   return Object.entries(voicePresence.map)
-    .filter(([uid,v])=> v.channel===chan && now - v.time < 70000 && !(fbUser && uid===fbUser.uid))
-    .map(([,v])=> v.profile);
+    .filter(([uidv,v])=> v.channel === chan && now - v.time < 75000 && !(fbUser && uidv === fbUser.uid))
+    .map(([uidv,v])=>{
+      const u = (typeof cloudUsers !== "undefined" ? cloudUsers : []).find(x=> x.uid === uidv);
+      const profile = u ? sanitizeProfile(u) : v.profile;
+      return { uid:uidv, profile, state:v.state };
+    })
+    .sort((a,b)=> a.profile.name.localeCompare(b.profile.name));
 }
-function syncVoicePresence(){
-  const inChan = roomState==="on" && roomKind==="grupo" && roomGroupId;
+let lastPresenceSig = "";
+function refreshPresenceUI(){
+  const gid = sideCtx || currentGroupId;
+  if(!gid) return;
+  const sig = gid + "|" + VOICE_CHANNELS.map(n=> voicePresenceList(gid, n)
+    .map(p=> p.uid + ":" + (p.state.mic?1:0) + (p.state.cam?1:0) + (p.state.screen?1:0)).join(",")).join("|");
+  if(sig !== lastPresenceSig){ lastPresenceSig = sig; renderSideChannels(); }
+}
+/* Presenca fantasma expira sozinha na tela, mesmo sem snapshot novo. */
+setInterval(refreshPresenceUI, 15000);
+function writeVoicePresence(){
+  if(!presenceKey || !fbUser || !FB || !fbDb || !me) return;
+  const parts = presenceKey.split(":"), gid = parts[0], chan = Number(parts[1]);
+  const st = myMediaState(), now = Date.now();
+  FB.setDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid), {
+    channel:chan, name:me.name, handle:me.handle, avatar:me.avatar, color:me.color,
+    mic:st.mic, cam:st.cam, screen:st.screen, inCall:st.inCall, time:now,
+    host: !!isHost, roomToken: isHost ? roomToken : ""
+  }).catch(e=> console.warn("Presenca de voz (regras publicadas?)", e));
+}
+function clearVoicePresence(gid){
+  if(!fbUser || !FB || !fbDb || !gid) return;
+  FB.deleteDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid)).catch(()=>{});
+}
+function syncVoicePresence(force){
+  const inChan = roomState === "on" && roomKind === "grupo" && roomGroupId;
   const key = inChan ? roomGroupId + ":" + roomVoiceChan : "";
-  if(key === presenceKey) return;
+  if(key === presenceKey){
+    if(key && force) writeVoicePresence();
+    ensureVoicePresenceSub();
+    return;
+  }
   const prev = presenceKey;
   presenceKey = key;
   clearInterval(voicePresenceTimer); voicePresenceTimer = null;
-  if(!fbUser || !FB || !fbDb || !me) return;
-  const write = ()=>{
-    if(!presenceKey) return;
-    const [gid, chan] = presenceKey.split(":");
-    FB.setDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid), {
-      channel:Number(chan), name:me.name, handle:me.handle, avatar:me.avatar, color:me.color, time:Date.now()
-    }).catch(e=> console.warn("Presença de voz", e));
-  };
-  if(prev && prev !== key){
-    const [pgid] = prev.split(":");
-    FB.deleteDoc(FB.doc(fbDb, "groups", pgid, "voicePresence", fbUser.uid)).catch(()=>{});
+  if(prev && prev !== key) clearVoicePresence(prev.split(":")[0]);
+  if(key){
+    writeVoicePresence();
+    /* heartbeat de 20s; presenca vale 75s (aba em segundo plano atrasa timer) */
+    voicePresenceTimer = setInterval(writeVoicePresence, 20000);
   }
-  if(key){ write(); voicePresenceTimer = setInterval(write, 25000); }
+  ensureVoicePresenceSub();
 }
 window.addEventListener("beforeunload", ()=>{
   if(presenceKey && fbUser && FB && fbDb){
-    const [gid] = presenceKey.split(":");
+    const gid = presenceKey.split(":")[0];
     try{ FB.deleteDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid)); }catch(e){}
   }
 });
@@ -1427,6 +1494,7 @@ function renderSideChannels(){
   const box = $("#sideChannels");
   if(!box) return;
   const g = sideCtx ? myGroups.find(x=>x.id===sideCtx) : null;
+  if(g) ensureVoicePresenceSub();
   const groupsList =
     '<div class="chanlabel">Meus grupos</div>' +
     (myGroups.length
@@ -1452,12 +1520,19 @@ function renderSideChannels(){
           '<span class="vacts"><span data-voicevideo="'+n+'" title="Vídeo neste canal">'+IC.video+'</span>' +
           '<span data-voicescreen="'+n+'" title="Compartilhar tela neste canal">'+IC.screen+'</span></span></button>' +
           (here
-            ? '<div class="voicemembers">' + [...members.values()].map(m=>
-                '<div class="voicemember">' + avatarHTML(m.profile) + '<span class="nm">'+esc(m.profile.name)+(m.self?" (você)":"")+'</span>' +
-                (m.self && mutedSelf ? '<span class="muted-ic">'+IC.micOff+'</span>' : IC.mic) + "</div>").join("") + "</div>"
+            ? '<div class="voicemembers">' + [...members.values()].map(m=>{
+                const st = m.self ? myMediaState() : sanitizeMediaState(m.state);
+                return '<div class="voicemember">' + avatarHTML(m.profile) + '<span class="nm">'+esc(m.profile.name)+(m.self?" (você)":"")+'</span>' +
+                (st.screen ? '<span title="Compartilhando a tela">'+IC.screen+'</span>' : "") +
+                (st.cam ? '<span title="Câmera ligada">'+IC.video+'</span>' : "") +
+                (!st.mic || (m.self && mutedSelf) ? '<span class="muted-ic" title="Microfone mutado">'+IC.micOff+'</span>' : IC.mic) + "</div>";
+              }).join("") + "</div>"
             : (voicePresenceList(g.id, n).length
                 ? '<div class="voicemembers">' + voicePresenceList(g.id, n).map(p=>
-                    '<div class="voicemember">' + avatarHTML(p) + '<span class="nm">'+esc(p.name)+'</span>' + IC.mic + "</div>").join("") + "</div>"
+                    '<div class="voicemember">' + avatarHTML(p.profile) + '<span class="nm">'+esc(p.profile.name)+'</span>' +
+                    (p.state.screen ? '<span title="Compartilhando a tela">'+IC.screen+'</span>' : "") +
+                    (p.state.cam ? '<span title="Câmera ligada">'+IC.video+'</span>' : "") +
+                    (!p.state.mic ? '<span class="muted-ic" title="Microfone mutado">'+IC.micOff+'</span>' : IC.mic) + "</div>").join("") + "</div>"
                 : "")) +
           "</div>";
       }).join("") +
@@ -1482,7 +1557,7 @@ function renderSideChannels(){
     box.querySelectorAll("[data-nav]").forEach(b=> b.onclick = ()=> showView(b.dataset.nav));
   }
   box.querySelectorAll("[data-sidechan]").forEach(b=> b.onclick = ()=>{
-    if(isMobile()){ sideCtx = b.dataset.sidechan; renderSideChannels(); renderRail(); }
+    if(isMobile()){ sideCtx = b.dataset.sidechan; ensureVoicePresenceSub(); renderSideChannels(); renderRail(); }
     else openGroup(b.dataset.sidechan);
   });
 }
@@ -1837,6 +1912,11 @@ function newPeer(id){
 function cleanupPeer(){
   clearTimeout(watchdog);
   groupJoining = false;
+  mediaCalls.forEach(c=>{ try{c.close();}catch(e){} }); mediaCalls.clear();
+  screenCalls.forEach(c=>{ try{c.close();}catch(e){} }); screenCalls.clear();
+  remoteStreams.clear(); remoteScreens.clear(); activeScreenPid = ""; remoteScreenCall = null;
+  pendingScreenCalls.forEach(p=>{ clearTimeout(p.timer); try{ p.call.close(); }catch(e){} });
+  pendingScreenCalls.clear();
   try{ if(hostConn) hostConn.close(); }catch(e){}
   guestConns.forEach(c=>{ try{c.close();}catch(e){} });
   guestConns.clear(); hostConn = null;
@@ -1863,8 +1943,9 @@ function createRoom(){
   peer.on("open", id=>{
     clearTimeout(watchdog); pendingCreate = false;
     myPeerId = id;
-    members = new Map([[id, { profile:publicProfile(), self:true }]]);
+    members = new Map([[id, { profile:publicProfile(), self:true, state:myMediaState() }]]);
     setRoomState("on");
+    syncVoicePresence(true); /* publica presenca + token do canal pros membros */
     toast("Sala " + roomCode + " criada! Manda o código pros amigos.");
     beep(880,.2);
   });
@@ -1891,7 +1972,7 @@ function joinRoom(code){
     myPeerId = id;
     hostConn = peer.connect(hostIdFor(code), { reliable:true, metadata:{ profile:publicProfile() } });
     hostConn.on("open", ()=>{
-      hostConn.send({ type:"hello", profile:publicProfile() });
+      hostConn.send({ type:"hello", profile:publicProfile(), state:myMediaState() });
     });
     hostConn.on("data", d=> handleData(d, "host"));
     hostConn.on("close", ()=>{
@@ -1906,8 +1987,8 @@ function joinRoom(code){
 }
 function leaveRoom(){
   const wasGroup = roomKind==="grupo";
-  if(roomState==="on") broadcast({type:"leave"});
-  endCall(true); stopScreenShare(true);
+  if(roomState==="on"){ broadcast({type:"leave"}); }
+  stopScreenShare(true); endCall(true);
   cleanupPeer(); members.clear(); roomCode = "";
   roomKind = "sala"; roomGroupId = ""; roomGroupName = "";
   pendingGroupObj = null; pendingGroupAction = undefined;
@@ -1925,17 +2006,23 @@ function setupGuestConn(conn){
       if(m) toast(m.profile.name + " saiu da sala.");
       broadcastMembers(); renderAll();
     }
-    closeCallWith(conn.peer);
+    closeCallWith(conn.peer); renderRemoteScreen();
   });
   conn.on("error", ()=>{});
   guestConns.set(conn.peer, conn);
 }
 function memberListPayload(){
-  return [...members.entries()].map(([peerId,m])=>({ peerId, profile:m.profile }));
+  return [...members.entries()].map(([peerId,m])=>({ peerId, profile:m.profile,
+    state: m.self ? myMediaState() : sanitizeMediaState(m.state) }));
+}
+function broadcastMediaState(){
+  if(roomState !== "on") return;
+  broadcast({ type:"media-state", state:myMediaState() });
 }
 function broadcastMembers(){
   const payload = { type:"members", members:memberListPayload() };
-  guestConns.forEach(c=>{ try{ c.send(payload); }catch(e){} });
+  /* so membros verificados (hello com token) recebem a lista */
+  guestConns.forEach((c,pid)=>{ if(members.has(pid)){ try{ c.send(payload); }catch(e){} } });
 }
 /* envia pra sala inteira (host distribui; convidado manda pro host distribuir) */
 function broadcast(data){
@@ -1944,7 +2031,7 @@ function broadcast(data){
   data._from = myPeerId;
   seenMsg.add(data._id);
   if(isHost){
-    guestConns.forEach(c=>{ try{ c.send(data); }catch(e){} });
+    guestConns.forEach((c,pid)=>{ if(members.has(pid)){ try{ c.send(data); }catch(e){} } });
   }else if(hostConn && hostConn.open){
     try{ hostConn.send(data); }catch(e){}
   }
@@ -1952,10 +2039,11 @@ function broadcast(data){
 function handleData(d, fromPeer, conn){
   if(!d || typeof d !== "object") return;
   /* host: recebe de convidado, redistribui pros outros */
+  if(isHost && fromPeer !== "host" && d.type !== "hello" && !members.has(fromPeer)) return;
   if(isHost && fromPeer !== "host" && d.type !== "hello"){
     if(d._id && seenMsg.has(d._id)) return;
     if(d._id) seenMsg.add(d._id);
-    guestConns.forEach((c,pid)=>{ if(pid !== fromPeer){ try{ c.send(d); }catch(e){} } });
+    guestConns.forEach((c,pid)=>{ if(pid !== fromPeer && members.has(pid)){ try{ c.send(d); }catch(e){} } });
   }else if(d._id){
     if(seenMsg.has(d._id)) return;
     seenMsg.add(d._id);
@@ -1963,56 +2051,61 @@ function handleData(d, fromPeer, conn){
   switch(d.type){
     case "hello": { /* só o host recebe */
       if(!isHost) return;
+      if(roomKind==="grupo" && roomToken && d.token !== roomToken){
+        /* sem o token que so membro le no Firestore: nao entra no canal */
+        if(conn){ try{ conn.send({ type:"join-denied" }); }catch(e){} setTimeout(()=>{ try{ conn.close(); }catch(e){} }, 350); }
+        return;
+      }
       d.profile = sanitizeProfile(d.profile);
-      members.set(fromPeer, { profile:d.profile, self:false });
-      if(conn) try{ conn.send({ type:"welcome", members:memberListPayload(), posts, chat }); }catch(e){}
+      members.set(fromPeer, { profile:d.profile, self:false, state:sanitizeMediaState(d.state) });
+      if(conn) try{ conn.send({ type:"welcome", members:memberListPayload(), posts, chat, token:roomToken }); }catch(e){}
       broadcastMembers(); renderAll();
       toast(d.profile.name + " entrou no canal 🔊 Voz " + roomVoiceChan + "! 🎉"); beep(1175,.18);
       const newPid = fromPeer;
-      if(sharingScreen && screenStream && !screenCalls.has(newPid)){
-        const sc = peer.call(newPid, screenStream, { metadata:{ profile:publicProfile(), kind:"screen" } });
-        if(sc){ screenCalls.set(newPid, sc); sc.on("close", ()=> screenCalls.delete(newPid)); sc.on("error", ()=> screenCalls.delete(newPid)); }
-      }
-      if(inCall && localStream){
-        setTimeout(()=>{
-          if(inCall && localStream && members.has(newPid) && !mediaCalls.has(newPid)){
-            const c = peer.call(newPid, localStream, { metadata:{ profile:publicProfile(), kind:callKind } });
-            if(c) setupMediaCall(c, newPid);
-          }
-        }, 1600);
-      }
+      /* quem entra depois recebe minha tela e minha voz/camera;
+         ensureMediaCall resolve quem liga pra quem (sem glare) */
+      ensureScreenCall(newPid, false);
+      if(inCall && localStream) ensureMediaCall(newPid, false);
+      broadcastMediaState();
+      break;
+    }
+    case "join-denied": {
+      clearTimeout(watchdog);
+      groupJoining = false;
+      setRoomState("err", "Não consegui entrar no canal de voz. Recarrega a página (pra pegar a BNET nova) e confere se as regras do Firestore foram publicadas — o passo a passo está em Ajuda / configurar Firebase.");
+      cleanupPeer();
       break;
     }
     case "welcome": {
+      if(joinToken && d.token !== joinToken){ try{ if(hostConn) hostConn.close(); }catch(e){} return; }
       clearTimeout(watchdog);
-      members = new Map((d.members||[]).map(m=>[cleanId(m.peerId), { profile:sanitizeProfile(m.profile), self:m.peerId===myPeerId }]));
+      members = new Map((d.members||[]).map(m=>[cleanId(m.peerId), { profile:sanitizeProfile(m.profile), self:m.peerId===myPeerId, state:sanitizeMediaState(m.state) }]));
       (d.posts||[]).map(sanitizePost).filter(Boolean).forEach(p=>{ if(!posts.some(x=>x.id===p.id)) posts.push(p); });
       posts.sort((a,b)=>b.time-a.time);
       (d.chat||[]).map(sanitizeMsg).filter(Boolean).forEach(m=>{ if(!chat.some(x=>x.id===m.id)) chat.push(m); });
       chat.sort((a,b)=>a.time-b.time);
       setRoomState("on"); renderAll();
       toast("Você entrou no canal 🔊 Voz " + roomVoiceChan + " de " + roomGroupName + "! 🎉"); beep(1175,.18);
+      broadcastMediaState();
+      flushPendingScreenCalls();
       if(roomKind==="grupo") finishGroupRoomEntry();
       break;
     }
     case "members": {
       const before = new Set(members.keys());
-      d.members = (d.members||[]).map(m=>({ peerId:cleanId(m.peerId), profile:sanitizeProfile(m.profile) }));
-      members = new Map(d.members.map(m=>[m.peerId, { profile:m.profile, self:m.peerId===myPeerId }]));
+      d.members = (d.members||[]).map(m=>({ peerId:cleanId(m.peerId), profile:sanitizeProfile(m.profile), state:sanitizeMediaState(m.state) }));
+      members = new Map(d.members.map(m=>[m.peerId, { profile:m.profile, self:m.peerId===myPeerId, state:m.state }]));
+      before.forEach(pid=>{ if(!members.has(pid)) closeCallWith(pid); });
       d.members.forEach(m=>{
         if(!before.has(m.peerId) && m.peerId!==myPeerId && roomState==="on"){
           toast(m.profile.name + " entrou no canal 🔊 Voz " + roomVoiceChan + "! 🎉");
-          if(inCall && localStream && !mediaCalls.has(m.peerId)){
-            const c = peer.call(m.peerId, localStream, { metadata:{ profile:publicProfile(), kind:callKind } });
-            if(c) setupMediaCall(c, m.peerId);
-          }
-          if(sharingScreen && screenStream && !screenCalls.has(m.peerId)){
-            const sc = peer.call(m.peerId, screenStream, { metadata:{ profile:publicProfile(), kind:"screen" } });
-            if(sc){ screenCalls.set(m.peerId, sc); sc.on("close", ()=> screenCalls.delete(m.peerId)); sc.on("error", ()=> screenCalls.delete(m.peerId)); }
-          }
+          if(inCall && localStream) ensureMediaCall(m.peerId, false);
+          ensureScreenCall(m.peerId, false);
+          broadcastMediaState();
         }
       });
-      renderAll();
+      renderAll(); renderRemoteScreen();
+      flushPendingScreenCalls();
       break;
     }
     case "profile": {
@@ -2023,6 +2116,34 @@ function handleData(d, fromPeer, conn){
     case "leave": {
       const m = members.get(d._from);
       if(m && d._from!==myPeerId) toast(m.profile.name + " saiu da sala.");
+      if(d._from && d._from!==myPeerId){ closeCallWith(d._from); renderRemoteScreen(); renderAll(); }
+      break;
+    }
+    case "media-state": {
+      const m = members.get(d._from);
+      if(m && d._from!==myPeerId){
+        m.state = sanitizeMediaState(d.state);
+        if(!m.state.screen && remoteScreens.has(d._from)){
+          const e = remoteScreens.get(d._from);
+          try{ e.call.close(); }catch(err){}
+          remoteScreens.delete(d._from);
+          if(activeScreenPid===d._from) activeScreenPid = [...remoteScreens.keys()][0] || (sharingScreen ? "self" : "");
+          renderRemoteScreen();
+        }
+        if(m.state.screen && !remoteScreens.has(d._from) && roomState==="on"){
+          const last = screenReqAt.get(d._from) || 0;
+          if(Date.now() - last > 4000){
+            screenReqAt.set(d._from, Date.now());
+            broadcast({ type:"screen-request", to:d._from });
+          }
+        }
+        if(m.state.inCall && inCall && localStream && !mediaCalls.has(d._from)) ensureMediaCall(d._from, false);
+        renderAll();
+      }
+      break;
+    }
+    case "screen-request": {
+      if(d.to===myPeerId && sharingScreen && d._from) ensureScreenCall(d._from, true);
       break;
     }
     case "post": {
@@ -2072,19 +2193,48 @@ function handleData(d, fromPeer, conn){
   }
 }
 
-/* ================= ligações ================= */
+/* ================= ligações =================
+   Correção câmera/tela: o PeerJS não renegocia uma chamada já aberta.
+   Por isso toda chamada de voz já nasce com áudio + uma trilha de vídeo
+   preta de reserva (canvas). Ligar a câmera = replaceTrack nessa trilha,
+   sem renegociar e sem derrubar o áudio. Quem entra depois recebe voz,
+   câmera e tela porque os membros antigos chamam o novato
+   (ensureMediaCall/ensureScreenCall) e o estado mic/cam/tela viaja pelo
+   canal de dados (media-state). */
 function others(){ return [...members.entries()].filter(([,m])=>!m.self); }
+function makeDummyVideoTrack(){
+  if(dummyVideoTrack && dummyVideoTrack.readyState === "live") return dummyVideoTrack;
+  try{
+    const c = document.createElement("canvas");
+    c.width = 320; c.height = 180;
+    const x = c.getContext("2d");
+    x.fillStyle = "#000"; x.fillRect(0, 0, 320, 180);
+    dummyVideoTrack = c.captureStream(5).getVideoTracks()[0];
+    return dummyVideoTrack;
+  }catch(e){ return null; }
+}
 async function getMedia(video){
-  if(localStream){
-    if(video && !localStream.getVideoTracks().length){
-      const v = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:facing } });
-      v.getVideoTracks().forEach(t=> localStream.addTrack(t));
+  if(!localStream){
+    if(video){
+      try{
+        localStream = await navigator.mediaDevices.getUserMedia({ audio:true, video:{ facingMode:facing } });
+        camOn = true;
+        return localStream;
+      }catch(e){
+        /* câmera negada/sem câmera não impede entrar só com voz */
+        mediaError(e, "câmera");
+        localStream = await navigator.mediaDevices.getUserMedia({ audio:true, video:false });
+        camOn = false;
+      }
+    }else{
+      localStream = await navigator.mediaDevices.getUserMedia({ audio:true, video:false });
+      camOn = false;
     }
+    const d = makeDummyVideoTrack();
+    if(d && !localStream.getVideoTracks().length) localStream.addTrack(d);
     return localStream;
   }
-  localStream = await navigator.mediaDevices.getUserMedia({
-    audio:true, video: video ? { facingMode:facing } : false
-  });
+  if(video && !camOn) await setCamera(true);
   return localStream;
 }
 function mediaError(e, what){
@@ -2096,145 +2246,281 @@ function mediaError(e, what){
   else
     toast("Não consegui acessar o " + what + ". Confere as permissões e tenta de novo.", true);
 }
+async function replaceVideoTrackEverywhere(track){
+  const jobs = [];
+  mediaCalls.forEach((c, pid)=>{
+    jobs.push((async ()=>{
+      try{
+        const pc = c.peerConnection;
+        if(!pc) return;
+        const sender = pc.getSenders().find(s=> s.track && s.track.kind === "video")
+                    || pc.getSenders().find(s=> !s.track);
+        if(sender) await sender.replaceTrack(track);
+        else recallPeer(pid); /* chamada antiga, sem vídeo negociado: refaz */
+      }catch(e){ console.warn("replaceTrack câmera", e); recallPeer(pid); }
+    })());
+  });
+  await Promise.all(jobs);
+}
+async function setCamera(on){
+  if(!localStream) return false;
+  if(on && camOn) return true;
+  if(on){
+    let track;
+    try{
+      const v = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:facing } });
+      track = v.getVideoTracks()[0];
+    }catch(e){ mediaError(e, "câmera"); return false; }
+    const old = localStream.getVideoTracks()[0];
+    if(old) localStream.removeTrack(old);
+    localStream.addTrack(track);
+    camOn = true; callKind = "video";
+    await replaceVideoTrackEverywhere(track);
+    if(old && old !== dummyVideoTrack) old.stop();
+  }else{
+    const old = localStream.getVideoTracks()[0];
+    const d = makeDummyVideoTrack();
+    camOn = false; callKind = "voice";
+    if(d){
+      if(old) localStream.removeTrack(old);
+      localStream.addTrack(d);
+      await replaceVideoTrackEverywhere(d);
+    }
+    if(old && old !== d) old.stop(); /* luz da câmera apaga de verdade */
+  }
+  broadcastMediaState();
+  syncVoicePresence(true);
+  updateCallUI(); renderSideChannels();
+  return true;
+}
+function recallPeer(pid){
+  const old = mediaCalls.get(pid);
+  if(old){ try{ old.close(); }catch(e){} mediaCalls.delete(pid); }
+  if(inCall && localStream && members.has(pid))
+    setTimeout(()=> ensureMediaCall(pid, true), 400);
+}
+/* Quem liga pra quem: o peerId menor chama, o maior espera (sem os dois
+   ligarem ao mesmo tempo e se rejeitarem). Se ninguém chamar em ~2s,
+   quem está na chamada chama mesmo assim. */
+function ensureMediaCall(pid, force){
+  if(!peer || !inCall || !localStream || !members.has(pid) || pid === myPeerId) return;
+  if(mediaCalls.has(pid)) return;
+  if(!force && myPeerId > pid){
+    setTimeout(()=>{
+      if(inCall && localStream && members.has(pid) && !mediaCalls.has(pid)) ensureMediaCall(pid, true);
+    }, 2000);
+    return;
+  }
+  const call = peer.call(pid, localStream, { metadata:{ profile:publicProfile(), kind: camOn ? "video" : "voice", state:myMediaState(), renegotiate:!!force } });
+  if(call){ call._bnetOutgoing = true; setupMediaCall(call, pid); }
+}
 async function startCall(targetPeerId, video){
   if(roomState!=="on" || roomKind!=="grupo"){
     toast("Chat de voz mora dentro de um grupo: abre um grupo e entra num canal 🔊 Voz dele.", true);
     if(currentGroup()) showView("grupo"); else showView("grupos");
     return;
   }
-  const targets = targetPeerId ? [[targetPeerId, members.get(targetPeerId)]] : others();
-  if(!targets.length || !targets[0][1]){
-    if(roomKind==="grupo" && !targetPeerId){
-      let stream0;
-      try{ stream0 = await getMedia(video); }
-      catch(e){ mediaError(e, video ? "microfone/câmera" : "microfone"); return; }
-      inCall = true; callKind = video ? "video" : "voice";
-      showView("call"); updateCallUI();
-      toast("Você entrou no canal 🔊 Voz " + roomVoiceChan + " — quem do grupo clicar no canal entra direto aqui. 🔊");
-      return;
-    }
-    toast("Ninguém mais neste canal de voz ainda. Chama a galera do grupo pra entrar!", true); showView("grupo"); return;
-  }
-  let stream;
-  try{ stream = await getMedia(video); }
+  try{ await getMedia(video); }
   catch(e){ mediaError(e, video ? "microfone/câmera" : "microfone"); return; }
-  inCall = true; callKind = video ? "video" : "voice";
-  showView("call"); updateCallUI();
-  targets.forEach(([pid])=>{
-    if(mediaCalls.has(pid)) return;
-    const call = peer.call(pid, stream, { metadata:{ profile:publicProfile(), kind:callKind } });
-    if(call) setupMediaCall(call, pid);
-  });
-  toast(video ? "Vídeo ligado no canal! 🎥" : "Você está no canal de voz! 🔊");
+  inCall = true;
+  callKind = camOn ? "video" : "voice";
+  showView("call");
+  applySpeakerphone();
+  updateCallUI();
+  broadcastMediaState();
+  syncVoicePresence(true);
+  const targets = targetPeerId ? [targetPeerId] : others().map(([pid])=> pid);
+  targets.forEach(pid=> ensureMediaCall(pid, false));
+  toast(camOn ? "Vídeo ligado no canal! 🎥" : "Você está no canal de voz! 🔊");
 }
 function setupMediaCall(call, pid){
   mediaCalls.set(pid, call);
   call.on("stream", remote=>{
-    const tile = document.querySelector('[data-tile="'+esc(pid)+'"] video');
-    if(tile){ tile.srcObject = remote; tile.muted = false; }
+    call._bnetStream = true;
+    mediaRetry.delete(pid);
+    remoteStreams.set(pid, remote);
+    remote.getVideoTracks().forEach(t=>{ t.onmute = t.onunmute = ()=> updateCallUI(); });
+    const m = members.get(pid);
+    if(m && !m.state && remote.getVideoTracks().length) m.state = { mic:true, cam:true, screen:false, inCall:true };
     updateCallUI();
   });
-  call.on("close", ()=>{ mediaCalls.delete(pid); updateCallUI(); });
-  call.on("error", ()=>{ mediaCalls.delete(pid); updateCallUI(); });
+  const drop = ()=>{
+    if(mediaCalls.get(pid) === call){ mediaCalls.delete(pid); remoteStreams.delete(pid); }
+    updateCallUI();
+  };
+  call.on("close", drop);
+  call.on("error", drop);
+  const pc = call.peerConnection;
+  if(pc) pc.oniceconnectionstatechange = ()=>{
+    if(pc.iceConnectionState === "failed" && mediaCalls.get(pid) === call && inCall && members.has(pid)){
+      const n = (mediaRetry.get(pid) || 0) + 1;
+      mediaRetry.set(pid, n);
+      if(n <= 3) recallPeer(pid);
+    }
+  };
+  /* chamada que nunca entrega stream (glare com versão antiga, ICE preso):
+     refaz uma vez ou outra em vez de ficar muda pra sempre */
+  setTimeout(()=>{
+    if(mediaCalls.get(pid) === call && !call._bnetStream && inCall && members.has(pid)){
+      const n = (mediaRetry.get(pid) || 0) + 1;
+      mediaRetry.set(pid, n);
+      if(n <= 3) recallPeer(pid);
+    }
+  }, 7000);
   updateCallUI();
 }
 function onIncomingCall(call){
   const meta = call.metadata || {};
-  if(meta.kind === "screen"){
-    call.answer();
-    remoteScreenCall = call;
-    call.on("stream", remote=>{
-      const v = $("#screenVideo");
-      v.srcObject = remote; v.muted = false;
-      $("#screenWrap").classList.add("on");
-      $("#screenWho").textContent = "🖥️ " + (meta.profile ? sanitizeProfile(meta.profile).name : "Um amigo") + " está compartilhando a tela";
-      $("#screenStop").style.display = "none";
-      showView("call");
-      toast((meta.profile ? sanitizeProfile(meta.profile).name : "Um amigo") + " começou a compartilhar a tela!");
-      beep(1047,.2);
-    });
-    call.on("close", ()=>{
-      if(remoteScreenCall === call && !sharingScreen){
-        $("#screenWrap").classList.remove("on");
-        $("#screenVideo").srcObject = null;
-        toast("O compartilhamento de tela terminou.");
-      }
-      if(remoteScreenCall === call) remoteScreenCall = null;
-    });
-    return;
-  }
+  if(meta.kind === "screen"){ handleRemoteScreenCall(call, meta); return; }
   /* voz/vídeo dentro do canal: conecta automático, sem aceitar nada */
   if(roomKind!=="grupo" || roomState!=="on" || !members.has(call.peer)){ try{ call.close(); }catch(e){} return; }
-  if(mediaCalls.has(call.peer)){ try{ call.close(); }catch(e){} return; } /* já conectado em malha */
+  const existing = mediaCalls.get(call.peer);
+  if(existing && existing !== call){
+    if(meta.renegotiate){
+      /* o outro lado refez a chamada (ex.: ligou a câmera numa chamada
+         antiga sem vídeo): a nova substitui a velha */
+      try{ existing.close(); }catch(e){}
+      mediaCalls.delete(call.peer);
+    }else if(existing._bnetOutgoing && myPeerId < call.peer){
+      try{ call.close(); }catch(e){} return; /* minha chamada é a oficial */
+    }else if(existing._bnetOutgoing){
+      try{ existing.close(); }catch(e){}
+      mediaCalls.delete(call.peer);
+    }else{
+      try{ call.close(); }catch(e){} return; /* já estou conectado com ele */
+    }
+  }
+  const m = members.get(call.peer);
+  if(m){
+    if(meta.profile) m.profile = sanitizeProfile(meta.profile);
+    if(meta.state) m.state = sanitizeMediaState(meta.state);
+  }
   const answerAuto = stream=>{
-    if(mediaCalls.has(call.peer)){ try{ call.close(); }catch(e){} return; }
+    if(mediaCalls.has(call.peer) && mediaCalls.get(call.peer) !== call){ try{ call.close(); }catch(e){} return; }
     inCall = true;
-    if(meta.kind === "video") callKind = "video";
+    callKind = camOn ? "video" : "voice";
     call.answer(stream);
     setupMediaCall(call, call.peer);
     if(currentView!=="call") showView("call");
+    applySpeakerphone();
+    broadcastMediaState();
+    syncVoicePresence(true);
     updateCallUI();
   };
   if(localStream){ answerAuto(localStream); return; }
-  getMedia(meta.kind === "video").then(answerAuto).catch(e=>{
-    mediaError(e, meta.kind === "video" ? "microfone/câmera" : "microfone");
+  /* respondo com voz + vídeo de reserva; minha câmera só liga se EU ligar */
+  getMedia(false).then(answerAuto).catch(e=>{
+    mediaError(e, "microfone");
     try{ call.close(); }catch(err){}
   });
 }
 function closeCallWith(pid){
   const c = mediaCalls.get(pid);
   if(c){ try{c.close();}catch(e){} mediaCalls.delete(pid); }
+  remoteStreams.delete(pid);
   const s = screenCalls.get(pid);
   if(s){ try{s.close();}catch(e){} screenCalls.delete(pid); }
+  const rs = remoteScreens.get(pid);
+  if(rs){ try{ rs.call.close(); }catch(e){} remoteScreens.delete(pid); }
+  if(activeScreenPid === pid) activeScreenPid = [...remoteScreens.keys()][0] || (sharingScreen ? "self" : "");
+  mediaRetry.delete(pid);
 }
 function endCall(silent){
   const wasIn = inCall;
+  stopScreenShare(true);
+  inCall = false; camOn = false; callKind = "voice";
+  if(wasIn) broadcastMediaState();
   mediaCalls.forEach(c=>{ try{c.close();}catch(e){} });
   mediaCalls.clear();
-  if(localStream){ localStream.getTracks().forEach(t=>t.stop()); localStream = null; }
-  inCall = false;
-  if(wasIn && !silent){
-    broadcast({ type:"call-ended", name:me.name });
-    toast("Ligação encerrada.");
+  remoteStreams.clear(); mediaRetry.clear();
+  if(localStream){ localStream.getTracks().forEach(t=> t.stop()); localStream = null; }
+  dummyVideoTrack = null;
+  restoreSpeakerphone();
+  if(wasIn && !silent) toast("Ligação encerrada.");
+  syncVoicePresence(true);
+  updateCallUI(); renderSideChannels();
+}
+/* Autoplay: vídeo remoto nasce mudo (o navegador deixa tocar), depois
+   tenta desmutar. Se bloquear, aparece o botão "tocar pra ouvir/ver"
+   em vez de ficar preto/carregando pra sempre. */
+function showUnmuteBtn(){
+  const b = $("#unmuteAll");
+  if(b && (inCall || remoteScreens.size)) b.style.display = "";
+}
+function playRemoteVideo(el, wantSound){
+  if(!el || !el.srcObject) return;
+  el.playsInline = true;
+  el.autoplay = true;
+  if(!wantSound || deafened){ el.muted = true; const p0 = el.play(); if(p0 && p0.catch) p0.catch(()=>{}); return; }
+  el.muted = true;
+  const p = el.play();
+  const tryUnmute = ()=>{
+    el.muted = false;
+    const p2 = el.play();
+    if(p2 && p2.catch) p2.catch(()=>{ el.muted = true; el.play().catch(()=>{}); showUnmuteBtn(); });
+    setTimeout(()=>{
+      if(el.srcObject && el.paused && !el.muted){ el.muted = true; el.play().catch(()=>{}); showUnmuteBtn(); }
+    }, 350);
+  };
+  if(p && p.then) p.then(tryUnmute).catch(()=> showUnmuteBtn());
+  else tryUnmute();
+}
+function attachTileVideo(pid, m){
+  const v = document.querySelector('[data-tile="' + pid + '"] video');
+  if(!v) return;
+  if(m.self){
+    if(localStream && camOn){
+      if(v.srcObject !== localStream) v.srcObject = localStream;
+      v.muted = true; v.playsInline = true; v.style.display = "";
+      const p = v.play(); if(p && p.catch) p.catch(()=>{});
+    }else{
+      v.style.display = "none";
+      if(v.srcObject) v.srcObject = null;
+    }
+    return;
   }
-  updateCallUI();
+  const remote = remoteStreams.get(pid);
+  if(!remote){ v.style.display = "none"; if(v.srcObject) v.srcObject = null; return; }
+  if(v.srcObject !== remote) v.srcObject = remote;
+  applySinkTo(v);
+  const vt = remote.getVideoTracks()[0];
+  const st = m.state ? sanitizeMediaState(m.state) : null;
+  /* câmera aparece se o estado diz que ligou; versão antiga sem estado:
+     se chegou trilha de vídeo, é câmera de verdade */
+  const showVideo = !!vt && !vt.muted && (st ? st.cam : true);
+  v.style.display = showVideo ? "" : "none";
+  playRemoteVideo(v, true);
 }
 function renderTiles(){
   const box = $("#tiles"); if(!box || !me) return;
   const list = [...members.entries()];
   if(!list.length){
+    tilesSig = "";
     box.innerHTML = '<div class="tile"><div class="fallback">'+avatarHTML(me)+
       '<div class="nm">'+esc(me.name)+'</div><div class="st">Entre numa sala pra ligar pros amigos</div></div></div>';
     return;
   }
-  const prev = {};
-  box.querySelectorAll("[data-tile]").forEach(t=>{
-    const v = t.querySelector("video");
-    if(v && v.srcObject) prev[t.dataset.tile] = v.srcObject;
-  });
+  const sig = list.map(([pid,m])=>{
+    const st = m.self ? myMediaState() : sanitizeMediaState(m.state);
+    return pid + ":" + m.profile.name + ":" + (st.cam?1:0) + (st.mic?1:0) + (st.screen?1:0) + ":" + (mediaCalls.has(pid)?1:0) + ":" + (inCall?1:0);
+  }).join("|");
+  if(sig === tilesSig && box.querySelector("[data-tile]")){
+    list.forEach(([pid,m])=> attachTileVideo(pid, m));
+    return;
+  }
+  tilesSig = sig;
   box.innerHTML = list.map(([pid,m])=>{
     const p = m.profile;
-    const inThisCall = m.self ? inCall : mediaCalls.has(pid);
-    const st = m.self
-      ? (inCall ? (callKind==="video" ? "Você · câmera ligada" : "Você · só voz") : "Você")
-      : (inThisCall ? "Na ligação" : "Na sala · fora da ligação");
+    const st = m.self ? myMediaState() : sanitizeMediaState(m.state);
+    const status = m.self
+      ? (inCall ? (camOn ? "Você · câmera ligada" : "Você · só voz") : "Você")
+      : (st.screen ? "Compartilhando a tela" : st.cam ? "Câmera ligada" : mediaCalls.has(pid) ? "Na ligação · só voz" : "No canal");
     return '<div class="tile" data-tile="'+esc(pid)+'">'+
-      '<div class="fallback">'+avatarHTML(p)+'<div class="nm">'+esc(p.name)+'</div><div class="st">'+st+"</div></div>"+
-      '<video autoplay playsinline '+(m.self?"muted":"")+'></video>'+
-      '<span class="tag">'+esc(m.self ? "Você" : p.name)+"</span></div>";
+      '<div class="fallback">'+avatarHTML(p)+'<div class="nm">'+esc(p.name)+'</div><div class="st">'+status+"</div></div>"+
+      '<video autoplay playsinline muted></video>'+
+      '<span class="tag">'+esc(m.self ? "Você" : p.name)+(!st.mic ? ' <span class="muted-ic">'+IC.micOff+"</span>" : "")+"</span></div>";
   }).join("");
-  list.forEach(([pid,m])=>{
-    const v = box.querySelector('[data-tile="'+esc(pid)+'"] video');
-    if(!v) return;
-    if(m.self && localStream && localStream.getVideoTracks().length && callKind==="video"){
-      v.srcObject = localStream; v.muted = true;
-    }else if(prev[pid]){
-      v.srcObject = prev[pid];
-    }else{
-      v.style.display = "none";
-    }
-    if(v.srcObject && v.srcObject.getVideoTracks && v.srcObject.getVideoTracks().length) v.style.display = "";
-  });
+  list.forEach(([pid,m])=> attachTileVideo(pid, m));
 }
 function updateCallUI(){
   renderTiles();
@@ -2251,13 +2537,18 @@ function updateCallUI(){
   $("#callControls").style.display = inCall ? "flex" : "none";
   $("#callStarters").style.display = (!inCall && inGroupVoice) ? "flex" : "none";
   const muted = localStream && localStream.getAudioTracks()[0] && !localStream.getAudioTracks()[0].enabled;
-  const camOff = !localStream || !localStream.getVideoTracks().length ||
-    (localStream.getVideoTracks()[0] && !localStream.getVideoTracks()[0].enabled);
   $("#ctlMute").innerHTML = (muted ? IC.micOff : IC.mic) + "<span>" + (muted ? "Desmutar" : "Mutar") + "</span>";
   $("#ctlMute").classList.toggle("off", !!muted);
-  $("#ctlCam").innerHTML = (camOff ? IC.camOff : IC.cam) + "<span>Câmera</span>";
-  $("#ctlCam").classList.toggle("off", !!camOff);
+  $("#ctlCam").innerHTML = (camOn ? IC.cam : IC.camOff) + "<span>Câmera</span>";
+  $("#ctlCam").classList.toggle("off", !camOn);
   $("#ctlFlip").innerHTML = IC.flip + "<span>Virar</span>";
+  const spk = $("#ctlSpeaker");
+  if(spk){
+    spk.innerHTML = (speakerOn ? IC.speaker : IC.headphone) + "<span>Viva-voz</span>";
+    spk.classList.toggle("off", !speakerOn);
+    spk.title = speakerOn ? "Viva-voz ligado — toca pra ouvir no ouvido/fone" : "Viva-voz desligado — toca pra ligar o alto-falante";
+    spk.setAttribute("aria-pressed", speakerOn ? "true" : "false");
+  }
   $("#ctlShare").innerHTML = IC.screen + "<span>" + (sharingScreen ? "Parar tela" : "Tela") + "</span>";
   $("#ctlHang").innerHTML = IC.hang + "<span>Sair do canal</span>";
 }
@@ -2266,33 +2557,17 @@ $("#ctlMute").onclick = ()=>{
   const t = localStream.getAudioTracks()[0]; if(!t) return;
   t.enabled = !t.enabled;
   toast(t.enabled ? "Microfone ligado." : "Microfone mutado. Ninguém te ouve.");
-  updateCallUI();
+  broadcastMediaState();
+  syncVoicePresence(true);
+  updateCallUI(); renderSideChannels();
 };
 $("#ctlCam").onclick = async ()=>{
   if(!localStream) return;
-  let t = localStream.getVideoTracks()[0];
-  if(!t){
-    try{
-      const v = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:facing } });
-      t = v.getVideoTracks()[0];
-      localStream.addTrack(t);
-      callKind = "video";
-      mediaCalls.forEach(c=>{
-        try{
-          const sender = c.peerConnection.getSenders().find(s=>!s.track || s.track.kind==="video");
-          if(sender) sender.replaceTrack(t);
-        }catch(e){}
-      });
-      toast("Câmera ligada!");
-    }catch(e){ mediaError(e, "câmera"); return; }
-  }else{
-    t.enabled = !t.enabled;
-    toast(t.enabled ? "Câmera ligada." : "Câmera desligada.");
-  }
-  updateCallUI();
+  const ok = await setCamera(!camOn);
+  if(ok) toast(camOn ? "Câmera ligada! A galera já está te vendo. 🎥" : "Câmera desligada.");
 };
 $("#ctlFlip").onclick = async ()=>{
-  if(!localStream || !localStream.getVideoTracks().length){
+  if(!localStream || !camOn){
     toast("Liga a câmera primeiro pra virar ela."); return;
   }
   facing = facing === "user" ? "environment" : "user";
@@ -2301,20 +2576,127 @@ $("#ctlFlip").onclick = async ()=>{
       .catch(()=> navigator.mediaDevices.getUserMedia({ video:{ facingMode:facing } }));
     const nt = v.getVideoTracks()[0];
     const ot = localStream.getVideoTracks()[0];
-    localStream.removeTrack(ot); ot.stop(); localStream.addTrack(nt);
-    mediaCalls.forEach(c=>{
-      try{
-        const sender = c.peerConnection.getSenders().find(s=>s.track && s.track.kind==="video");
-        if(sender) sender.replaceTrack(nt);
-      }catch(e){}
-    });
+    if(ot) localStream.removeTrack(ot);
+    localStream.addTrack(nt);
+    await replaceVideoTrackEverywhere(nt);
+    if(ot && ot !== dummyVideoTrack) ot.stop();
     updateCallUI();
   }catch(e){ mediaError(e, "outra câmera"); }
 };
 $("#ctlHang").onclick = ()=>{ if(roomKind==="grupo" && roomState==="on"){ leaveRoom(); showView("grupo"); } else endCall(false); };
 $("#ctlShare").onclick = ()=> sharingScreen ? stopScreenShare(false) : shareScreen();
+const unmuteBtn = $("#unmuteAll");
+if(unmuteBtn) unmuteBtn.onclick = ()=>{
+  unmuteBtn.style.display = "none";
+  document.querySelectorAll("#tiles video").forEach(v=>{ if(v.srcObject){ v.muted = deafened; v.play().catch(()=>{}); } });
+  const sv = $("#screenVideo");
+  if(sv && sv.srcObject && !sharingScreen){ sv.muted = deafened; sv.play().catch(()=>{}); }
+};
+
+/* ================= viva-voz / saída de áudio =================
+   App Android: ponte nativa (AudioManager). Navegador com setSinkId:
+   troca a saída dos vídeos remotos. PC: seletor de saída. Sem suporte:
+   aviso honesto, sem fingir que trocou. */
+function androidSpeakerBridge(){
+  try{
+    const p = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BnetScreen;
+    return (p && typeof p.setSpeakerphone === "function") ? p : null;
+  }catch(e){ return null; }
+}
+async function applySpeakerphone(){
+  const bridge = androidSpeakerBridge();
+  if(bridge){
+    try{ await bridge.setSpeakerphone({ on: speakerOn }); return true; }
+    catch(e){ console.warn("Viva-voz Android", e); return false; }
+  }
+  if(audioOutId) document.querySelectorAll("#tiles video, #screenVideo").forEach(applySinkTo);
+  return !!audioOutId;
+}
+async function restoreSpeakerphone(){
+  const bridge = androidSpeakerBridge();
+  if(bridge){ try{ await bridge.setSpeakerphone({ on:false, restore:true }); }catch(e){} }
+}
+function applySinkTo(el){
+  if(el && audioOutId && typeof el.setSinkId === "function")
+    el.setSinkId(audioOutId).catch(()=>{});
+}
+async function listAudioOutputs(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return [];
+  try{
+    const ds = await navigator.mediaDevices.enumerateDevices();
+    return ds.filter(d=> d.kind === "audiooutput");
+  }catch(e){ return []; }
+}
+function setAudioOutput(deviceId, label){
+  audioOutId = deviceId; audioOutLabel = label || "";
+  document.querySelectorAll("#tiles video, #screenVideo").forEach(applySinkTo);
+}
+function toggleAudioOutMenu(outs){
+  const menu = $("#audioOutMenu");
+  if(!menu) return;
+  if(menu.style.display !== "none" && menu.innerHTML){ menu.style.display = "none"; return; }
+  menu.innerHTML = '<div class="aout-title">🔊 Saída de áudio</div>' + outs.map((d,i)=>
+    '<button type="button" class="aout-item'+(d.deviceId===audioOutId ? " on" : "")+'" data-aout="'+esc(d.deviceId)+'">'+
+    esc(d.label || ("Saída de áudio " + (i+1))) + "</button>").join("");
+  menu.style.display = "";
+  menu.querySelectorAll("[data-aout]").forEach(b=> b.onclick = ()=>{
+    const d = outs.find(x=> x.deviceId === b.dataset.aout);
+    setAudioOutput(b.dataset.aout, d ? d.label : "");
+    speakerOn = !d || /speaker|alto|default|padr/i.test(d.label || "") || d.deviceId === "default";
+    menu.style.display = "none";
+    toast("Saída de áudio: " + (audioOutLabel || "padrão do sistema") + " 🔊");
+    updateCallUI();
+  });
+}
+const speakerBtn = $("#ctlSpeaker");
+if(speakerBtn) speakerBtn.onclick = async ()=>{
+  const bridge = androidSpeakerBridge();
+  if(bridge){
+    speakerOn = !speakerOn;
+    const ok = await applySpeakerphone();
+    toast(ok
+      ? (speakerOn ? "Viva-voz ligado 🔊" : "Viva-voz desligado — som no ouvido/fone 🎧")
+      : "Não consegui trocar a saída de som neste aparelho.", !ok);
+    updateCallUI();
+    return;
+  }
+  const canSink = typeof HTMLMediaElement !== "undefined" && "setSinkId" in HTMLMediaElement.prototype;
+  const outs = canSink ? await listAudioOutputs() : [];
+  if(!canSink || outs.length < 2){
+    toast("Este navegador não deixa a BNET trocar a saída de som por aqui. No celular, o viva-voz funciona no app Android da BNET; no PC, troca a saída nas configurações de som do sistema.", true);
+    return;
+  }
+  if(isMobile()){
+    speakerOn = !speakerOn;
+    const pick = speakerOn
+      ? (outs.find(d=> /speaker|alto|viva/i.test(d.label || "")) || outs.find(d=> d.deviceId === "default") || outs[0])
+      : (outs.find(d=> /earpiece|ouvido|headset|fone|headphone/i.test(d.label || "")) || outs.find(d=> d.deviceId !== "default") || outs[0]);
+    setAudioOutput(pick.deviceId, pick.label);
+    toast(speakerOn ? "Viva-voz ligado 🔊" : "Viva-voz desligado — som no ouvido/fone 🎧");
+    updateCallUI();
+    return;
+  }
+  toggleAudioOutMenu(outs); /* PC: seletor de saída de áudio */
+};
 
 /* ================= compartilhar tela ================= */
+function ensureScreenCall(pid, force){
+  if(!sharingScreen || !screenStream || !peer || !members.has(pid) || pid === myPeerId) return;
+  const existing = screenCalls.get(pid);
+  if(existing && !force) return;
+  if(existing){ try{ existing.close(); }catch(e){} screenCalls.delete(pid); }
+  const call = peer.call(pid, screenStream, { metadata:{ profile:publicProfile(), kind:"screen", state:myMediaState() } });
+  if(!call) return;
+  screenCalls.set(pid, call);
+  const drop = ()=>{ if(screenCalls.get(pid) === call) screenCalls.delete(pid); };
+  call.on("close", drop);
+  call.on("error", drop);
+  const pc = call.peerConnection;
+  if(pc) pc.oniceconnectionstatechange = ()=>{
+    if(pc.iceConnectionState === "failed" && sharingScreen && members.has(pid))
+      setTimeout(()=> ensureScreenCall(pid, true), 900);
+  };
+}
 async function shareScreen(){
   if(roomState!=="on" || roomKind!=="grupo"){
     toast("Compartilhar tela é dentro do canal de voz de um grupo: abre um grupo e entra num canal 🔊 Voz dele.", true);
@@ -2322,52 +2704,166 @@ async function shareScreen(){
     return;
   }
   if(!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){
-    toast("Este navegador (geralmente no celular) não deixa compartilhar a tela inteira. Você pode compartilhar sua câmera na chamada de vídeo — e ver a tela de quem está no PC.", true);
+    toast("Este navegador (geralmente no celular) não deixa compartilhar a tela inteira. Você pode compartilhar sua câmera na chamada de vídeo — e ver a tela de quem está no PC. No app Android da BNET, compartilhar tela funciona.", true);
     showView("call");
     return;
   }
   let stream;
   try{
-    stream = await navigator.mediaDevices.getDisplayMedia({ video:true, audio:true });
+    stream = await navigator.mediaDevices.getDisplayMedia({ video:{ frameRate:{ ideal:30, max:30 } }, audio:true });
   }catch(e){
-    if(e && e.name === "NotAllowedError")
-      toast("Compartilhamento cancelado ou negado. No celular isso é comum — tenta pelo PC, ou compartilha a câmera no vídeo.", true);
-    else
-      toast("Não consegui compartilhar a tela neste aparelho/navegador. No PC funciona melhor; no celular, compartilha a câmera.", true);
-    return;
-  }
-  screenStream = stream; sharingScreen = true;
-  const v = $("#screenVideo");
-  v.srcObject = stream; v.muted = true;
-  $("#screenWrap").classList.add("on");
-  $("#screenWho").textContent = "🖥️ Você está compartilhando sua tela";
-  $("#screenStop").style.display = "";
-  showView("call"); updateCallUI();
-  others().forEach(([pid])=>{
-    const call = peer.call(pid, stream, { metadata:{ profile:publicProfile(), kind:"screen" } });
-    if(call){
-      screenCalls.set(pid, call);
-      call.on("close", ()=> screenCalls.delete(pid));
-      call.on("error", ()=> screenCalls.delete(pid));
+    if(e && e.name === "NotAllowedError"){
+      toast("Compartilhamento cancelado ou negado. No celular isso é comum — tenta pelo PC ou pelo app Android, ou compartilha a câmera no vídeo.", true);
+      return;
     }
-  });
+    try{ stream = await navigator.mediaDevices.getDisplayMedia({ video:true, audio:false }); }
+    catch(e2){
+      toast("Não consegui compartilhar a tela neste aparelho/navegador. No PC funciona melhor; no celular, usa o app Android ou compartilha a câmera.", true);
+      return;
+    }
+  }
+  screenStream = stream; sharingScreen = true; activeScreenPid = "self";
   const vt = stream.getVideoTracks()[0];
-  if(vt) vt.onended = ()=> stopScreenShare(false);
-  toast(others().length ? "Tela compartilhada! A galera já está vendo." : "Tela pronta pra compartilhar — quando alguém do grupo entrar na ligação, já vê sua tela.");
+  if(vt){ try{ vt.contentHint = "detail"; }catch(e){} vt.onended = ()=> stopScreenShare(false); }
+  showView("call");
+  renderRemoteScreen();
+  updateCallUI();
+  others().forEach(([pid])=> ensureScreenCall(pid, true));
+  broadcastMediaState();
+  syncVoicePresence(true);
+  renderSideChannels();
+  toast(others().length ? "Tela compartilhada! A galera já está vendo. 🖥️" : "Tela pronta pra compartilhar — quando alguém do grupo entrar no canal, já vê sua tela.");
 }
 function stopScreenShare(silent){
   if(!sharingScreen && !screenStream) return;
+  sharingScreen = false;
   screenCalls.forEach(c=>{ try{c.close();}catch(e){} });
   screenCalls.clear();
-  if(screenStream){ screenStream.getTracks().forEach(t=>t.stop()); screenStream = null; }
-  sharingScreen = false;
-  if(!remoteScreenCall){
-    $("#screenWrap").classList.remove("on");
-    $("#screenVideo").srcObject = null;
-  }
-  $("#screenStop").style.display = "none";
+  if(screenStream){ screenStream.getTracks().forEach(t=> t.stop()); screenStream = null; }
+  if(activeScreenPid === "self") activeScreenPid = [...remoteScreens.keys()][0] || "";
+  broadcastMediaState();
+  syncVoicePresence(true);
+  renderRemoteScreen();
   if(!silent) toast("Você parou de compartilhar a tela.");
-  updateCallUI();
+  updateCallUI(); renderSideChannels();
+}
+function flushPendingScreenCalls(){
+  pendingScreenCalls.forEach((p, pid)=>{
+    if(members.has(pid)){
+      pendingScreenCalls.delete(pid);
+      clearTimeout(p.timer);
+      handleRemoteScreenCall(p.call, p.meta);
+    }
+  });
+}
+function handleRemoteScreenCall(call, meta){
+  const pid = call.peer;
+  if(roomKind!=="grupo" || (roomState!=="on" && roomState!=="wait")){ try{ call.close(); }catch(e){} return; }
+  if(!members.has(pid)){
+    /* tela chegou antes da lista de membros: segura ate confirmar que
+       quem mandou e membro verificado do canal */
+    const old = pendingScreenCalls.get(pid);
+    if(old){ clearTimeout(old.timer); try{ old.call.close(); }catch(e){} }
+    const timer = setTimeout(()=>{
+      pendingScreenCalls.delete(pid);
+      try{ call.close(); }catch(e){}
+    }, 8000);
+    pendingScreenCalls.set(pid, { call, meta, timer });
+    return;
+  }
+  const prev = remoteScreens.get(pid);
+  if(prev && prev.call !== call){ try{ prev.call.close(); }catch(e){} }
+  const entry = { call, stream:null, profile:sanitizeProfile(meta.profile) };
+  remoteScreens.set(pid, entry);
+  remoteScreenCall = call;
+  activeScreenPid = pid;
+  call.answer(); /* só recebo a tela; minha voz vai na chamada de voz */
+  const m = members.get(pid);
+  if(m){
+    if(meta.profile) m.profile = sanitizeProfile(meta.profile);
+    m.state = Object.assign(sanitizeMediaState(m.state), { screen:true });
+  }
+  showView("call");
+  renderRemoteScreen();
+  updateCallUI(); renderSideChannels();
+  toast(entry.profile.name + " começou a compartilhar a tela! 🖥️");
+  beep(1047,.2);
+  call.on("stream", remote=>{
+    entry.stream = remote;
+    remote.getVideoTracks().forEach(t=>{ t.onmute = t.onunmute = ()=> renderRemoteScreen(); t.onended = ()=> renderRemoteScreen(); });
+    renderRemoteScreen();
+  });
+  const drop = ()=>{
+    if(remoteScreens.get(pid) === entry){
+      remoteScreens.delete(pid);
+      if(activeScreenPid === pid) activeScreenPid = [...remoteScreens.keys()][0] || (sharingScreen ? "self" : "");
+      renderRemoteScreen(); updateCallUI(); renderSideChannels();
+    }
+  };
+  call.on("close", drop);
+  call.on("error", drop);
+  /* se a tela não chegar, pede pro amigo mandar de novo */
+  setTimeout(()=>{
+    if(remoteScreens.get(pid) === entry && !entry.stream && roomState === "on"){
+      screenReqAt.set(pid, Date.now());
+      broadcast({ type:"screen-request", to:pid });
+    }
+  }, 5000);
+}
+function renderScreenSwitcher(){
+  const box = $("#screenSwitch");
+  if(!box) return;
+  const items = [];
+  if(sharingScreen) items.push({ pid:"self", name:"Sua tela" });
+  remoteScreens.forEach((e, pid)=> items.push({ pid, name:e.profile.name }));
+  if(items.length < 2){ box.innerHTML = ""; box.style.display = "none"; return; }
+  box.style.display = "";
+  box.innerHTML = items.map(it=>
+    '<button type="button" class="btn ghost small'+(activeScreenPid===it.pid ? " on" : "")+'" data-screenpick="'+esc(it.pid)+'">🖥️ '+esc(it.name)+"</button>").join("");
+  box.querySelectorAll("[data-screenpick]").forEach(b=> b.onclick = ()=>{
+    activeScreenPid = b.dataset.screenpick;
+    renderRemoteScreen();
+  });
+}
+function renderRemoteScreen(){
+  const wrap = $("#screenWrap"), v = $("#screenVideo"), who = $("#screenWho"), loading = $("#screenLoading");
+  if(!wrap || !v) return;
+  const showOwn = sharingScreen && screenStream && (activeScreenPid === "self" || !remoteScreens.has(activeScreenPid));
+  if(showOwn){
+    wrap.classList.add("on");
+    if(v.srcObject !== screenStream) v.srcObject = screenStream;
+    v.muted = true; v.playsInline = true;
+    const p = v.play(); if(p && p.catch) p.catch(()=>{});
+    who.textContent = "🖥️ Você está compartilhando sua tela";
+    $("#screenStop").style.display = "";
+    if(loading) loading.style.display = "none";
+    renderScreenSwitcher();
+    return;
+  }
+  const entry = activeScreenPid ? remoteScreens.get(activeScreenPid) : null;
+  if(entry){
+    wrap.classList.add("on");
+    who.textContent = "🖥️ " + entry.profile.name + " está compartilhando a tela";
+    $("#screenStop").style.display = sharingScreen ? "" : "none";
+    if(entry.stream){
+      if(v.srcObject !== entry.stream) v.srcObject = entry.stream;
+      applySinkTo(v);
+      const vt = entry.stream.getVideoTracks()[0];
+      if(loading) loading.style.display = (!vt || vt.muted) ? "" : "none";
+      if(loading) loading.textContent = "Carregando a tela de " + entry.profile.name + "…";
+      playRemoteVideo(v, true);
+    }else{
+      if(v.srcObject) v.srcObject = null;
+      if(loading){ loading.style.display = ""; loading.textContent = "Carregando a tela de " + entry.profile.name + "…"; }
+    }
+    renderScreenSwitcher();
+    return;
+  }
+  wrap.classList.remove("on");
+  if(v.srcObject) v.srcObject = null;
+  $("#screenStop").style.display = "none";
+  if(loading) loading.style.display = "none";
+  renderScreenSwitcher();
 }
 $("#screenStop").onclick = ()=> stopScreenShare(false);
 $("#screenFull").onclick = ()=>{
@@ -2403,6 +2899,7 @@ function myLikeId(){ return fbUser ? fbUser.uid : (me ? me.handle : ""); }
 function updateSelfMember(){
   if(myPeerId && members.has(myPeerId)){
     members.get(myPeerId).profile = publicProfile();
+    members.get(myPeerId).state = myMediaState();
     renderMembers();
   }
 }
@@ -2549,6 +3046,7 @@ async function initFirebase(){
 
 async function onFbUser(user){
   fbUser = user;
+  if(user) lastFbUid = user.uid;
   if(!user){
     stopCloudListeners();
     clearGroupsState();
@@ -2574,6 +3072,7 @@ async function onFbUser(user){
     if(snap.exists()){
       enterWithProfile(sanitizeProfile(snap.data()), false);
       startCloudListeners();
+      ensureVoicePresenceSub(); syncVoicePresence(true);
       toast("Bem-vindo de volta, " + me.name + "! 👋");
     }else if(pendingSignupProfile){
       const profile = pendingSignupProfile; pendingSignupProfile = null;
@@ -2657,7 +3156,7 @@ function startCloudListeners(){
   const usersQ = FB.query(FB.collection(fbDb, "users"), FB.limit(60));
   unsubUsers = FB.onSnapshot(usersQ, snap=>{
     cloudUsers = snap.docs.map(d=> Object.assign({ uid:d.id, lastSeen:Number(d.data().lastSeen)||0 }, sanitizeProfile(d.data())));
-    renderCloudFriends();
+    renderCloudFriends(); refreshPresenceUI();
   }, e=>{ console.warn("Usuários Firestore", e); });
   startGroupListeners();
 }
@@ -2717,6 +3216,7 @@ function renderAccount(){
       '<button class="btn ghost small" type="button" id="signOutBtn">Sair da conta</button>' +
       '<button class="btn ghost small" type="button" id="helpBtn2">Ajuda Firebase</button></div>';
     $("#signOutBtn").onclick = async ()=>{
+      try{ if(roomKind==="grupo" && roomState==="on") leaveRoom(); }catch(e){}
       try{ await FB.signOut(fbAuth); toast("Você saiu da conta. Até já!"); }
       catch(e){ toast(authErrorMsg(e), true); }
     };
@@ -2982,6 +3482,7 @@ function startGroupListeners(){
       toast("Você não está mais nesse grupo (saiu, foi removido ou o grupo foi apagado).");
     }
     renderGroups(); buildNav(); renderFeed();
+    ensureVoicePresenceSub(); refreshPresenceUI();
     if(currentGroupId && currentGroup()) renderGroupDetail();
   }, e=>{
     console.warn("Grupos Firestore", e);
@@ -3009,6 +3510,7 @@ function stopGroupListeners(){
 function clearGroupsState(){
   stopGroupListeners();
   closeGroupMessages();
+  closeVoicePresence();
   myGroups = []; groupReads = {}; currentGroupId = ""; sideCtx = ""; groupsLoaded = false;
 }
 async function updatePresence(){
@@ -3186,7 +3688,8 @@ function openGroup(id, channel){
   renderGroupDetail();
   renderGroupMessages();
   showView("grupo");
-  if(switching){ subscribeGroupMessages(id); subscribeVoicePresence(id); }
+  subscribeVoicePresence(id);
+  if(switching){ subscribeGroupMessages(id); }
   const g = currentGroup();
   if(g) markGroupRead(g);
 }
@@ -3601,7 +4104,7 @@ function enterGroupRoom(g, action, chan){
   if(!me) return;
   if(!requireGroupAccount("pra entrar no canal de voz do grupo")) return;
   chan = VOICE_CHANNELS.includes(chan) ? chan : 1;
-  sideCtx = g.id;
+  sideCtx = g.id; subscribeVoicePresence(g.id);
   if(roomState==="on" && roomKind==="grupo" && roomGroupId===g.id && roomVoiceChan===chan){
     doGroupRoomAction(action);
     return;
@@ -3627,34 +4130,61 @@ function finishGroupRoomEntry(){
   renderGroupDetail();
   if(action !== undefined) doGroupRoomAction(action);
 }
+/* Token do canal: quem abre gera e publica na propria presenca (so membro
+   le, pelas regras). Quem entra le o token e apresenta no hello; o host
+   so aceita quem apresentou. Sem token, ninguem de fora entra no canal. */
+async function fetchRoomToken(gid, chan){
+  if(!fbUser || !FB || !fbDb) return "";
+  try{
+    const snap = await Promise.race([
+      FB.getDocs(FB.collection(fbDb, "groups", gid, "voicePresence")),
+      new Promise((_, rej)=> setTimeout(()=> rej(new Error("timeout")), 4000))
+    ]);
+    const now = Date.now();
+    let token = "";
+    snap.docs.forEach(d=>{
+      const v = d.data() || {};
+      if(v.host && Number(v.channel) === chan && v.roomToken && now - (Number(v.time)||0) < 75000)
+        token = String(v.roomToken);
+    });
+    return token;
+  }catch(e){
+    console.warn("Token do canal de voz (regras publicadas?)", e);
+    return "";
+  }
+}
 function tryJoinGroupRoom(){
   const g = pendingGroupObj;
   if(!g) return;
   groupRoomAttempts++;
   cleanupPeer();
-  isHost = false; groupJoining = true;
+  isHost = false; groupJoining = true; roomToken = "";
   setRoomState("wait", "Entrando no canal 🔊 Voz " + pendingVoiceChan + " de “" + g.name + "”…");
-  peer = newPeer("rede-dos-amigos-guest-" + uid());
-  if(!peer){ groupJoining = false; return; }
-  watchdog = setTimeout(()=>{
-    if(roomState==="wait" && roomKind==="grupo" && groupJoining){
-      groupJoining = false;
-      becomeGroupHost();
-    }
-  }, 7000);
-  peer.on("open", id=>{
-    myPeerId = id;
-    hostConn = peer.connect(groupHostId(g.id, pendingVoiceChan), { reliable:true, metadata:{ profile:publicProfile() } });
-    hostConn.on("open", ()=>{ hostConn.send({ type:"hello", profile:publicProfile() }); });
-    hostConn.on("data", d=> handleData(d, "host"));
-    hostConn.on("close", ()=>{
-      if(roomState==="on" && roomKind==="grupo"){
-        setRoomState("err", "O canal de voz fechou (quem abriu saiu ou caiu). Clica no canal de novo pra reabrir.");
-        members.clear(); endCall(true); stopScreenShare(true); renderAll(); renderGroupDetail();
+  fetchRoomToken(g.id, pendingVoiceChan).then(token=>{
+    if(pendingGroupObj !== g || roomKind !== "grupo" || roomState !== "wait") return;
+    joinToken = token;
+    peer = newPeer("rede-dos-amigos-guest-" + uid());
+    if(!peer){ groupJoining = false; return; }
+    watchdog = setTimeout(()=>{
+      if(roomState==="wait" && roomKind==="grupo" && groupJoining){
+        groupJoining = false;
+        becomeGroupHost();
       }
-      cleanupPeer();
+    }, 7000);
+    peer.on("open", id=>{
+      myPeerId = id;
+      hostConn = peer.connect(groupHostId(g.id, pendingVoiceChan), { reliable:true, metadata:{ profile:publicProfile() } });
+      hostConn.on("open", ()=>{ hostConn.send({ type:"hello", profile:publicProfile(), state:myMediaState(), token:joinToken }); });
+      hostConn.on("data", d=> handleData(d, "host"));
+      hostConn.on("close", ()=>{
+        if(roomState==="on" && roomKind==="grupo"){
+          setRoomState("err", "O canal de voz fechou (quem abriu saiu ou caiu). Clica no canal de novo pra reabrir.");
+          members.clear(); endCall(true); stopScreenShare(true); renderAll(); renderGroupDetail();
+        }
+        cleanupPeer();
+      });
+      hostConn.on("error", ()=>{});
     });
-    hostConn.on("error", ()=>{});
   });
 }
 function becomeGroupHost(){
@@ -3662,12 +4192,13 @@ function becomeGroupHost(){
   if(!g) return;
   if(groupRoomAttempts > 3){
     pendingGroupAction = undefined; pendingGroupObj = null;
-    setRoomState("err", "Não consegui abrir o canal de voz. Confere sua internet e tenta de novo.");
+    setRoomState("err", "Não consegui abrir o canal de voz. Confere sua internet e se as regras do Firestore foram publicadas (Ajuda / configurar Firebase), depois tenta de novo.");
     toast("Não consegui abrir o canal de voz. Tenta de novo.", true);
     return;
   }
   cleanupPeer();
   isHost = true; groupJoining = false; pendingCreate = false;
+  roomToken = uid() + uid(); joinToken = "";
   setRoomState("wait", "Abrindo o canal 🔊 Voz " + pendingVoiceChan + " de “" + g.name + "”…");
   peer = newPeer(groupHostId(g.id, pendingVoiceChan));
   if(!peer) return;
@@ -3714,7 +4245,7 @@ function renderRail(){
   $("#railExplore").onclick = ()=> showView("grupos");
   const rm = $("#railMe"); if(rm) rm.onclick = openEditProfile;
   rail.querySelectorAll("[data-railgroup]").forEach(b=> b.onclick = ()=>{
-    if(isMobile()){ sideCtx = b.dataset.railgroup; renderSideChannels(); renderRail(); document.body.classList.add("drawer-open"); }
+    if(isMobile()){ sideCtx = b.dataset.railgroup; ensureVoicePresenceSub(); renderSideChannels(); renderRail(); document.body.classList.add("drawer-open"); }
     else openGroup(b.dataset.railgroup);
   });
 }
@@ -3764,7 +4295,9 @@ $("#userMic").onclick = ()=>{
 };
 $("#userDeafen").onclick = ()=>{
   deafened = !deafened;
-  document.querySelectorAll("#tiles video, #screenVideo").forEach(v=>{ v.muted = deafened || v.muted; if(!deafened && v.id==="screenVideo" && !sharingScreen) v.muted = false; });
+  document.querySelectorAll("#tiles video").forEach(v=>{ if(v.srcObject && v.srcObject !== localStream){ v.muted = deafened; if(!deafened) v.play().catch(()=>{}); } });
+  const sv = $("#screenVideo");
+  if(sv && sv.srcObject && !sharingScreen){ sv.muted = deafened; if(!deafened) sv.play().catch(()=>{}); }
   if(deafened && inCall && localStream && localStream.getAudioTracks()[0] && localStream.getAudioTracks()[0].enabled) $("#ctlMute").click();
   toast(deafened ? "Fone silenciado: você não ouve a ligação (e seu microfone mutou)." : "Fone ligado de novo. 🔊");
   refreshUserBar();
@@ -3784,5 +4317,6 @@ refreshUserBar();
 initFirebase();
 window.addEventListener("beforeunload", ()=>{ try{ if(peer) peer.destroy(); }catch(e){} });
 </script>
+
 </body>
 </html>
