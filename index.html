@@ -193,7 +193,13 @@ h3.cardt{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
 .tile .fallback .st{opacity:.7;font-size:13px;font-weight:700}
 .tile .tag{position:absolute;left:10px;bottom:10px;background:rgba(10,6,30,.72);padding:4px 11px;border-radius:99px;font-size:12.5px;font-weight:800;z-index:2}
 .tile .tag .muted-ic{color:#ff8a80}
-.tile.speaking{box-shadow:0 0 0 3px var(--good)}
+.tile{transition:box-shadow .15s ease}
+.tile.speaking{box-shadow:0 0 0 3px #23a55a,0 0 22px rgba(35,165,90,.55)}
+.tile .fallback .av,.voicemember .av{transition:box-shadow .12s ease}
+.tile.speaking .fallback .av{box-shadow:0 0 0 3px #23a55a,0 0 0 6px rgba(35,165,90,.35)}
+.voicemember.speaking{color:var(--ink)}
+.voicemember.speaking .av{box-shadow:0 0 0 2.5px #23a55a,0 0 0 4.5px rgba(35,165,90,.35)}
+@media (prefers-reduced-motion:reduce){.tile,.tile .fallback .av,.voicemember .av{transition:none}}
 .screenwrap{display:none;padding:0 16px 6px}
 .screenwrap .frame{position:relative}
 .screenloading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;background:rgba(10,6,30,.55);text-align:center;padding:16px}
@@ -1063,6 +1069,7 @@ body[data-view="dm"] .bottomnav{display:none!important}
         <div class="callstatus" id="callStatus" role="status"></div>
         <button class="btn coral" id="unmuteAll" type="button" style="display:none;margin:10px auto 0">🔊 Tocar pra ouvir e ver a chamada</button>
         <div class="tiles" id="tiles"></div>
+        <div id="remoteAudioBox" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></div>
         <div id="audioOutMenu" class="aoutmenu" style="display:none"></div>
         <div id="deviceMenu" class="devmenu">
           <div class="aout-title" style="color:#fff">🎛️ Aparelhos da chamada</div>
@@ -1468,6 +1475,12 @@ let groupMsgImage = "", confirmCb = null, presenceTimer = null, deafened = false
 let devicePrefs = { micId:"", camId:"", outId:"", notif:{ enabled:true, sound:true, messages:true, calls:true, groups:true } };
 let deviceList = { audioinput:[], videoinput:[], audiooutput:[] };
 let settingsStream = null, micMeterRAF = 0, micAnalyser = null, savePrefsTimer = null;
+/* Audio remoto mora em <audio> proprio por pessoa (nunca no <video> do
+   tile, que nasce mudo, some com display:none e e recriado a cada render
+   -- era assim que a chamada ficava muda dos dois lados). */
+let remoteAudioEls = new Map();   // peerId -> <audio> da voz remota
+let speakAnalysers = new Map();   // "self"|peerId -> detector de fala
+let speakTimer = null, audioWatchdog = null, sinkWarned = false;
 function sanitizeDevicePrefs(d){
   d = (d && typeof d === "object") ? d : {};
   const n = (d.notif && typeof d.notif === "object") ? d.notif : {};
@@ -1477,7 +1490,9 @@ function sanitizeDevicePrefs(d){
 function applyDevicePrefs(d){
   devicePrefs = sanitizeDevicePrefs(d);
   audioOutId = devicePrefs.outId || "";
-  if(audioOutId) document.querySelectorAll("#tiles video, #screenVideo").forEach(el=>{ if(typeof applySinkTo==="function") applySinkTo(el); });
+  /* a escolha salva na conta pode ser de OUTRO aparelho (PC x celular):
+     so vale se esse id existir aqui; senao fica no padrao audivel */
+  refreshDeviceList().then(()=>{ remoteAudioEls.forEach(applySinkTo); const sv=$("#screenVideo"); if(sv) applySinkTo(sv); });
   refreshDeviceSelects(); renderNotifSettings();
 }
 function saveDevicePrefs(){
@@ -1507,6 +1522,8 @@ async function refreshDeviceList(){
     deviceList = { audioinput:ds.filter(d=>d.kind==="audioinput"), videoinput:ds.filter(d=>d.kind==="videoinput"), audiooutput:ds.filter(d=>d.kind==="audiooutput") };
   }catch(e){ console.warn("enumerateDevices", e); }
   refreshDeviceSelects();
+  remoteAudioEls.forEach(applySinkTo);
+  const sv = $("#screenVideo"); if(sv && sv.srcObject && !sharingScreen) applySinkTo(sv);
   return deviceList;
 }
 function deviceOptions(list, current, kindLabel){
@@ -1636,8 +1653,11 @@ function testOutputSound(){
     for(let i=0;i<buf.length;i++){ const t=i/sr; buf[i] = Math.sin(2*Math.PI*(t<.35?880:1175)*t)*12000*Math.min(1,(dur-t)*6); }
     const wav = new Blob([wavHeader(buf,sr)], { type:"audio/wav" });
     const a = new Audio(URL.createObjectURL(wav));
-    if(devicePrefs.outId && typeof a.setSinkId === "function") a.setSinkId(devicePrefs.outId).catch(()=>{});
-    a.play().then(()=> toast("Tocando o teste na saída escolhida 🔊")).catch(()=> toast("Não consegui tocar o teste neste navegador.", true));
+    a.volume = 1;
+    const tocar = ()=> a.play().then(()=> toast("Tocando o teste na saída escolhida 🔊")).catch(()=> toast("Não consegui tocar o teste neste navegador.", true));
+    if(devicePrefs.outId && typeof a.setSinkId === "function" && sinkIdValid(devicePrefs.outId))
+      a.setSinkId(devicePrefs.outId).then(tocar).catch(()=>{ a.setSinkId("").catch(()=>{}); tocar(); });
+    else tocar();
   }catch(e){ beep(880,.3); }
 }
 function wavHeader(samples, sr){
@@ -1736,6 +1756,7 @@ function toast(msg, err){
 function beep(freq, dur){
   try{
     audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume().catch(()=>{});
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.frequency.value = freq||880; o.type="sine";
     g.gain.setValueAtTime(.12, audioCtx.currentTime);
@@ -1958,9 +1979,9 @@ function renderSideChannels(){
           '<span class="vacts"><span data-voicevideo="'+n+'" title="Vídeo neste canal">'+IC.video+'</span>' +
           '<span data-voicescreen="'+n+'" title="Compartilhar tela neste canal">'+IC.screen+'</span></span></button>' +
           (here
-            ? '<div class="voicemembers">' + [...members.values()].map(m=>{
+            ? '<div class="voicemembers">' + [...members.entries()].map(([pid,m])=>{
                 const st = m.self ? myMediaState() : sanitizeMediaState(m.state);
-                return '<div class="voicemember">' + avatarHTML(m.profile) + '<span class="nm">'+esc(m.profile.name)+(m.self?" (você)":"")+'</span>' +
+                return '<div class="voicemember" data-vmember="'+esc(pid)+'">' + avatarHTML(m.profile) + '<span class="nm">'+esc(m.profile.name)+(m.self?" (você)":"")+'</span>' +
                 (st.screen ? '<span title="Compartilhando a tela">'+IC.screen+'</span>' : "") +
                 (st.cam ? '<span title="Câmera ligada">'+IC.video+'</span>' : "") +
                 (!st.mic || (m.self && mutedSelf) ? '<span class="muted-ic" title="Microfone mutado">'+IC.micOff+'</span>' : IC.mic) + "</div>";
@@ -1999,6 +2020,7 @@ function renderSideChannels(){
     if(isMobile()){ sideCtx = b.dataset.sidechan; ensureVoicePresenceSub(); renderSideChannels(); renderRail(); }
     else openGroup(b.dataset.sidechan);
   });
+  applySpeakingClasses();
 }
 function showView(v){
   currentView = v;
@@ -2443,6 +2465,7 @@ function cleanupPeer(){
   mediaCalls.forEach(c=>{ try{c.close();}catch(e){} }); mediaCalls.clear();
   screenCalls.forEach(c=>{ try{c.close();}catch(e){} }); screenCalls.clear();
   remoteStreams.clear(); remoteScreens.clear(); activeScreenPid = ""; remoteScreenCall = null;
+  clearRemoteAudio();
   pendingScreenCalls.forEach(p=>{ clearTimeout(p.timer); try{ p.call.close(); }catch(e){} });
   pendingScreenCalls.clear();
   try{ if(hostConn) hostConn.close(); }catch(e){}
@@ -2759,6 +2782,7 @@ function makeDummyVideoTrack(){
 }
 async function getMedia(video){
   if(!localStream){
+    try{ await refreshDeviceList(); }catch(e){}
     if(video){
       try{
         localStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:videoConstraints() });
@@ -2776,6 +2800,8 @@ async function getMedia(video){
     }
     const d = makeDummyVideoTrack();
     if(d && !localStream.getVideoTracks().length) localStream.addTrack(d);
+    const at = localStream.getAudioTracks()[0];
+    if(at) at.enabled = true; /* entra na chamada com o mic ligado */
     return localStream;
   }
   if(video && !camOn) await setCamera(true);
@@ -2864,9 +2890,13 @@ async function startCall(targetPeerId, video){
     if(currentGroup()) showView("grupo"); else showView("grupos");
     return;
   }
+  stopDeviceTest(); /* teste aberto segura mic/câmera e pode deixar a chamada muda */
   try{ await (mediaWarmPromise && mediaWarmVideo===!!video ? mediaWarmPromise : getMedia(video)); mediaWarmPromise = null; }
   catch(e){ mediaError(e, video ? "microfone/câmera" : "microfone"); return; }
+  const at = localStream && localStream.getAudioTracks()[0];
+  if(at) at.enabled = true;
   inCall = true;
+  startSpeakingMonitor(); startAudioWatchdog();
   callKind = camOn ? "video" : "voice";
   showView("call");
   applySpeakerphone();
@@ -2884,13 +2914,14 @@ function setupMediaCall(call, pid){
     call._bnetStream = true;
     mediaRetry.delete(pid);
     remoteStreams.set(pid, remote);
+    ensureRemoteAudio(pid, remote);
     remote.getVideoTracks().forEach(t=>{ t.onmute = t.onunmute = ()=> updateCallUI(); });
     const m = members.get(pid);
     if(m && !m.state && remote.getVideoTracks().length) m.state = { mic:true, cam:true, screen:false, inCall:true };
     updateCallUI();
   });
   const drop = ()=>{
-    if(mediaCalls.get(pid) === call){ mediaCalls.delete(pid); remoteStreams.delete(pid); }
+    if(mediaCalls.get(pid) === call){ mediaCalls.delete(pid); remoteStreams.delete(pid); removeRemoteAudio(pid); }
     updateCallUI();
   };
   call.on("close", drop);
@@ -2949,7 +2980,11 @@ function onIncomingCall(call){
   }
   const answerAuto = stream=>{
     if(mediaCalls.has(call.peer) && mediaCalls.get(call.peer) !== call){ try{ call.close(); }catch(e){} return; }
+    stopDeviceTest();
+    const at = stream && stream.getAudioTracks()[0];
+    if(at) at.enabled = true;
     inCall = true;
+    startSpeakingMonitor(); startAudioWatchdog();
     callKind = camOn ? "video" : "voice";
     call.answer(stream);
     setupMediaCall(call, call.peer);
@@ -2970,6 +3005,7 @@ function closeCallWith(pid){
   const c = mediaCalls.get(pid);
   if(c){ try{c.close();}catch(e){} mediaCalls.delete(pid); }
   remoteStreams.delete(pid);
+  removeRemoteAudio(pid);
   const s = screenCalls.get(pid);
   if(s){ try{s.close();}catch(e){} screenCalls.delete(pid); }
   const rs = remoteScreens.get(pid);
@@ -2985,6 +3021,7 @@ function endCall(silent){
   mediaCalls.forEach(c=>{ try{c.close();}catch(e){} });
   mediaCalls.clear();
   remoteStreams.clear(); mediaRetry.clear();
+  clearRemoteAudio();
   if(localStream){ localStream.getTracks().forEach(t=> t.stop()); localStream = null; }
   mediaWarmPromise = null;
   dummyVideoTrack = null;
@@ -2993,9 +3030,175 @@ function endCall(silent){
   syncVoicePresence(true);
   updateCallUI(); renderSideChannels();
 }
-/* Autoplay: vídeo remoto nasce mudo (o navegador deixa tocar), depois
-   tenta desmutar. Se bloquear, aparece o botão "tocar pra ouvir/ver"
-   em vez de ficar preto/carregando pra sempre. */
+/* ================= áudio remoto + quem está falando =================
+   A voz de cada amigo toca num <audio> próprio, sempre desmutado e com
+   volume cheio (só o "silenciar fone" muta). O <video> do tile é só
+   imagem e fica mudo: antes a voz morava nele, ele nascia mudo pelo
+   autoplay, sumia com display:none quando a câmera estava desligada e
+   era recriado a cada render -- resultado: ninguém ouvia ninguém.
+   Se o navegador bloquear o autoplay com som, aparece o botão
+   "tocar pra ouvir" e qualquer toque na tela destrava. */
+function ensureRemoteAudio(pid, stream){
+  const track = stream && stream.getAudioTracks()[0];
+  if(!track){ removeRemoteAudio(pid); return null; }
+  let el = remoteAudioEls.get(pid);
+  if(!el){
+    el = document.createElement("audio");
+    el.autoplay = true; el.playsInline = true;
+    el.setAttribute("aria-hidden", "true");
+    const box = $("#remoteAudioBox");
+    if(box) box.appendChild(el); else document.body.appendChild(el);
+    remoteAudioEls.set(pid, el);
+  }
+  if(el._bnetTrack !== track){
+    el._bnetTrack = track;
+    el.srcObject = new MediaStream([track]);
+  }
+  el.volume = 1;
+  el.muted = !!deafened;
+  applySinkTo(el);
+  if(el.paused && !el._bnetBlocked) playRemoteAudio(el);
+  startSpeakingMonitor(); startAudioWatchdog();
+  return el;
+}
+function playRemoteAudio(el){
+  if(!el || !el.srcObject) return;
+  el.volume = 1;
+  el.muted = !!deafened;
+  const p = el.play();
+  if(p && p.catch) p.catch(()=>{ el._bnetBlocked = true; showUnmuteBtn(); });
+}
+function removeRemoteAudio(pid){
+  const el = remoteAudioEls.get(pid);
+  if(el){
+    try{ el.pause(); }catch(e){}
+    el.srcObject = null; el._bnetTrack = null;
+    if(el.parentNode) el.parentNode.removeChild(el);
+    remoteAudioEls.delete(pid);
+  }
+  dropAnalyser(pid);
+}
+function clearRemoteAudio(){
+  [...remoteAudioEls.keys()].forEach(removeRemoteAudio);
+  dropAnalyser("self");
+  const b = $("#unmuteAll"); if(b) b.style.display = "none";
+}
+/* qualquer toque/tecla destrava o som (gesto do usuário) */
+function unlockAudio(){
+  if(audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(()=>{});
+  let tentou = false;
+  remoteAudioEls.forEach(el=>{
+    if(!el.srcObject) return;
+    el._bnetBlocked = false; el.volume = 1; el.muted = !!deafened;
+    if(el.paused){ tentou = true; const p = el.play(); if(p && p.catch) p.catch(()=>{ el._bnetBlocked = true; showUnmuteBtn(); }); }
+  });
+  const sv = $("#screenVideo");
+  if(sv && sv.srcObject && !sharingScreen){
+    sv._bnetBlocked = false; sv.volume = 1; sv.muted = !!deafened;
+    if(sv.paused){ const p = sv.play(); if(p && p.catch) p.catch(()=>{}); }
+  }
+  if(tentou){ const b = $("#unmuteAll"); if(b) b.style.display = "none"; }
+}
+document.addEventListener("pointerdown", unlockAudio, { passive:true });
+document.addEventListener("keydown", unlockAudio);
+/* vigia: se algo pausar/mutar o áudio remoto no meio da chamada
+   (render, troca de saída, autoplay), volta a tocar sozinho */
+function startAudioWatchdog(){
+  if(audioWatchdog) return;
+  audioWatchdog = setInterval(()=>{
+    if(!inCall && !remoteAudioEls.size){ clearInterval(audioWatchdog); audioWatchdog = null; return; }
+    remoteAudioEls.forEach(el=>{
+      if(!el.srcObject || el._bnetBlocked) return;
+      el.volume = 1;
+      if(el.muted && !deafened) el.muted = false;
+      if(el.paused){ const p = el.play(); if(p && p.catch) p.catch(()=>{ el._bnetBlocked = true; showUnmuteBtn(); }); }
+    });
+    const sv = $("#screenVideo");
+    if(sv && sv.srcObject && !sharingScreen && !sv._bnetBlocked){
+      sv.volume = 1;
+      if(sv.muted && !deafened) sv.muted = false;
+      if(sv.paused){ const p = sv.play(); if(p && p.catch) p.catch(()=>{}); }
+    }
+  }, 2500);
+}
+/* ---- contorno verde em quem está falando ----
+   Nível de áudio local e de cada remoto via AnalyserNode (sem conectar
+   na saída, pra não dar eco). Limiar com folga + segurar ~320ms depois
+   que a voz para, pra não piscar a cada sílaba. */
+function ensureAnalyser(key, stream){
+  const track = stream && stream.getAudioTracks()[0];
+  if(!track){ dropAnalyser(key); return null; }
+  let a = speakAnalysers.get(key);
+  if(a && a.track === track) return a;
+  dropAnalyser(key);
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume().catch(()=>{});
+    const src = audioCtx.createMediaStreamSource(new MediaStream([track]));
+    const analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 512; analyser.smoothingTimeConstant = .55;
+    src.connect(analyser);
+    a = { src, analyser, track, data:new Uint8Array(analyser.fftSize), level:0, until:0, on:false };
+    speakAnalysers.set(key, a);
+  }catch(e){ console.warn("Detector de fala", e); return null; }
+  return a;
+}
+function dropAnalyser(key){
+  const a = speakAnalysers.get(key);
+  if(a){ try{ a.src.disconnect(); }catch(e){} speakAnalysers.delete(key); }
+  setSpeakingUI(key, false);
+}
+function setSpeakingUI(key, on){
+  const pid = key === "self" ? myPeerId : key;
+  if(!pid) return;
+  document.querySelectorAll("[data-tile],[data-vmember]").forEach(el=>{
+    if(el.dataset.tile === pid || el.dataset.vmember === pid) el.classList.toggle("speaking", !!on);
+  });
+}
+function applySpeakingClasses(){
+  speakAnalysers.forEach((a, key)=>{ if(a.on) setSpeakingUI(key, true); });
+}
+function startSpeakingMonitor(){
+  if(speakTimer) return;
+  speakTimer = setInterval(tickSpeaking, 90);
+}
+function tickSpeaking(){
+  if(!inCall && !remoteStreams.size){
+    [...speakAnalysers.keys()].forEach(dropAnalyser);
+    clearInterval(speakTimer); speakTimer = null;
+    return;
+  }
+  if(localStream) ensureAnalyser("self", localStream); else dropAnalyser("self");
+  remoteStreams.forEach((stream, pid)=> ensureAnalyser(pid, stream));
+  [...speakAnalysers.keys()].forEach(k=>{ if(k !== "self" && !remoteStreams.has(k)) dropAnalyser(k); });
+  const now = Date.now();
+  speakAnalysers.forEach((a, key)=>{
+    let speaking = false;
+    let micOff;
+    if(key === "self"){
+      const t = localStream && localStream.getAudioTracks()[0];
+      micOff = !t || !t.enabled;
+    }else{
+      const m = members.get(key);
+      const st = m ? sanitizeMediaState(m.state) : null;
+      micOff = !!(st && !st.mic);
+    }
+    if(a.track && a.track.readyState === "live" && a.track.enabled && !micOff){
+      a.analyser.getByteTimeDomainData(a.data);
+      let sum = 0;
+      for(let i = 0; i < a.data.length; i++){ const x = (a.data[i] - 128) / 128; sum += x * x; }
+      const rms = Math.sqrt(sum / a.data.length);
+      a.level = Math.max(rms, a.level * .5);
+      if(a.level > .016) a.until = now + 320;
+      speaking = now < a.until;
+    }else{ a.level = 0; a.until = 0; }
+    if(speaking !== a.on){ a.on = speaking; setSpeakingUI(key, speaking); }
+  });
+}
+
+/* Autoplay da tela compartilhada: tenta tocar com som; se bloquear,
+   toca mudo pra imagem andar e mostra o botão "tocar pra ouvir/ver"
+   (o toque destrava pelo unlockAudio). */
 function showUnmuteBtn(){
   const b = $("#unmuteAll");
   if(b && (inCall || remoteScreens.size)) b.style.display = "";
@@ -3004,19 +3207,16 @@ function playRemoteVideo(el, wantSound){
   if(!el || !el.srcObject) return;
   el.playsInline = true;
   el.autoplay = true;
+  el.volume = 1;
   if(!wantSound || deafened){ el.muted = true; const p0 = el.play(); if(p0 && p0.catch) p0.catch(()=>{}); return; }
-  el.muted = true;
+  el.muted = false;
   const p = el.play();
-  const tryUnmute = ()=>{
-    el.muted = false;
-    const p2 = el.play();
-    if(p2 && p2.catch) p2.catch(()=>{ el.muted = true; el.play().catch(()=>{}); showUnmuteBtn(); });
-    setTimeout(()=>{
-      if(el.srcObject && el.paused && !el.muted){ el.muted = true; el.play().catch(()=>{}); showUnmuteBtn(); }
-    }, 350);
-  };
-  if(p && p.then) p.then(tryUnmute).catch(()=> showUnmuteBtn());
-  else tryUnmute();
+  if(p && p.catch) p.catch(()=>{
+    el._bnetBlocked = true;
+    el.muted = true;
+    const p2 = el.play(); if(p2 && p2.catch) p2.catch(()=>{});
+    showUnmuteBtn();
+  });
 }
 function attachTileVideo(pid, m){
   const v = document.querySelector('[data-tile="' + pid + '"] video');
@@ -3034,15 +3234,16 @@ function attachTileVideo(pid, m){
   }
   const remote = remoteStreams.get(pid);
   if(!remote){ v.style.display = "none"; if(v.srcObject) v.srcObject = null; return; }
+  ensureRemoteAudio(pid, remote); /* a voz mora aqui, audível */
   if(v.srcObject !== remote) v.srcObject = remote;
-  applySinkTo(v);
   const vt = remote.getVideoTracks()[0];
   const st = m.state ? sanitizeMediaState(m.state) : null;
   /* câmera aparece se o estado diz que ligou; versão antiga sem estado:
      se chegou trilha de vídeo, é câmera de verdade */
   const showVideo = !!vt && !vt.muted && (st ? st.cam : true);
   v.style.display = showVideo ? "" : "none";
-  playRemoteVideo(v, true);
+  v.muted = true; v.playsInline = true; /* tile é só imagem; som é do <audio> */
+  const p = v.play(); if(p && p.catch) p.catch(()=>{});
 }
 function renderTiles(){
   const box = $("#tiles"); if(!box || !me) return;
@@ -3074,6 +3275,7 @@ function renderTiles(){
       '<span class="tag">'+esc(m.self ? "Você" : p.name)+(!st.mic ? ' <span class="muted-ic">'+IC.micOff+"</span>" : "")+"</span></div>";
   }).join("");
   list.forEach(([pid,m])=> attachTileVideo(pid, m));
+  applySpeakingClasses();
 }
 function updateCallUI(){
   renderTiles();
@@ -3160,9 +3362,8 @@ $("#ctlShare").onclick = ()=> sharingScreen ? stopScreenShare(false) : shareScre
 const unmuteBtn = $("#unmuteAll");
 if(unmuteBtn) unmuteBtn.onclick = ()=>{
   unmuteBtn.style.display = "none";
-  document.querySelectorAll("#tiles video").forEach(v=>{ if(v.srcObject){ v.muted = deafened; v.play().catch(()=>{}); } });
-  const sv = $("#screenVideo");
-  if(sv && sv.srcObject && !sharingScreen){ sv.muted = deafened; sv.play().catch(()=>{}); }
+  unlockAudio();
+  remoteAudioEls.forEach(playRemoteAudio);
 };
 
 /* ================= viva-voz / saída de áudio =================
@@ -3181,16 +3382,39 @@ async function applySpeakerphone(){
     try{ await bridge.setSpeakerphone({ on: speakerOn }); return true; }
     catch(e){ console.warn("Viva-voz Android", e); return false; }
   }
-  if(audioOutId) document.querySelectorAll("#tiles video, #screenVideo").forEach(applySinkTo);
+  remoteAudioEls.forEach(applySinkTo);
+  const sv = $("#screenVideo"); if(sv) applySinkTo(sv);
   return !!audioOutId;
 }
 async function restoreSpeakerphone(){
   const bridge = androidSpeakerBridge();
   if(bridge){ try{ await bridge.setSpeakerphone({ on:false, restore:true }); }catch(e){} }
 }
+/* A saída salva na conta pode ser de outro aparelho (escolheu no PC,
+   abriu no celular): id que não existe aqui NÃO é aplicado -- fica no
+   padrão do sistema, que é audível. Se o setSinkId falhar mesmo assim,
+   volta pro padrão e avisa uma vez, em vez de tocar no vazio. */
+function sinkIdValid(id){
+  if(!id) return false;
+  const real = (deviceList.audiooutput || []).filter(d=> d.deviceId);
+  if(!real.length) return true; /* lista ainda sem ids (antes da permissão): tenta, com fallback no erro */
+  return real.some(d=> d.deviceId === id);
+}
 function applySinkTo(el){
-  if(el && audioOutId && typeof el.setSinkId === "function")
-    el.setSinkId(audioOutId).catch(()=>{});
+  if(!el || typeof el.setSinkId !== "function") return;
+  const want = sinkIdValid(audioOutId) ? audioOutId : "";
+  if(el._bnetSink === want) return;
+  el._bnetSink = want;
+  el.setSinkId(want).catch(()=>{
+    el._bnetSink = "";
+    if(want){
+      el.setSinkId("").catch(()=>{});
+      if(!sinkWarned){
+        sinkWarned = true;
+        toast("A saída de áudio salva não funcionou neste aparelho — voltei pro padrão do sistema pra você ouvir a chamada. 🔊", true);
+      }
+    }
+  });
 }
 async function listAudioOutputs(){
   if(!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return [];
@@ -3201,8 +3425,10 @@ async function listAudioOutputs(){
 }
 function setAudioOutput(deviceId, label){
   audioOutId = deviceId; audioOutLabel = label || "";
+  sinkWarned = false;
   if(devicePrefs.outId !== (deviceId || "")){ devicePrefs.outId = deviceId || ""; saveDevicePrefs(); refreshDeviceSelects(); }
-  document.querySelectorAll("#tiles video, #screenVideo").forEach(applySinkTo);
+  remoteAudioEls.forEach(applySinkTo);
+  const sv = $("#screenVideo"); if(sv) applySinkTo(sv);
 }
 function toggleAudioOutMenu(outs){
   const menu = $("#audioOutMenu");
@@ -5595,9 +5821,9 @@ $("#userMic").onclick = ()=>{
 };
 $("#userDeafen").onclick = ()=>{
   deafened = !deafened;
-  document.querySelectorAll("#tiles video").forEach(v=>{ if(v.srcObject && v.srcObject !== localStream){ v.muted = deafened; if(!deafened) v.play().catch(()=>{}); } });
+  remoteAudioEls.forEach(el=>{ el.muted = deafened; if(!deafened) playRemoteAudio(el); });
   const sv = $("#screenVideo");
-  if(sv && sv.srcObject && !sharingScreen){ sv.muted = deafened; if(!deafened) sv.play().catch(()=>{}); }
+  if(sv && sv.srcObject && !sharingScreen){ sv.muted = deafened; if(!deafened) playRemoteVideo(sv, true); }
   if(deafened && inCall && localStream && localStream.getAudioTracks()[0] && localStream.getAudioTracks()[0].enabled) $("#ctlMute").click();
   toast(deafened ? "Fone silenciado: você não ouve a ligação (e seu microfone mutou)." : "Fone ligado de novo. 🔊");
   refreshUserBar();
