@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-24.5">
+<meta name="bnet-version" content="2026-12-24.6">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1526,6 +1526,10 @@ service cloud.firestore {
       🕵️ Quem é?<br>
       <small style="font-weight:600;opacity:.85">Sorteia um nome da call: “fulano é…” — cada um completa em 15s, vota na melhor resposta (não vale a sua) e o ganhador é anunciado com a frase.</small>
     </button>
+    <button class="btn" id="gameSerrados" type="button" style="width:100%;text-align:left;padding:14px;margin-top:10px">
+      🪚 Serrados<br>
+      <small style="font-weight:600;opacity:.85">2 players viram bolas com uma serra girando. Clica pra inverter o sentido, DASH pra avançar onde a serra mira. Encostou a serra no outro, matou!</small>
+    </button>
     <div class="paintnote">Pra passar o tempo durante a chamada. Só quem tá na call joga.</div>
   </div>
 </div>
@@ -1548,6 +1552,25 @@ service cloud.firestore {
     <div id="quemAnswers" style="display:flex;flex-direction:column;gap:8px"></div>
     <div id="quemResult" style="text-align:center;font-size:19px;font-weight:800;line-height:1.5"></div>
     <button class="btn" id="quemAgain" type="button" style="display:none;width:100%;margin-top:14px;padding:13px">🔁 Jogar de novo</button>
+  </div>
+</div>
+
+<!-- minigame Serrados: 2 bolas com serra, resto da call assiste -->
+<div id="serrOv" class="paintov" role="dialog" aria-modal="true" aria-label="Minigame Serrados">
+  <div class="paintbox" style="width:min(860px,100%)">
+    <div class="painthead">
+      <h3>🪚 Serrados</h3>
+      <span id="serrStatus" style="font-weight:800"></span>
+      <button class="btn danger small" id="serrClose" type="button" aria-label="Fechar o minigame">✕ Fechar</button>
+    </div>
+    <canvas id="serrCanvas" width="800" height="500" style="width:100%;aspect-ratio:8/5;background:#14151a;border-radius:12px;display:block;touch-action:none"></canvas>
+    <div style="display:flex;gap:10px;margin-top:12px">
+      <button class="btn ghost" id="serrTurn" type="button" style="flex:1;padding:16px;font-size:17px">🔄 Girar (clique na arena)</button>
+      <button class="btn coral" id="serrDash" type="button" style="flex:1;padding:16px;font-size:19px;font-weight:900">💨 DASH</button>
+    </div>
+    <div id="serrResult" style="text-align:center;font-size:20px;font-weight:900;margin-top:12px"></div>
+    <button class="btn" id="serrAgain" type="button" style="display:none;width:100%;margin-top:10px;padding:13px">🔁 Jogar de novo (troca os players)</button>
+    <div class="paintnote">Sua serra gira sozinha: clica na arena (ou em Girar) pra trocar horário ⇄ anti-horário. DASH (ou Espaço no PC) avança pra onde a serra tá mirando, 1s de cooldown. Bola bate na parede e rebate. Quem não foi escolhido assiste.</div>
   </div>
 </div>
 
@@ -1655,7 +1678,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.5";
+const BNET_VERSION = "2026-12-24.6";
 let restoreMutedAfterRejoin = false;
 let shareWithAudio = true; /* transmitir som junto com a tela (toggle) */
 try{ shareWithAudio = localStorage.getItem("bnet-share-audio") !== "0"; }catch(e){}
@@ -3136,6 +3159,10 @@ function handleData(d, fromPeer, conn){
         if(m.state.inCall && inCall && localStream && !mediaCalls.has(d._from)) ensureMediaCall(d._from, false);
         renderAll();
       }
+      break;
+    }
+    case "serrados": {
+      handleSerrados(d);
       break;
     }
     case "quem": {
@@ -7387,6 +7414,249 @@ function renderQuem(){
   $("#quemOv").addEventListener("pointerdown", e=>{ if(e.target.id === "quemOv") closeQuem(); });
   $("#quemAgain").onclick = startQuem;
   $("#gameQuem").onclick = ()=>{ $("#gamesOv").classList.remove("on"); startQuem(); };
+})();
+
+/* ================= minigame Serrados =================
+   2 players da call viram bolas com uma serra orbitando e girando
+   (horario; clicar troca pro anti-horario e vice-versa). Bola rebate
+   na parede; DASH avanca pra onde a serra mira, 1s de cooldown.
+   Serra encostou no outro = matou. Quem comeca simula e transmite o
+   estado; o resto da call assiste. */
+const SERR_W = 800, SERR_H = 500, SERR_R = 26, SERR_ORBIT = 46, SERR_SAW_R = 17;
+let serr = null; /* {id, master, phase, balls:[{pid,name,color,x,y,vx,vy,angle,dir,alive,dashAt}], winner, timer, lastT, startedAt} */
+function startSerrados(){
+  if(!inCall || roomState !== "on" || (roomKind !== "grupo" && roomKind !== "dm")){
+    toast("Serrados é só pra quem tá na call: entra na chamada e toca em 🎮 Minigames.", true);
+    return;
+  }
+  const players = quemPlayers();
+  if(players.length < 2){
+    toast("Serrados precisa de pelo menos 2 pessoas na call 🪚", true);
+    return;
+  }
+  const shuffled = [...players].sort(()=> Math.random() - .5);
+  const chosen = shuffled.slice(0, 2);
+  const mkBall = (p, x, angle)=>{
+    const m = members.get(p.pid);
+    const a = Math.random() * Math.PI * 2;
+    return { pid:p.pid, name:p.name,
+             color:(m && m.profile.color) || "#e03131",
+             x, y:SERR_H / 2,
+             vx:Math.cos(a) * 175, vy:Math.sin(a) * 175,
+             angle, dir:1, alive:true, dashAt:0 };
+  };
+  serr = {
+    id: uid(), master: myPeerId, phase: "playing",
+    balls: [mkBall(chosen[0], 170, 0), mkBall(chosen[1], SERR_W - 170, Math.PI)],
+    winner: null, timer: null, lastT: Date.now(), startedAt: Date.now()
+  };
+  broadcast({ type:"serrados", action:"start", gameId:serr.id, master:myPeerId, state:serrState() });
+  openSerrUI();
+  serrLoop();
+}
+function serrState(){
+  return { phase:serr.phase, winner:serr.winner,
+           balls:serr.balls.map(b=> ({ pid:b.pid, name:b.name, color:b.color,
+             x:Math.round(b.x), y:Math.round(b.y), angle:+b.angle.toFixed(3),
+             dir:b.dir, alive:b.alive,
+             dashCd:Math.max(0, 1000 - (Date.now() - b.dashAt)) })) };
+}
+function openSerrUI(){
+  $("#gamesOv").classList.remove("on");
+  $("#serrOv").classList.add("on");
+  renderSerr();
+}
+function closeSerr(){
+  $("#serrOv").classList.remove("on");
+  if(serr && serr.master === myPeerId && serr.phase === "playing"){
+    broadcast({ type:"serrados", action:"abort", gameId:serr.id });
+    stopSerrLoop();
+    serr = null;
+  }
+}
+function stopSerrLoop(){ if(serr && serr.timer){ clearInterval(serr.timer); serr.timer = null; } }
+function serrLoop(){
+  stopSerrLoop();
+  if(!serr || serr.master !== myPeerId) return;
+  serr.lastT = Date.now();
+  let lastSent = 0;
+  serr.timer = setInterval(()=>{
+    if(!serr || serr.phase !== "playing"){ stopSerrLoop(); return; }
+    const now = Date.now();
+    const dt = Math.min(.05, (now - serr.lastT) / 1000);
+    serr.lastT = now;
+    serrStep(dt);
+    renderSerr();
+    if(now - lastSent >= 50){
+      lastSent = now;
+      broadcast({ type:"serrados", action:"state", gameId:serr.id, state:serrState() });
+    }
+  }, 33);
+}
+function serrStep(dt){
+  const [a, b] = serr.balls;
+  serr.balls.forEach(ball=>{
+    if(!ball.alive) return;
+    ball.angle += ball.dir * 2.6 * dt; /* serra girando */
+    /* velocidade volta ao normal depois do dash */
+    const sp = Math.hypot(ball.vx, ball.vy) || 1;
+    const target = 175;
+    const ns = sp + (target - sp) * Math.min(1, dt * 1.6);
+    ball.vx *= ns / sp; ball.vy *= ns / sp;
+    ball.x += ball.vx * dt; ball.y += ball.vy * dt;
+    if(ball.x < SERR_R){ ball.x = SERR_R; ball.vx = Math.abs(ball.vx); }
+    if(ball.x > SERR_W - SERR_R){ ball.x = SERR_W - SERR_R; ball.vx = -Math.abs(ball.vx); }
+    if(ball.y < SERR_R){ ball.y = SERR_R; ball.vy = Math.abs(ball.vy); }
+    if(ball.y > SERR_H - SERR_R){ ball.y = SERR_H - SERR_R; ball.vy = -Math.abs(ball.vy); }
+  });
+  /* bolas batem uma na outra: rebate */
+  const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy);
+  if(dist > 0 && dist < SERR_R * 2){
+    const nx = dx / dist, ny = dy / dist, push = (SERR_R * 2 - dist) / 2;
+    a.x -= nx * push; a.y -= ny * push; b.x += nx * push; b.y += ny * push;
+    const avn = a.vx * nx + a.vy * ny, bvn = b.vx * nx + b.vy * ny;
+    a.vx += (bvn - avn) * nx; a.vy += (bvn - avn) * ny;
+    b.vx += (avn - bvn) * nx; b.vy += (avn - bvn) * ny;
+  }
+  /* serra encostou no outro = matou (graca de 0,8s no comeco) */
+  if(Date.now() - serr.startedAt > 800){
+    const sawHits = (att, def)=>{
+      const sx = att.x + Math.cos(att.angle) * SERR_ORBIT;
+      const sy = att.y + Math.sin(att.angle) * SERR_ORBIT;
+      return Math.hypot(sx - def.x, sy - def.y) < SERR_SAW_R + SERR_R;
+    };
+    const aKills = a.alive && b.alive && sawHits(a, b);
+    const bKills = a.alive && b.alive && sawHits(b, a);
+    if(aKills || bKills){
+      const winner = aKills && bKills ? null : (aKills ? a : b);
+      const loser = winner === a ? b : a;
+      if(winner) loser.alive = false;
+      serr.phase = "result";
+      serr.winner = winner ? { pid:winner.pid, name:winner.name } : { pid:"", name:"Empate — os dois se serraram!" };
+      broadcast({ type:"serrados", action:"state", gameId:serr.id, state:serrState() });
+      renderSerr();
+    }
+  }
+}
+function serrInput(pid, action){
+  if(!serr || serr.master !== myPeerId || serr.phase !== "playing") return;
+  const ball = serr.balls.find(b=> b.pid === pid);
+  if(!ball || !ball.alive) return;
+  if(action === "turn"){
+    ball.dir *= -1; /* horario <-> anti-horario */
+  }else if(action === "dash"){
+    const now = Date.now();
+    if(now - ball.dashAt < 1000) return; /* 1s de cooldown */
+    ball.dashAt = now;
+    ball.vx += Math.cos(ball.angle) * 430;
+    ball.vy += Math.sin(ball.angle) * 430;
+  }
+}
+function mySerrInput(action){
+  if(!serr || serr.phase !== "playing") return;
+  if(!serr.balls.some(b=> b.pid === myPeerId)){
+    toast("Você tá assistindo essa — os escolhidos foram " + serr.balls.map(b=> b.name).join(" e ") + " 🪚");
+    return;
+  }
+  if(serr.master === myPeerId) serrInput(myPeerId, action);
+  else broadcast({ type:"serrados", action:"input", gameId:serr.id, input:action });
+}
+function handleSerrados(d){
+  if(!inCall || !d) return;
+  if(d.action === "start"){
+    serr = { id:d.gameId, master:d.master, phase:"playing", balls:[], winner:null, timer:null };
+    applySerrState(d.state);
+    openSerrUI();
+    toast("🪚 Serrados: " + serr.balls.map(b=> b.name).join(" × ") + "!");
+    return;
+  }
+  if(!serr || d.gameId !== serr.id) return;
+  if(d.action === "input" && serr.master === myPeerId){
+    serrInput(d._from, d.input);
+  }else if(d.action === "state" && serr.master !== myPeerId){
+    applySerrState(d.state);
+    renderSerr();
+  }else if(d.action === "abort"){
+    toast("O Serrados foi encerrado por quem começou.");
+    stopSerrLoop(); serr = null;
+    $("#serrOv").classList.remove("on");
+  }
+}
+function applySerrState(st){
+  if(!serr || !st) return;
+  serr.phase = st.phase || serr.phase;
+  serr.winner = st.winner || null;
+  serr.balls = (st.balls || []).map(b=> Object.assign(
+    { vx:0, vy:0, dashAt:Date.now() - (1000 - (b.dashCd || 0)) }, b));
+}
+function renderSerr(){
+  const cv = $("#serrCanvas"); if(!cv || !serr) return;
+  const c = cv.getContext("2d");
+  c.fillStyle = "#14151a"; c.fillRect(0, 0, SERR_W, SERR_H);
+  c.strokeStyle = "rgba(255,255,255,.14)"; c.lineWidth = 3;
+  c.strokeRect(4, 4, SERR_W - 8, SERR_H - 8);
+  serr.balls.forEach(ball=>{
+    /* serra orbitando */
+    const sx = ball.x + Math.cos(ball.angle) * SERR_ORBIT;
+    const sy = ball.y + Math.sin(ball.angle) * SERR_ORBIT;
+    c.strokeStyle = "rgba(255,255,255,.25)"; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(ball.x, ball.y); c.lineTo(sx, sy); c.stroke();
+    if(ball.alive){
+      c.save(); c.translate(sx, sy); c.rotate(ball.angle * 4);
+      c.fillStyle = "#ced4da";
+      for(let i = 0; i < 12; i++){
+        c.rotate(Math.PI / 6);
+        c.beginPath();
+        c.moveTo(SERR_SAW_R - 4, -4); c.lineTo(SERR_SAW_R + 5, 0); c.lineTo(SERR_SAW_R - 4, 4);
+        c.closePath(); c.fill();
+      }
+      c.beginPath(); c.arc(0, 0, SERR_SAW_R - 3, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#868e96";
+      c.beginPath(); c.arc(0, 0, 5, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
+    /* bola */
+    c.globalAlpha = ball.alive ? 1 : .35;
+    c.fillStyle = ball.color || "#e03131";
+    c.beginPath(); c.arc(ball.x, ball.y, SERR_R, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = ball.pid === myPeerId ? "#fff" : "rgba(255,255,255,.4)";
+    c.lineWidth = ball.pid === myPeerId ? 4 : 2; c.stroke();
+    c.globalAlpha = 1;
+    c.fillStyle = "#fff"; c.font = "800 15px system-ui"; c.textAlign = "center";
+    c.fillText((ball.alive ? "" : "💀 ") + ball.name, ball.x, ball.y - SERR_R - 10);
+    c.font = "700 13px system-ui";
+    c.fillText(ball.dir > 0 ? "↻" : "↺", ball.x, ball.y + 5);
+  });
+  const mine = serr.balls.find(b=> b.pid === myPeerId);
+  $("#serrStatus").textContent = serr.phase === "result" ? "Fim!"
+    : mine ? "Você é a bola " + (mine.dir > 0 ? "↻ horário" : "↺ anti-horário")
+    : "Assistindo 👀";
+  const dashBtn = $("#serrDash");
+  if(dashBtn){
+    const cd = mine ? Math.max(0, 1000 - (Date.now() - mine.dashAt)) : 0;
+    dashBtn.disabled = !mine || !mine.alive || serr.phase !== "playing" || cd > 0;
+    dashBtn.textContent = cd > 0 ? "💨 DASH (" + (cd / 1000).toFixed(1) + "s)" : "💨 DASH";
+  }
+  const turnBtn = $("#serrTurn");
+  if(turnBtn) turnBtn.disabled = !mine || serr.phase !== "playing";
+  $("#serrResult").textContent = serr.phase === "result" && serr.winner
+    ? (serr.winner.pid ? "🏆 " + serr.winner.name + " venceu o Serrados! 🪚" : "🤝 " + serr.winner.name)
+    : "";
+  $("#serrAgain").style.display = serr.phase === "result" ? "" : "none";
+}
+(function initSerrados(){
+  const cv = $("#serrCanvas"); if(!cv) return;
+  cv.addEventListener("pointerdown", e=>{ e.preventDefault(); mySerrInput("turn"); });
+  $("#serrTurn").onclick = ()=> mySerrInput("turn");
+  $("#serrDash").onclick = ()=> mySerrInput("dash");
+  document.addEventListener("keydown", e=>{
+    if(!serr || !$("#serrOv").classList.contains("on")) return;
+    if(e.code === "Space"){ e.preventDefault(); mySerrInput("dash"); }
+  });
+  $("#serrClose").onclick = closeSerr;
+  $("#serrOv").addEventListener("pointerdown", e=>{ if(e.target.id === "serrOv") closeSerr(); });
+  $("#serrAgain").onclick = startSerrados;
+  $("#gameSerrados").onclick = ()=>{ $("#gamesOv").classList.remove("on"); startSerrados(); };
 })();
 
 /* ================= início ================= */
