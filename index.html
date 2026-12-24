@@ -1763,7 +1763,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.10";
+const BNET_VERSION = "2026-12-24.11";
 const BNET_UPDATED = "24/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -4910,7 +4910,7 @@ function firestoreErrorMsg(e){
   if(e && e.code === "handle-taken") return "Esse @usuario já é de outro amigo. Escolhe outro.";
   const code = (e && e.code) || "";
   if(code === "permission-denied" || code === "firestore/permission-denied")
-    return "O Firestore negou o acesso. No console: Firestore Database precisa existir e as Regras precisam estar publicadas (abre Ajuda / configurar Firebase pra copiar as regras).";
+    return "O Firestore negou o acesso. Se as regras já estão publicadas no console, fecha e abre a BNET pra pegar a versão mais nova (confere a versão na edição de perfil); se continuar, manda print pro Miguel.";
   if(code === "unavailable" || code === "firestore/unavailable" || code === "auth/network-request-failed")
     return "Sem conexão com o Firebase agora. Confere sua internet e tenta de novo.";
   if(code === "failed-precondition" || code === "firestore/failed-precondition")
@@ -5358,7 +5358,7 @@ function startFriendsDmListeners(){
     renderFriends(); buildNav(); renderSideChannels(); updateTitleBadge();
   }, e=>{
     console.warn("DMs Firestore (regras novas?)", e);
-    toast("As conversas privadas não carregaram: " + firestoreErrorMsg(e) + " Publica as regras novas (Ajuda / configurar Firebase).", true);
+    toast("As conversas privadas não carregaram: " + firestoreErrorMsg(e), true);
   });
 }
 function stopFriendsDmListeners(){
@@ -5375,16 +5375,23 @@ function clearFriendsDmState(){
 async function ensureDmDoc(otherUid){
   const dmId = dmIdFor(fbUser.uid, otherUid);
   const ref = FB.doc(fbDb, "dms", dmId);
-  const snap = await FB.getDoc(ref);
   const other = profileForUid(otherUid);
   const profiles = {}; profiles[fbUser.uid] = publicProfile(); profiles[otherUid] = sanitizeProfile(other);
-  if(!snap.exists()){
-    await FB.setDoc(ref, { memberUids:[fbUser.uid, otherUid], memberProfiles:profiles,
-      lastMessage:null, call:null, createdAt:Date.now(), updatedAt:Date.now() });
-  }else{
-    await FB.setDoc(ref, { memberProfiles:profiles, updatedAt:Date.now() }, { merge:true }).catch(()=>{});
+  /* NUNCA getDoc aqui: conversa nova ainda não existe e a regra de leitura
+     exige ser membro do documento — doc inexistente é NEGADO (não volta
+     "não existe"), então a conversa nunca era criada. Em vez disso:
+     1) merge sem memberUids: se a conversa já existe, atualiza perfis;
+        se não existe, é create sem memberUids e a regra nega (esperado).
+     2) merge com memberUids ordenados: cria a conversa nova sem apagar
+        lastMessage/call se ela tiver acabado de nascer do outro lado. */
+  try{
+    await FB.setDoc(ref, { memberProfiles:profiles, updatedAt:Date.now() }, { merge:true });
+    return dmId;
+  }catch(e1){
+    await FB.setDoc(ref, { memberUids:[fbUser.uid, otherUid].sort(), memberProfiles:profiles,
+      createdAt:Date.now(), updatedAt:Date.now() }, { merge:true });
+    return dmId;
   }
-  return dmId;
 }
 async function addFriendUid(otherUid, openAfter){
   if(!fbUser || !FB){ requireGroupAccount("pra adicionar amigos"); return false; }
@@ -5402,7 +5409,7 @@ async function addFriendUid(otherUid, openAfter){
     if(openAfter) openDm(otherUid);
     return true;
   }catch(e){
-    toast("Não consegui adicionar: " + firestoreErrorMsg(e) + " Se acabou de atualizar, publica as regras novas do Firestore.", true);
+    toast("Não consegui adicionar: " + firestoreErrorMsg(e), true);
     return false;
   }
 }
@@ -5549,7 +5556,9 @@ async function openDm(otherUid){
   clearDmMsgPhoto();
   renderDmHead(); renderDmMessages();
   showView("dm");
-  try{ await ensureDmDoc(otherUid); }catch(e){ toast("Não consegui abrir a conversa: " + firestoreErrorMsg(e) + " Publica as regras novas do Firestore.", true); }
+  try{ await ensureDmDoc(otherUid); }
+  catch(e){ dmMsgsLoaded = true; renderDmMessages();
+    toast("Não consegui abrir a conversa: " + firestoreErrorMsg(e), true); return; }
   subscribeDmMessages(currentDmId);
   markDmRead(currentDmId);
 }
@@ -5614,6 +5623,7 @@ async function sendDmMessage(text){
   const image = dmMsgImage; clearDmMsgPhoto();
   const msg = { authorUid:fbUser.uid, author:publicProfile(), text:text||"", image:image||"", time:Date.now(), reactions:{}, channel:"chat-de-texto" };
   try{
+    await ensureDmDoc(currentDmUid);
     const ref = FB.doc(FB.collection(fbDb, "dms", currentDmId, "messages"));
     await FB.setDoc(ref, msg);
     await FB.updateDoc(FB.doc(fbDb, "dms", currentDmId), {
@@ -5714,7 +5724,7 @@ async function startDmCall(otherUid, video){
       }
     }, 45000);
   }catch(e){
-    setRoomState("err", "Não consegui chamar " + p.name + ": " + firestoreErrorMsg(e) + " Se acabou de atualizar, publica as regras novas do Firestore.");
+    setRoomState("err", "Não consegui chamar " + p.name + ": " + firestoreErrorMsg(e));
     lastEntry = { kind:"dm-call", otherUid, video:!!video };
     renderCallStatus();
   }
