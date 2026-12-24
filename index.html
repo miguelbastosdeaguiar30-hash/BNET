@@ -1780,7 +1780,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.14";
+const BNET_VERSION = "2026-12-24.15";
 const BNET_UPDATED = "24/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -3310,7 +3310,13 @@ function leaveRoom(kicked){
       updateDmCall(dmCall.dmId, Object.assign({}, dm.call, { status: dmCall.status==="ringing" && dmCall.role==="caller" ? "cancelled" : "ended", updatedAt:Date.now() }));
     dmCall = null;
   }
-  if(roomState==="on"){ broadcast({type:"leave"}); }
+  if(roomState==="on"){
+    /* dono saindo para a musica secreta pra todo mundo; quem sai
+       tambem nao continua ouvindo fora da call */
+    try{ if(secretMusic && isRoomGroupOwner()) broadcast({ type:"secret-music", action:"stop" }); }catch(e){}
+    broadcast({type:"leave"});
+  }
+  try{ stopSecretMusic(true); }catch(e){}
   stopScreenShare(true); endCall(true);
   cleanupPeer(); members.clear(); roomCode = "";
   roomKind = "sala"; roomGroupId = ""; roomGroupName = "";
@@ -8680,9 +8686,12 @@ function refreshSecretMusicBtn(){
   }
 }
 function secretMusicVolume(elapsedMs){
-  /* fade-in longo e suave: ~90s de quase nada ate o volume cheio */
-  const t = Math.min(1, Math.max(0, elapsedMs / 90000));
-  return 0.002 + 0.848 * Math.pow(t, 2.2);
+  /* fade-in suave: comeca quase imperceptivel, em ~10s ja da pra
+     ouvir baixinho e chega no volume cheio em ~45s. (Antes era 90s
+     com curva pesada: volume ~0,01 aos 15s e ~0,08 aos 30s, ou seja
+     inaudivel por quase um minuto — parecia que nao tocava.) */
+  const t = Math.min(1, Math.max(0, elapsedMs / 45000));
+  return 0.01 + 0.84 * Math.pow(t, 1.6);
 }
 function playSecretMusic(startedAt, by){
   stopSecretMusic(true);
@@ -8697,15 +8706,27 @@ function playSecretMusic(startedAt, by){
   el.volume = secretMusicVolume(Date.now() - startedAt);
   document.body.appendChild(el);
   secretMusic = { el, startedAt, by, timer:null };
-  const p = el.play();
-  if(p && p.catch) p.catch(()=>{ /* autoplay bloqueado: destrava no proximo toque */ 
-    const unlock = ()=>{ el.play().catch(()=>{}); document.removeEventListener("pointerdown", unlock); };
-    document.addEventListener("pointerdown", unlock);
-  });
+  const tryPlay = ()=>{ const p = el.play(); if(p && p.catch) p.catch(()=>{}); };
+  tryPlay();
+  /* quem recebe nao clicou em nada: se o navegador bloquear o autoplay,
+     destrava no proximo toque/tecla e o timer abaixo fica tentando */
+  const unlock = ()=>{
+    if(!secretMusic || secretMusic.el !== el || !el.paused){
+      document.removeEventListener("pointerdown", unlock);
+      document.removeEventListener("touchend", unlock);
+      document.removeEventListener("keydown", unlock);
+      return;
+    }
+    tryPlay();
+  };
+  document.addEventListener("pointerdown", unlock);
+  document.addEventListener("touchend", unlock);
+  document.addEventListener("keydown", unlock);
   secretMusic.timer = setInterval(()=>{
     if(!secretMusic) return;
     secretMusic.el.volume = secretMusicVolume(Date.now() - secretMusic.startedAt);
-    if(secretMusic.el.volume >= .85) clearInterval(secretMusic.timer);
+    if(secretMusic.el.paused) tryPlay();
+    if(secretMusic.el.volume >= .85 && !secretMusic.el.paused) clearInterval(secretMusic.timer);
   }, 500);
   refreshSecretMusicBtn();
 }
@@ -8728,7 +8749,7 @@ function stopSecretMusic(silent){
       const startedAt = Date.now();
       broadcast({ type:"secret-music", action:"start", startedAt });
       playSecretMusic(startedAt, myPeerId);
-      toast("🎵 Começou bem baixinha… vai subindo 🤫");
+      toast("🎵 Começou bem baixinha… em uns 10s já dá pra ouvir, e vai subindo 🤫");
     }
   };
 })();
@@ -8739,6 +8760,7 @@ function handleSecretMusic(d){
     const g = myGroups.find(x=> x.id === roomGroupId) || currentGroup();
     const sender = members.get(d._from);
     if(!g || !sender) return;
+    if(sender.uid && g.ownerUid && sender.uid !== g.ownerUid) return;
     playSecretMusic(Number(d.startedAt) || Date.now(), d._from);
   }else if(d.action === "stop"){
     stopSecretMusic();
