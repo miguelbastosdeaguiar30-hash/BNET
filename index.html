@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-24.3">
+<meta name="bnet-version" content="2026-12-24.4">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1630,7 +1630,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.3";
+const BNET_VERSION = "2026-12-24.4";
 let restoreMutedAfterRejoin = false;
 let shareWithAudio = true; /* transmitir som junto com a tela (toggle) */
 try{ shareWithAudio = localStorage.getItem("bnet-share-audio") !== "0"; }catch(e){}
@@ -3114,10 +3114,11 @@ function handleData(d, fromPeer, conn){
       break;
     }
     case "paint": {
-      if(d.stroke) drawPaintStroke(d.stroke);
+      if(inCall && d.stroke) drawPaintStroke(d.stroke);
       break;
     }
     case "paint-clear": {
+      if(!inCall) break;
       clearPaintBoard();
       toast("Alguém apagou o quadro do Pintar junto 🧹");
       break;
@@ -3133,7 +3134,7 @@ function handleData(d, fromPeer, conn){
       break;
     }
     case "paint-snapshot": {
-      if(typeof d.img === "string" && d.img.startsWith("data:image/") && d.img.length < 900000){
+      if(inCall && typeof d.img === "string" && d.img.startsWith("data:image/") && d.img.length < 900000){
         const im = new Image();
         im.onload = ()=>{
           const c = ensurePaintBoard().getContext("2d");
@@ -7016,8 +7017,8 @@ function renderPaintTools(){
   }
 }
 function openPaint(){
-  if(roomState !== "on" || (roomKind !== "grupo" && roomKind !== "dm")){
-    toast("Pintar junto é dentro do canal: entra num canal 🔊 Voz do grupo (ou numa ligação) e toca em 🎮 Minigames.", true);
+  if(!inCall || roomState !== "on" || (roomKind !== "grupo" && roomKind !== "dm")){
+    toast("Pintar junto é só pra quem tá na call: entra na chamada do canal 🔊 Voz e toca em 🎮 Minigames.", true);
     return;
   }
   ensurePaintBoard(); renderPaintTools(); syncPaintCanvas();
@@ -7068,8 +7069,8 @@ function closePaint(){ $("#paintOv").classList.remove("on"); }
   cv.addEventListener("pointerup", endPaint);
   cv.addEventListener("pointercancel", endPaint);
   $("#gamesOpen").onclick = ()=>{
-    if(roomState !== "on" || (roomKind !== "grupo" && roomKind !== "dm")){
-      toast("Minigame é dentro da chamada: entra num canal 🔊 Voz do grupo (ou numa ligação) e toca em 🎮 Minigames.", true);
+    if(!inCall || roomState !== "on" || (roomKind !== "grupo" && roomKind !== "dm")){
+      toast("Minigame é só pra quem tá na call: entra na chamada e toca em 🎮 Minigames.", true);
       return;
     }
     $("#gamesOv").classList.add("on");
