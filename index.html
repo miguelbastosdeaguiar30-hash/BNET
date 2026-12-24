@@ -1780,7 +1780,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.13";
+const BNET_VERSION = "2026-12-24.14";
 const BNET_UPDATED = "24/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -2392,7 +2392,15 @@ let voicePresence = { gid:"", map:{} }, unsubVoicePresence = null, presenceKey =
    e o documento velho (>90s) e apagado por quem estiver olhando o grupo
    (as regras so deixam apagar presenca alheia se ela estiver velha ou
    se quem apaga for o dono/admin — kick). */
-const PRESENCE_TTL_MS = 60000, PRESENCE_GHOST_MS = 90000;
+const PRESENCE_TTL_MS = 120000, PRESENCE_GHOST_MS = 180000;
+/* Presenca e POR APARELHO/SESSAO, nao por conta: o documento continua
+   voicePresence/{uid} (as regras antigas so deixam escrever no doc do
+   proprio uid), mas cada aparelho escreve sua sessao dentro dele em
+   sessions{}. Antes era 1 presenca por conta e a lista escondia o
+   proprio uid: a mesma conta no navegador e no PC/celular nunca se
+   via em call, um aparelho sobrescrevia o outro e o token do canal
+   do outro aparelho era descartado como "minha presenca velha". */
+const presenceSessionId = uid() + uid();
 let presenceSince = 0, ghostCleanupAt = {};
 /* Estado de midia de cada pessoa (mic/camera/tela) — viaja na presenca,
    na lista de membros e nas mensagens media-state do canal de dados. */
@@ -2411,6 +2419,52 @@ function closeVoicePresence(){
 /* Presenca mora SO na subcolecao voicePresence do grupo, que as regras do
    Firestore limitam a membros — nada de grupo/canal no perfil users/{uid},
    que qualquer conta logada consegue ler. */
+function presenceTimeMs(v){
+  const t = v && v.timeSrv;
+  if(t && typeof t.toMillis === "function"){ const ms = t.toMillis(); if(ms) return ms; }
+  if(t && typeof t.seconds === "number") return t.seconds*1000;
+  return Number(v && v.time) || 0;
+}
+function presenceEntry(uidv, sid, v, profile){
+  return { uid:uidv, sid:sid, channel:Number(v.channel)||0, time:presenceTimeMs(v),
+    host:!!v.host, roomToken:cleanStr(v.roomToken,80), peerId:cleanStr(v.peerId,80),
+    state:sanitizeMediaState({ mic:v.mic, cam:v.cam, screen:v.screen, inCall:v.inCall }),
+    profile:profile };
+}
+/* Um documento por conta, varias sessoes (aparelhos) dentro. Versao
+   antiga escrevia so os campos de cima: vira uma sessao "legacy".
+   Se os campos de cima sao de um aparelho antigo e ja existem
+   sessoes novas, a legacy so entra se for mais fresca que todas
+   (senao ressuscitaria presenca de quem ja saiu). */
+function expandPresenceDoc(uidv, v){
+  v = v || {};
+  const profile = sanitizeProfile({ name:v.name, handle:v.handle, avatar:v.avatar, color:v.color });
+  const entries = [];
+  const sessions = (v.sessions && typeof v.sessions === "object") ? v.sessions : {};
+  Object.entries(sessions).forEach(([sid,sv])=>{
+    if(sv && typeof sv === "object") entries.push(presenceEntry(uidv, sid, sv, profile));
+  });
+  const legacy = presenceEntry(uidv, "legacy:" + cleanStr(v.peerId,80), v, profile);
+  const covered = entries.some(e=> e.peerId && legacy.peerId && e.peerId === legacy.peerId);
+  const maxSession = entries.reduce((m,e)=> Math.max(m,e.time), 0);
+  if(legacy.channel && !covered && (!entries.length || legacy.time > maxSession)) entries.push(legacy);
+  const freshest = entries.slice().sort((a,b)=> b.time-a.time)[0] || legacy;
+  return { channel:freshest.channel, time:freshest.time, host:freshest.host,
+    roomToken:freshest.roomToken, peerId:freshest.peerId,
+    kicked:!!v.kicked, kickedAt:Number(v.kickedAt)||0,
+    state:freshest.state, profile:profile, entries:entries };
+}
+function presenceEntries(gid){
+  if(voicePresence.gid !== gid) return [];
+  const out = [];
+  Object.entries(voicePresence.map).forEach(([uidv,v])=>{
+    (v.entries || []).forEach(e=> out.push(Object.assign({}, e, { kicked:!!v.kicked, kickedAt:v.kickedAt||0 })));
+  });
+  return out;
+}
+function isMyPresenceEntry(e){
+  return e.sid === presenceSessionId || (!!myPeerId && e.peerId === myPeerId && fbUser && e.uid === fbUser.uid);
+}
 function subscribeVoicePresence(gid){
   if(!gid) return;
   if(voicePresence.gid === gid && unsubVoicePresence) return;
@@ -2420,11 +2474,13 @@ function subscribeVoicePresence(gid){
   unsubVoicePresence = FB.onSnapshot(FB.collection(fbDb, "groups", gid, "voicePresence"), snap=>{
     if(voicePresence.gid !== gid) return;
     const map = {};
-    snap.docs.forEach(d=>{ const v = d.data() || {};
-      map[d.id] = { channel:Number(v.channel)||0, time:Number(v.time)||0, host:!!v.host, roomToken:cleanStr(v.roomToken,80),
-        peerId:cleanStr(v.peerId,80), kicked:!!v.kicked, kickedAt:Number(v.kickedAt)||0,
-        state:sanitizeMediaState({ mic:v.mic, cam:v.cam, screen:v.screen, inCall:v.inCall }),
-        profile:sanitizeProfile({ name:v.name, handle:v.handle, avatar:v.avatar, color:v.color }) };
+    snap.docs.forEach(d=>{
+      /* serverTimestamps estimate: frescor pelo relogio do SERVIDOR,
+         nao do aparelho — navegador/PC com relogio errado nao nasce
+         expirado nem vira fantasma eterno */
+      let v = {};
+      try{ v = d.data({ serverTimestamps:"estimate" }) || {}; }catch(e){ v = d.data() || {}; }
+      map[d.id] = expandPresenceDoc(d.id, v);
     });
     voicePresence.map = map;
     /* kick do dono/admin: minha presenca marcada depois que entrei =
@@ -2436,7 +2492,7 @@ function subscribeVoicePresence(gid){
       writeVoicePresence(true);
     }
     cleanupGhostPresence(gid, map);
-    const sig = JSON.stringify(Object.entries(map).map(([u,v])=>[u,v.channel,v.state.mic,v.state.cam,v.state.screen,v.kicked?1:0]).sort());
+    const sig = JSON.stringify(presenceEntries(gid).map(e=>[e.uid,e.sid,e.channel,e.state.mic,e.state.cam,e.state.screen,e.kicked?1:0,Date.now()-e.time<PRESENCE_TTL_MS?1:0]).sort());
     if(sig !== presenceSig){ presenceSig = sig; renderSideChannels(); }
   }, e=> console.warn("Presenca de voz (regras do Firestore publicadas?)", e));
 }
@@ -2454,8 +2510,12 @@ function cleanupGhostPresence(gid, map){
   ghostCleanupAt[gid] = now;
   Object.entries(map).forEach(([uidv,v])=>{
     if(uidv === fbUser.uid) return;
-    const stale = now - v.time > PRESENCE_GHOST_MS;
-    const kickedOld = v.kicked && now - v.kickedAt > PRESENCE_GHOST_MS;
+    /* so apaga se TODAS as sessoes/aparelhos da conta estao velhas:
+       aba do navegador em 2o plano tem heartbeat estrangulado e nao
+       pode ser apagada estando viva na call */
+    const entries = v.entries || [];
+    const stale = entries.length ? entries.every(e=> now - e.time > PRESENCE_GHOST_MS) : now - v.time > PRESENCE_GHOST_MS;
+    const kickedOld = v.kicked && now - v.kickedAt > PRESENCE_GHOST_MS && stale;
     if(stale || kickedOld)
       FB.deleteDoc(FB.doc(fbDb, "groups", gid, "voicePresence", uidv)).catch(()=>{});
   });
@@ -2500,14 +2560,13 @@ function kickFromVoice(gid, targetUid, targetName, chan){
    (<60s, heartbeat de 20s), sem eu mesmo e sem quem foi removido.
    A foto vem do perfil publico pelo uid. */
 function voicePresenceList(gid, chan){
-  if(voicePresence.gid !== gid) return [];
   const now = Date.now();
-  return Object.entries(voicePresence.map)
-    .filter(([uidv,v])=> v.channel === chan && !v.kicked && now - v.time < PRESENCE_TTL_MS && !(fbUser && uidv === fbUser.uid))
-    .map(([uidv,v])=>{
-      const u = (typeof cloudUsers !== "undefined" ? cloudUsers : []).find(x=> x.uid === uidv);
-      const profile = u ? sanitizeProfile(u) : v.profile;
-      return { uid:uidv, profile, state:v.state };
+  return presenceEntries(gid)
+    .filter(e=> e.channel === chan && !e.kicked && now - e.time < PRESENCE_TTL_MS && !isMyPresenceEntry(e))
+    .map(e=>{
+      const u = (typeof cloudUsers !== "undefined" ? cloudUsers : []).find(x=> x.uid === e.uid);
+      const profile = u ? sanitizeProfile(u) : e.profile;
+      return { uid:e.uid, sid:e.sid, profile, state:e.state };
     })
     .sort((a,b)=> a.profile.name.localeCompare(b.profile.name));
 }
@@ -2529,11 +2588,15 @@ function writeVoicePresence(clearKick){
      escrevo minha presenca) ao meu peer da call — e assim que o
      anfitriao confere que um kick veio mesmo do dono/admin.
      merge:true pra nao apagar a marca de kick antes de eu ver ela. */
-  const docData = {
-    channel:chan, name:me.name, handle:me.handle, avatar:me.avatar, color:me.color,
-    mic:st.mic, cam:st.cam, screen:st.screen, inCall:st.inCall, time:now,
+  const sess = {
+    channel:chan, mic:st.mic, cam:st.cam, screen:st.screen, inCall:st.inCall, time:now,
     host: !!isHost, roomToken: isHost ? roomToken : "", peerId: myPeerId || ""
   };
+  try{ sess.timeSrv = FB.serverTimestamp(); }catch(e){}
+  const docData = Object.assign({
+    name:me.name, handle:me.handle, avatar:me.avatar, color:me.color,
+    sessions: { [presenceSessionId]: sess }
+  }, sess);
   if(clearKick){ docData.kicked = false; docData.kickedAt = 0; }
   FB.setDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid), docData, { merge:true }).then(()=>{ presenceWriteWarned = false; }).catch(e=>{
     console.warn("Presenca de voz (regras publicadas?)", e);
@@ -2547,7 +2610,25 @@ function writeVoicePresence(clearKick){
 }
 function clearVoicePresence(gid){
   if(!fbUser || !FB || !fbDb || !gid) return;
-  FB.deleteDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid)).catch(()=>{});
+  const ref = FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid);
+  /* sai so a MINHA sessao/aparelho: apagar o documento inteiro
+     derrubava a presenca (e o token) da mesma conta no outro
+     aparelho (navegador x PC x celular) */
+  const mine = voicePresence.gid === gid ? voicePresence.map[fbUser.uid] : null;
+  const others = mine ? (mine.entries||[]).filter(e=> e.sid !== presenceSessionId && Date.now()-e.time < PRESENCE_TTL_MS) : [];
+  if(!others.length && mine){ FB.deleteDoc(ref).catch(()=>{}); return; }
+  const patch = {};
+  try{ patch["sessions." + presenceSessionId] = FB.deleteField(); }catch(e){}
+  const top = others.slice().sort((a,b)=> b.time-a.time)[0];
+  if(top){
+    /* promove o outro aparelho pros campos de cima (versao antiga le) */
+    Object.assign(patch, { channel:top.channel, mic:top.state.mic, cam:top.state.cam,
+      screen:top.state.screen, inCall:top.state.inCall, time:top.time,
+      host:top.host, roomToken:top.roomToken, peerId:top.peerId });
+  }else{
+    Object.assign(patch, { channel:0, time:0, host:false, roomToken:"", peerId:"" });
+  }
+  FB.updateDoc(ref, patch).catch(()=>{ FB.deleteDoc(ref).catch(()=>{}); });
 }
 function syncVoicePresence(force){
   const inChan = roomState === "on" && roomKind === "grupo" && roomGroupId;
@@ -2564,7 +2645,7 @@ function syncVoicePresence(force){
   if(prev && prev !== key) clearVoicePresence(prev.split(":")[0]);
   if(key){
     writeVoicePresence();
-    /* heartbeat de 20s; presenca vale 60s na lista (fantasma some) */
+    /* heartbeat de 20s; presenca vale 120s na lista (aba em 2o plano) */
     voicePresenceTimer = setInterval(writeVoicePresence, 20000);
   }
   ensureVoicePresenceSub();
@@ -2573,10 +2654,7 @@ document.addEventListener("visibilitychange", ()=>{
   if(!document.hidden && presenceKey) writeVoicePresence();
 });
 window.addEventListener("beforeunload", ()=>{
-  if(presenceKey && fbUser && FB && fbDb){
-    const gid = presenceKey.split(":")[0];
-    try{ FB.deleteDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid)); }catch(e){}
-  }
+  if(presenceKey) clearVoicePresence(presenceKey.split(":")[0]);
 });
 
 function buildNav(){
@@ -3280,7 +3358,8 @@ function kickSenderIsOwner(d){
   if(!g || roomKind !== "grupo" || d.gid !== roomGroupId) return false;
   if(voicePresence.gid !== roomGroupId) return false;
   const owner = voicePresence.map[g.ownerUid];
-  return !!(owner && owner.peerId && owner.peerId === d._from && Date.now() - owner.time < 180000);
+  /* dono pode estar em mais de um aparelho: qualquer sessao dele vale */
+  return !!(owner && (owner.entries||[]).some(e=> e.peerId && e.peerId === d._from && Date.now() - e.time < 180000));
 }
 function handleKick(d, fromPeer){
   if(roomKind !== "grupo" || roomState !== "on" || d.gid !== roomGroupId) return;
@@ -6947,17 +7026,15 @@ function finishGroupRoomEntry(){
    so aceita quem apresentou. Sem token, ninguem de fora entra no canal.
    Atalho rápido: o token já vem no snapshot de presença que a tela tem. */
 function cachedTokenCandidates(gid, chan){
-  if(voicePresence.gid !== gid) return [];
   const now = Date.now(), out = [];
-  Object.entries(voicePresence.map).forEach(([uidv,v])=>{
-    /* exclui MINHA presenca velha: se eu abri o canal antes e sai, meu
-       doc continua host:true com token antigo por minutos e competia
-       com o token de quem esta la agora -> join-denied. Token so vale
-       com presenca fresca (heartbeat 20s; 180s cobre aba em 2o plano)
-       e o mais fresco vem primeiro. */
-    if(fbUser && uidv === fbUser.uid) return;
-    if(v.host && !v.kicked && v.channel === chan && v.roomToken && now - v.time < 180000)
-      out.push({ token:v.roomToken, time:v.time });
+  presenceEntries(gid).forEach(e=>{
+    /* exclui so a MINHA sessao/aparelho: presenca velha deste aparelho
+       com token antigo competia com o token atual -> join-denied.
+       Mas a mesma conta em OUTRO aparelho (navegador x PC x celular)
+       e anfitriao de verdade e o token dela vale. */
+    if(isMyPresenceEntry(e)) return;
+    if(e.host && !e.kicked && e.channel === chan && e.roomToken && now - e.time < 180000)
+      out.push({ token:e.roomToken, time:e.time });
   });
   out.sort((a,b)=> b.time - a.time);
   return [...new Set(out.map(x=>x.token))];
@@ -6966,9 +7043,8 @@ function cachedRoomToken(gid, chan){
   return cachedTokenCandidates(gid, chan)[0] || "";
 }
 function hostPresenceSeen(gid, chan){
-  if(voicePresence.gid !== gid) return false;
   const now = Date.now();
-  return Object.entries(voicePresence.map).some(([uidv,v])=> !(fbUser && uidv === fbUser.uid) && !v.kicked && v.channel === chan && now - v.time < 180000);
+  return presenceEntries(gid).some(e=> !isMyPresenceEntry(e) && !e.kicked && e.channel === chan && now - e.time < 180000);
 }
 async function fetchRoomToken(gid, chan, forceFresh){
   /* devolve {token, tokens, hostSeen, denied}: tokens = candidatos do
@@ -6989,12 +7065,15 @@ async function fetchRoomToken(gid, chan, forceFresh){
       ]);
       const now = Date.now(), cands = [];
       snap.docs.forEach(d=>{
-        if(fbUser && d.id === fbUser.uid) return; /* minha presenca velha nao vale */
-        const v = d.data() || {}, t = Number(v.time)||0;
-        if(Number(v.channel) === chan && !v.kicked && now - t < 180000){
-          hostSeen = true;
-          if(v.host && v.roomToken) cands.push({ token:String(v.roomToken), time:t });
-        }
+        let v = {};
+        try{ v = d.data({ serverTimestamps:"estimate" }) || {}; }catch(e){ v = d.data() || {}; }
+        expandPresenceDoc(d.id, v).entries.forEach(e=>{
+          if(isMyPresenceEntry(e)) return; /* so minha sessao nao vale; outro aparelho da mesma conta vale */
+          if(e.channel === chan && !v.kicked && now - e.time < 180000){
+            hostSeen = true;
+            if(e.host && e.roomToken) cands.push({ token:e.roomToken, time:e.time });
+          }
+        });
       });
       cands.sort((a,b)=> b.time - a.time);
       const tokens = [...new Set(cands.map(x=>x.token))];
