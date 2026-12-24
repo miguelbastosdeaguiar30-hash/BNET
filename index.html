@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-24.6">
+<meta name="bnet-version" content="2026-12-24.7">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1530,6 +1530,10 @@ service cloud.firestore {
       🪚 Serrados<br>
       <small style="font-weight:600;opacity:.85">2 players viram bolas com uma serra girando. Clica pra inverter o sentido, DASH pra avançar onde a serra mira. Encostou a serra no outro, matou!</small>
     </button>
+    <button class="btn" id="gameDesenha" type="button" style="width:100%;text-align:left;padding:14px;margin-top:10px">
+      ✏️ Desenhadivinha<br>
+      <small style="font-weight:600;opacity:.85">Sala de espera com rei: 20s pra entitular, 1min30 pra desenhar, a galera chuta o que é e no final revela tudo.</small>
+    </button>
     <div class="paintnote">Pra passar o tempo durante a chamada. Só quem tá na call joga.</div>
   </div>
 </div>
@@ -1571,6 +1575,44 @@ service cloud.firestore {
     <div id="serrResult" style="text-align:center;font-size:20px;font-weight:900;margin-top:12px"></div>
     <button class="btn" id="serrAgain" type="button" style="display:none;width:100%;margin-top:10px;padding:13px">🔁 Jogar de novo (troca os players)</button>
     <div class="paintnote">Sua serra gira sozinha: clica na arena (ou em Girar) pra trocar horário ⇄ anti-horário. DASH (ou Espaço no PC) avança pra onde a serra tá mirando, 1s de cooldown. Bola bate na parede e rebate. Quem não foi escolhido assiste.</div>
+  </div>
+</div>
+
+<!-- minigame Desenhadivinha -->
+<div id="dgaOv" class="paintov" role="dialog" aria-modal="true" aria-label="Minigame Desenhadivinha">
+  <div class="paintbox" style="width:min(860px,100%)">
+    <div class="painthead">
+      <h3>✏️ Desenhadivinha</h3>
+      <span id="dgaTimer" style="font-weight:900;font-size:18px"></span>
+      <button class="btn danger small" id="dgaClose" type="button">✕ Fechar</button>
+    </div>
+    <div id="dgaStatus" style="font-weight:800;text-align:center;margin-bottom:10px;line-height:1.45"></div>
+    <div id="dgaPlayers" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px"></div>
+    <button class="btn" id="dgaStart" type="button" style="display:none;width:100%;padding:14px;font-size:17px">👑 Iniciar o jogo</button>
+    <div id="dgaTitleRow" style="display:none;gap:8px">
+      <input id="dgaTitleInput" maxlength="60" placeholder="Título do seu desenho (só revela no final)…" autocomplete="off"
+        style="flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#2b2d31;color:#fff;font-size:16px">
+      <button class="btn" id="dgaTitleSend" type="button">Enviar título</button>
+    </div>
+    <div id="dgaDrawTools" class="painttools" style="display:none">
+      <div class="palette" id="dgaPalette" aria-label="Paleta de cores"></div>
+      <label style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px">Cor livre
+        <input type="color" id="dgaColor" value="#000000" aria-label="Escolher qualquer cor"></label>
+      <button class="btn ghost small" id="dgaEraser" type="button" aria-pressed="false">🧽 Borracha</button>
+      <label style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px">Grossura
+        <input type="range" id="dgaSize" min="2" max="42" value="6" aria-label="Grossura do pincel"></label>
+      <button class="btn" id="dgaDrawDone" type="button">✅ Pronto</button>
+    </div>
+    <canvas id="dgaCanvas" width="800" height="500" style="display:none;width:100%;aspect-ratio:8/5;background:#fff;border-radius:12px;touch-action:none;cursor:crosshair"></canvas>
+    <img id="dgaImg" alt="Desenho da rodada" style="display:none;width:100%;aspect-ratio:8/5;object-fit:contain;background:#fff;border-radius:12px">
+    <div id="dgaGuessRow" style="display:none;gap:8px;margin-top:12px">
+      <input id="dgaGuessInput" maxlength="80" placeholder="O que você acha que é?" autocomplete="off"
+        style="flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#2b2d31;color:#fff;font-size:16px">
+      <button class="btn" id="dgaGuessSend" type="button">Chutar</button>
+    </div>
+    <div id="dgaReveal" style="text-align:center;font-size:21px;font-weight:900;line-height:1.5;margin-top:12px"></div>
+    <button class="btn" id="dgaPodeIr" type="button" style="display:none;width:100%;padding:15px;font-size:18px;margin-top:10px">👍 Pode ir!</button>
+    <button class="btn" id="dgaAgain" type="button" style="display:none;width:100%;padding:13px;margin-top:10px">🔁 Jogar de novo</button>
   </div>
 </div>
 
@@ -1678,7 +1720,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.6";
+const BNET_VERSION = "2026-12-24.7";
 let restoreMutedAfterRejoin = false;
 let shareWithAudio = true; /* transmitir som junto com a tela (toggle) */
 try{ shareWithAudio = localStorage.getItem("bnet-share-audio") !== "0"; }catch(e){}
@@ -3159,6 +3201,10 @@ function handleData(d, fromPeer, conn){
         if(m.state.inCall && inCall && localStream && !mediaCalls.has(d._from)) ensureMediaCall(d._from, false);
         renderAll();
       }
+      break;
+    }
+    case "desenha": {
+      handleDesenha(d);
       break;
     }
     case "serrados": {
@@ -7657,6 +7703,504 @@ function renderSerr(){
   $("#serrOv").addEventListener("pointerdown", e=>{ if(e.target.id === "serrOv") closeSerr(); });
   $("#serrAgain").onclick = startSerrados;
   $("#gameSerrados").onclick = ()=>{ $("#gamesOv").classList.remove("on"); startSerrados(); };
+})();
+
+/* ================= minigame Desenhadivinha =================
+   Sala de espera: quem clicou primeiro e o rei e inicia. Cada um
+   entitula (20s) e desenha (1min30, borracha/paleta/grossura); titulo
+   so no final. Depois um desenho aleatorio por vez: aparece quem
+   desenhou, os outros chutam digitando (desenhista nao chuta).
+   Revelacao: cada desenho 5s, cada resposta 5s, depois "pode ir?"
+   (todos sim = vai direto; limite 20s). Sem pontuacao. O rei
+   coordena as fases pelo canal de dados que ja existe. */
+let dga = null;
+/* {id, king, phase: waiting|title|draw|guess|reveal|podeir|end,
+    players:[{pid,name}], deadline, titles:Map, drawings:Map,
+    order:[pid], idx, guesses:Map(pid->[{pid,name,text}]),
+    revealStep, podeIrYes:Set, myTitleSent, myDrawSent, myGuessSent,
+    currentImg, currentArtist, timer} */
+let dgaColor = "#000000", dgaSize = 6, dgaErasing = false, dgaDrawing = null;
+function dgaEligible(){
+  return dga ? dga.players.filter(p=> members.has(p.pid)) : [];
+}
+function openDesenhadivinha(){
+  if(!inCall || roomState !== "on" || (roomKind !== "grupo" && roomKind !== "dm")){
+    toast("Desenhadivinha é só pra quem tá na call: entra na chamada e toca em 🎮 Minigames.", true);
+    return;
+  }
+  $("#gamesOv").classList.remove("on");
+  $("#dgaOv").classList.add("on");
+  if(dga && dga.phase !== "end"){ renderDga(); return; }
+  /* ja tem sala de espera? pergunta; se ninguem responder, eu sou o rei */
+  dga = null;
+  $("#dgaStatus").textContent = "Procurando a sala de espera…";
+  broadcast({ type:"desenha", action:"query" });
+  setTimeout(()=>{
+    if(!dga && $("#dgaOv").classList.contains("on")) createDgaLobby();
+  }, 800);
+}
+function createDgaLobby(){
+  dga = {
+    id: uid(), king: myPeerId, phase: "waiting",
+    players: [{ pid: myPeerId, name: me.name }],
+    deadline: 0, titles: new Map(), drawings: new Map(),
+    order: [], idx: 0, guesses: new Map(), revealStep: 0,
+    podeIrYes: new Set(), timer: null, createdAt: Date.now()
+  };
+  announceDgaLobby();
+  renderDga();
+}
+function announceDgaLobby(){
+  if(!dga) return;
+  broadcast({ type:"desenha", action:"lobby", gameId:dga.id, king:dga.king,
+              players:dga.players, phase:dga.phase, createdAt:dga.createdAt });
+}
+function closeDga(){
+  $("#dgaOv").classList.remove("on");
+  if(!dga) return;
+  if(dga.king === myPeerId && dga.phase !== "end"){
+    broadcast({ type:"desenha", action:"abort", gameId:dga.id });
+    clearTimeout(dga.timer);
+    dga = null;
+  }else if(dga.phase === "waiting"){
+    broadcast({ type:"desenha", action:"leave", gameId:dga.id });
+    dga = null;
+  }
+}
+function dgaSetPhase(phase, seconds, extra){
+  if(!dga || dga.king !== myPeerId) return;
+  dga.phase = phase;
+  dga.deadline = seconds ? Date.now() + seconds * 1000 : 0;
+  broadcast(Object.assign({ type:"desenha", action:"phase", gameId:dga.id,
+    phase, deadline:dga.deadline, players:dga.players }, extra || {}));
+  dgaTick();
+}
+function startDesenhadivinha(){
+  if(!dga || dga.king !== myPeerId || dga.phase !== "waiting") return;
+  if(dga.players.length < 2){
+    toast("Desenhadivinha precisa de pelo menos 2 pessoas na sala ✏️", true);
+    return;
+  }
+  dga.titles.clear(); dga.drawings.clear(); dga.guesses.clear();
+  dga.myTitleSent = false; dga.myDrawSent = false;
+  dgaSetPhase("title", 20);
+}
+function dgaTick(){
+  if(!dga) return;
+  clearTimeout(dga.timer);
+  renderDga();
+  if(dga.phase === "end" || dga.phase === "waiting") return;
+  dga.timer = setTimeout(()=>{
+    if(!dga) return;
+    const now = Date.now();
+    /* cliente: ao acabar o desenho, manda o meu automaticamente */
+    if(dga.phase === "draw" && !dga.myDrawSent && now >= dga.deadline) submitDgaDrawing();
+    if(now >= dga.deadline && dga.king === myPeerId){
+      if(dga.phase === "title") dgaToDraw();
+      else if(dga.phase === "draw") setTimeout(dgaToGuess, 2000); /* graca pra coletar desenhos */
+      else if(dga.phase === "guess") dgaNextGuess();
+      else if(dga.phase === "reveal") dgaRevealStep();
+      else if(dga.phase === "podeir") dgaNextReveal();
+      return;
+    }
+    dgaTick();
+  }, 250);
+}
+function dgaToDraw(){
+  if(!dga || dga.king !== myPeerId || dga.phase !== "title") return;
+  dga.myDrawSent = false;
+  clearDgaCanvas();
+  dgaSetPhase("draw", 90);
+}
+function submitDgaTitle(){
+  if(!dga || dga.phase !== "title" || dga.myTitleSent) return;
+  const text = ($("#dgaTitleInput").value || "").trim().slice(0, 60) || "sem título";
+  dga.myTitleSent = true;
+  if(dga.king === myPeerId) dgaReceiveTitle(myPeerId, text);
+  else broadcast({ type:"desenha", action:"title", gameId:dga.id, text });
+  renderDga();
+}
+function dgaReceiveTitle(pid, text){
+  if(!dga || dga.king !== myPeerId || dga.phase !== "title") return;
+  if(!dga.players.some(p=> p.pid === pid) || dga.titles.has(pid)) return;
+  dga.titles.set(pid, String(text || "sem título").slice(0, 60));
+  if(dga.titles.size >= dgaEligible().length) dgaToDraw();
+  else renderDga();
+}
+function clearDgaCanvas(){
+  const cv = $("#dgaCanvas"); if(!cv) return;
+  const c = cv.getContext("2d");
+  c.fillStyle = "#ffffff"; c.fillRect(0, 0, cv.width, cv.height);
+}
+function submitDgaDrawing(){
+  if(!dga || dga.phase !== "draw" || dga.myDrawSent) return;
+  dga.myDrawSent = true;
+  let img = "";
+  try{ img = $("#dgaCanvas").toDataURL("image/jpeg", .72); }catch(e){}
+  if(dga.king === myPeerId) dgaReceiveDrawing(myPeerId, img);
+  else broadcast({ type:"desenha", action:"drawing", gameId:dga.id, img });
+  renderDga();
+}
+function dgaReceiveDrawing(pid, img){
+  if(!dga || dga.king !== myPeerId) return;
+  if(dga.phase !== "draw" && dga.phase !== "guess") return;
+  if(!dga.players.some(p=> p.pid === pid) || dga.drawings.has(pid)) return;
+  if(typeof img !== "string" || !img.startsWith("data:image/") || img.length > 900000) img = "";
+  dga.drawings.set(pid, img);
+  if(dga.phase === "draw" && dga.drawings.size >= dgaEligible().length) dgaToGuess();
+  else renderDga();
+}
+function dgaToGuess(){
+  if(!dga || dga.king !== myPeerId) return;
+  if(dga.phase !== "draw") return;
+  /* ordem aleatoria dos desenhos */
+  dga.order = dga.players.map(p=> p.pid).filter(pid=> dga.drawings.has(pid));
+  for(let i = dga.order.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [dga.order[i], dga.order[j]] = [dga.order[j], dga.order[i]];
+  }
+  dga.idx = 0;
+  dga.guesses.clear();
+  dgaShowGuess();
+}
+function dgaShowGuess(){
+  if(!dga || dga.king !== myPeerId) return;
+  if(dga.idx >= dga.order.length){ dgaToReveal(); return; }
+  const artistPid = dga.order[dga.idx];
+  dga.currentArtist = artistPid;
+  dga.currentImg = dga.drawings.get(artistPid) || "";
+  dga.myGuessSent = false;
+  dgaSetPhase("guess", 30, {
+    idx:dga.idx, total:dga.order.length,
+    artistPid, artistName:quemNameOf(artistPid), img:dga.currentImg
+  });
+}
+function submitDgaGuess(){
+  if(!dga || dga.phase !== "guess" || dga.myGuessSent) return;
+  if(dga.currentArtist === myPeerId) return; /* desenhista nao chuta */
+  const text = ($("#dgaGuessInput").value || "").trim().slice(0, 80);
+  if(!text){ toast("Escreve seu chute 😄"); return; }
+  $("#dgaGuessInput").value = "";
+  dga.myGuessSent = true;
+  if(dga.king === myPeerId) dgaReceiveGuess(myPeerId, text);
+  else broadcast({ type:"desenha", action:"guess", gameId:dga.id, text });
+  renderDga();
+}
+function dgaReceiveGuess(pid, text){
+  if(!dga || dga.king !== myPeerId || dga.phase !== "guess") return;
+  const artistPid = dga.order[dga.idx];
+  if(pid === artistPid) return; /* desenhista nao pode falar/chutar */
+  if(!dga.players.some(p=> p.pid === pid)) return;
+  const list = dga.guesses.get(artistPid) || [];
+  if(list.some(g=> g.pid === pid)) return;
+  list.push({ pid, name:quemNameOf(pid), text:String(text || "").slice(0, 80) });
+  dga.guesses.set(artistPid, list);
+  const eligible = dgaEligible().filter(p=> p.pid !== artistPid);
+  if(list.length >= eligible.length) dgaNextGuess();
+  else renderDga();
+}
+function dgaNextGuess(){
+  if(!dga || dga.king !== myPeerId || dga.phase !== "guess") return;
+  dga.idx++;
+  dgaShowGuess();
+}
+function dgaToReveal(){
+  if(!dga || dga.king !== myPeerId) return;
+  dga.idx = 0;
+  dgaShowReveal();
+}
+function dgaShowReveal(){
+  if(!dga || dga.king !== myPeerId) return;
+  if(dga.idx >= dga.order.length){
+    dgaSetPhase("end", 0);
+    return;
+  }
+  const artistPid = dga.order[dga.idx];
+  dga.currentArtist = artistPid;
+  dga.currentImg = dga.drawings.get(artistPid) || "";
+  dga.revealStep = 0; /* 0 = desenho (5s), 1..n = cada resposta (5s) */
+  dgaSetPhase("reveal", 5, {
+    idx:dga.idx, total:dga.order.length, step:0,
+    artistPid, artistName:quemNameOf(artistPid),
+    title:dga.titles.get(artistPid) || "sem título",
+    img:dga.currentImg,
+    answers:dga.guesses.get(artistPid) || []
+  });
+}
+function dgaRevealStep(){
+  if(!dga || dga.king !== myPeerId || dga.phase !== "reveal") return;
+  const answers = dga.guesses.get(dga.order[dga.idx]) || [];
+  dga.revealStep++;
+  if(dga.revealStep <= answers.length){
+    dgaSetPhase("reveal", 5, {
+      idx:dga.idx, total:dga.order.length, step:dga.revealStep,
+      artistPid:dga.currentArtist, artistName:quemNameOf(dga.currentArtist),
+      title:dga.titles.get(dga.currentArtist) || "sem título",
+      img:dga.currentImg, answers
+    });
+  }else{
+    /* acabou esse desenho: "pode ir?" */
+    dga.podeIrYes = new Set();
+    dgaSetPhase("podeir", 20, {
+      idx:dga.idx, total:dga.order.length,
+      artistPid:dga.currentArtist, artistName:quemNameOf(dga.currentArtist),
+      title:dga.titles.get(dga.currentArtist) || "sem título",
+      img:dga.currentImg, answers,
+      yesCount:0, yesTotal:dgaEligible().length
+    });
+  }
+}
+function dgaPodeIr(){
+  if(!dga || dga.phase !== "podeir") return;
+  if(dga.king === myPeerId) dgaReceivePodeIr(myPeerId);
+  else broadcast({ type:"desenha", action:"podeir-yes", gameId:dga.id });
+  dga.myPodeIr = true;
+  renderDga();
+}
+function dgaReceivePodeIr(pid){
+  if(!dga || dga.king !== myPeerId || dga.phase !== "podeir") return;
+  if(!dga.players.some(p=> p.pid === pid)) return;
+  dga.podeIrYes.add(pid);
+  const total = dgaEligible().length;
+  broadcast({ type:"desenha", action:"podeir-count", gameId:dga.id,
+              yesCount:dga.podeIrYes.size, yesTotal:total });
+  if(dga.podeIrYes.size >= total) dgaNextReveal();
+  else renderDga();
+}
+function dgaNextReveal(){
+  if(!dga || dga.king !== myPeerId) return;
+  dga.idx++;
+  dga.myPodeIr = false;
+  dgaShowReveal();
+}
+function handleDesenha(d){
+  if(!inCall || !d) return;
+  if(d.action === "query"){
+    if(dga && dga.king === myPeerId && dga.phase === "waiting") announceDgaLobby();
+    return;
+  }
+  if(d.action === "lobby"){
+    if(dga && dga.phase !== "waiting" && dga.id !== d.gameId) return;
+    if(dga && dga.king === myPeerId && dga.id !== d.gameId){
+      /* duas salas ao mesmo tempo: a mais antiga vence */
+      if((d.createdAt || 0) >= (dga.createdAt || 0)) return;
+    }
+    const wasMine = dga && dga.id === d.gameId;
+    dga = {
+      id:d.gameId, king:d.king, phase:d.phase || "waiting",
+      players:Array.isArray(d.players) ? d.players : [],
+      deadline:0, titles:new Map(), drawings:new Map(),
+      order:[], idx:0, guesses:new Map(), revealStep:0,
+      podeIrYes:new Set(), timer:null, createdAt:d.createdAt || 0
+    };
+    if(dga.king !== myPeerId && !dga.players.some(p=> p.pid === myPeerId)){
+      broadcast({ type:"desenha", action:"join", gameId:dga.id, name:me.name });
+    }
+    if(!wasMine) $("#dgaOv").classList.add("on");
+    renderDga();
+    return;
+  }
+  if(!dga || d.gameId !== dga.id) return;
+  if(d.action === "join" && dga.king === myPeerId && dga.phase === "waiting"){
+    if(!dga.players.some(p=> p.pid === d._from)){
+      dga.players.push({ pid:d._from, name:String(d.name || quemNameOf(d._from)).slice(0, 40) });
+      announceDgaLobby();
+      renderDga();
+    }
+  }else if(d.action === "leave" && dga.king === myPeerId && dga.phase === "waiting"){
+    dga.players = dga.players.filter(p=> p.pid !== d._from);
+    announceDgaLobby();
+    renderDga();
+  }else if(d.action === "phase" && dga.king !== myPeerId){
+    dga.phase = d.phase;
+    dga.deadline = Number(d.deadline) || 0;
+    if(Array.isArray(d.players)) dga.players = d.players;
+    if(d.phase === "title"){ dga.myTitleSent = false; }
+    if(d.phase === "draw"){ dga.myDrawSent = false; clearDgaCanvas(); }
+    if(d.phase === "guess" || d.phase === "reveal" || d.phase === "podeir"){
+      dga.idx = d.idx || 0; dga.total = d.total || 0;
+      dga.currentArtist = d.artistPid; dga.currentArtistName = d.artistName;
+      dga.currentImg = d.img || ""; dga.currentTitle = d.title || "";
+      dga.currentAnswers = d.answers || [];
+      dga.revealStep = d.step || 0;
+      if(d.phase === "guess") dga.myGuessSent = false;
+      if(d.phase === "podeir"){ dga.yesCount = d.yesCount || 0; dga.yesTotal = d.yesTotal || 0; dga.myPodeIr = false; }
+    }
+    $("#dgaOv").classList.add("on");
+    dgaTick();
+  }else if(d.action === "title" && dga.king === myPeerId){
+    dgaReceiveTitle(d._from, d.text);
+  }else if(d.action === "drawing" && dga.king === myPeerId){
+    dgaReceiveDrawing(d._from, d.img);
+  }else if(d.action === "guess" && dga.king === myPeerId){
+    dgaReceiveGuess(d._from, d.text);
+  }else if(d.action === "podeir-yes" && dga.king === myPeerId){
+    dgaReceivePodeIr(d._from);
+  }else if(d.action === "podeir-count" && dga.king !== myPeerId){
+    dga.yesCount = d.yesCount || 0; dga.yesTotal = d.yesTotal || 0;
+    renderDga();
+  }else if(d.action === "abort"){
+    toast("O Desenhadivinha foi encerrado pelo rei da sala.");
+    clearTimeout(dga.timer); dga = null;
+    $("#dgaOv").classList.remove("on");
+  }
+}
+function renderDgaTools(){
+  const pal = $("#dgaPalette");
+  if(pal && !pal.children.length){
+    pal.innerHTML = PAINT_COLORS.map(col=>
+      '<button type="button" class="swatch" data-dgacolor="' + col + '" style="background:' + col + '" aria-label="Cor ' + col + '"></button>').join("");
+    pal.querySelectorAll("[data-dgacolor]").forEach(b=> b.onclick = ()=>{
+      dgaColor = b.dataset.dgacolor; dgaErasing = false;
+      $("#dgaColor").value = dgaColor;
+      renderDgaTools();
+    });
+  }
+  if(pal) pal.querySelectorAll("[data-dgacolor]").forEach(b=>
+    b.classList.toggle("on", !dgaErasing && b.dataset.dgacolor === dgaColor));
+  const er = $("#dgaEraser");
+  if(er){
+    er.classList.toggle("off", dgaErasing);
+    er.setAttribute("aria-pressed", dgaErasing ? "true" : "false");
+    er.textContent = dgaErasing ? "🧽 Borracha ligada" : "🧽 Borracha";
+  }
+}
+function renderDga(){
+  const status = $("#dgaStatus"); if(!status) return;
+  const timer = $("#dgaTimer"), playersBox = $("#dgaPlayers");
+  const startBtn = $("#dgaStart"), titleRow = $("#dgaTitleRow");
+  const tools = $("#dgaDrawTools"), cv = $("#dgaCanvas"), img = $("#dgaImg");
+  const guessRow = $("#dgaGuessRow"), reveal = $("#dgaReveal");
+  const podeIr = $("#dgaPodeIr"), again = $("#dgaAgain");
+  [startBtn, titleRow, tools, cv, img, guessRow, podeIr, again]
+    .forEach(el=>{ if(el) el.style.display = "none"; });
+  reveal.textContent = "";
+  if(!dga){ status.textContent = ""; timer.textContent = ""; playersBox.innerHTML = ""; return; }
+  const left = dga.deadline ? Math.max(0, Math.ceil((dga.deadline - Date.now()) / 1000)) : 0;
+  timer.textContent = dga.deadline && dga.phase !== "end" ? "⏱️ " + left + "s" : "";
+  playersBox.innerHTML = dga.players.map(p=>
+    '<span class="btn ghost small" style="pointer-events:none">'
+    + (p.pid === dga.king ? "👑 " : "") + esc(p.name)
+    + (p.pid === myPeerId ? " (você)" : "") + "</span>").join("");
+  const artistName = dga.king === myPeerId
+    ? quemNameOf(dga.currentArtist || "")
+    : (dga.currentArtistName || quemNameOf(dga.currentArtist || ""));
+  if(dga.phase === "waiting"){
+    status.textContent = dga.king === myPeerId
+      ? "👑 Você é o rei da sala! Espera a galera entrar e inicia quando quiser."
+      : "Sala de espera — o rei 👑 " + quemNameOf(dga.king) + " inicia o jogo.";
+    if(dga.king === myPeerId){
+      startBtn.style.display = "";
+      startBtn.disabled = dga.players.length < 2;
+      startBtn.textContent = dga.players.length < 2
+        ? "👑 Esperando pelo menos mais 1 pessoa…"
+        : "👑 Iniciar o jogo (" + dga.players.length + " na sala)";
+    }
+  }else if(dga.phase === "title"){
+    status.textContent = dga.myTitleSent || (dga.king === myPeerId && dga.titles.has(myPeerId))
+      ? "Título guardado 🤫 Esperando a galera entitular…"
+      : "✏️ Entitula seu desenho! (20s — o título só aparece no final)";
+    if(!(dga.myTitleSent || (dga.king === myPeerId && dga.titles.has(myPeerId))))
+      titleRow.style.display = "flex";
+  }else if(dga.phase === "draw"){
+    status.textContent = dga.myDrawSent
+      ? "Desenho enviado! Esperando a galera terminar…"
+      : "🎨 Desenha! Você tem 1min30 — borracha, cores e grossura aí embaixo.";
+    tools.style.display = dga.myDrawSent ? "none" : "flex";
+    cv.style.display = "";
+    renderDgaTools();
+  }else if(dga.phase === "guess"){
+    status.textContent = "🖼️ Desenho de " + artistName + " — o que você acha que é?";
+    if(dga.currentImg){ img.src = dga.currentImg; img.style.display = ""; }
+    if(dga.currentArtist === myPeerId){
+      reveal.textContent = "🤫 É o seu desenho — você não pode chutar!";
+    }else if(dga.myGuessSent){
+      reveal.textContent = "Chute enviado! Esperando a galera…";
+    }else{
+      guessRow.style.display = "flex";
+    }
+  }else if(dga.phase === "reveal"){
+    const title = dga.king === myPeerId
+      ? (dga.titles.get(dga.currentArtist) || "sem título")
+      : (dga.currentTitle || "sem título");
+    const answers = dga.king === myPeerId
+      ? (dga.guesses.get(dga.currentArtist) || [])
+      : (dga.currentAnswers || []);
+    status.textContent = "🎬 Revelação " + (dga.idx + 1) + "/" + (dga.total || dga.order.length)
+      + " — desenho de " + artistName;
+    if(dga.currentImg){ img.src = dga.currentImg; img.style.display = ""; }
+    if(dga.revealStep === 0){
+      reveal.innerHTML = "Título: “" + esc(title) + "”";
+    }else{
+      const a = answers[dga.revealStep - 1];
+      reveal.innerHTML = a
+        ? esc(a.name) + " chutou: “" + esc(a.text) + "”"
+        : "";
+    }
+  }else if(dga.phase === "podeir"){
+    const title = dga.king === myPeerId
+      ? (dga.titles.get(dga.currentArtist) || "sem título")
+      : (dga.currentTitle || "sem título");
+    status.textContent = "Desenho de " + artistName + " — título: “" + title + "”";
+    if(dga.currentImg){ img.src = dga.currentImg; img.style.display = ""; }
+    const yes = dga.king === myPeerId ? dga.podeIrYes.size : (dga.yesCount || 0);
+    const total = dga.king === myPeerId ? dgaEligible().length : (dga.yesTotal || 0);
+    reveal.textContent = "Pode ir? (" + yes + "/" + total + " disseram sim)";
+    podeIr.style.display = "";
+    podeIr.disabled = !!dga.myPodeIr || (dga.king === myPeerId && dga.podeIrYes.has(myPeerId));
+    podeIr.textContent = podeIr.disabled ? "👍 Você disse sim — esperando…" : "👍 Pode ir!";
+  }else if(dga.phase === "end"){
+    status.textContent = "🏁 Fim do Desenhadivinha! Todo mundo viu todos os desenhos.";
+    again.style.display = "";
+  }
+}
+(function initDesenhadivinha(){
+  const cv = $("#dgaCanvas"); if(!cv) return;
+  const posOf = e=>{
+    const r = cv.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width * cv.width,
+            (e.clientY - r.top) / r.height * cv.height];
+  };
+  const drawSeg = (a, b)=>{
+    const c = cv.getContext("2d");
+    c.strokeStyle = dgaErasing ? "#ffffff" : dgaColor;
+    c.lineWidth = dgaErasing ? dgaSize * 3 : dgaSize;
+    c.lineCap = "round"; c.lineJoin = "round";
+    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+  };
+  cv.addEventListener("pointerdown", e=>{
+    if(!dga || dga.phase !== "draw" || dga.myDrawSent) return;
+    e.preventDefault();
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    dgaDrawing = posOf(e);
+    drawSeg(dgaDrawing, dgaDrawing);
+  });
+  cv.addEventListener("pointermove", e=>{
+    if(!dgaDrawing) return;
+    e.preventDefault();
+    const pt = posOf(e);
+    drawSeg(dgaDrawing, pt);
+    dgaDrawing = pt;
+  });
+  const endDraw = ()=>{ dgaDrawing = null; };
+  cv.addEventListener("pointerup", endDraw);
+  cv.addEventListener("pointercancel", endDraw);
+  $("#dgaColor").addEventListener("input", e=>{
+    dgaColor = e.target.value; dgaErasing = false; renderDgaTools();
+  });
+  $("#dgaSize").addEventListener("input", e=>{ dgaSize = Number(e.target.value) || 6; });
+  $("#dgaEraser").onclick = ()=>{ dgaErasing = !dgaErasing; renderDgaTools(); };
+  $("#dgaTitleSend").onclick = submitDgaTitle;
+  $("#dgaTitleInput").addEventListener("keydown", e=>{ if(e.key === "Enter") submitDgaTitle(); });
+  $("#dgaDrawDone").onclick = submitDgaDrawing;
+  $("#dgaGuessSend").onclick = submitDgaGuess;
+  $("#dgaGuessInput").addEventListener("keydown", e=>{ if(e.key === "Enter") submitDgaGuess(); });
+  $("#dgaPodeIr").onclick = dgaPodeIr;
+  $("#dgaStart").onclick = startDesenhadivinha;
+  $("#dgaClose").onclick = closeDga;
+  $("#dgaOv").addEventListener("pointerdown", e=>{ if(e.target.id === "dgaOv") closeDga(); });
+  $("#dgaAgain").onclick = ()=>{ dga = null; openDesenhadivinha(); };
+  $("#gameDesenha").onclick = openDesenhadivinha;
 })();
 
 /* ================= início ================= */
