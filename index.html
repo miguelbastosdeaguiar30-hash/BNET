@@ -1763,7 +1763,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.11";
+const BNET_VERSION = "2026-12-24.12";
 const BNET_UPDATED = "24/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -1812,6 +1812,7 @@ let audioCtx = null;
 let roomKind = "sala", roomGroupId = "", roomGroupName = "";
 let pendingGroupObj = null, pendingGroupAction = undefined, groupJoining = false, groupRoomAttempts = 0;
 let groupHostSeen = false, groupTokenRetried = false, groupForceFreshToken = false, presenceWriteWarned = false;
+let groupTokenCandidates = [], groupTokenIdx = 0, groupTokenDenied = false;
 let cfSpawned = false, cfPos = null, lastNonCallView = "feed"; /* popup da chamada: local, spawna pelo botao de janela */
 let myGroups = [], unsubGroups = null, unsubGroupReads = null, groupReads = {};
 let groupsLoaded = false, groupsErrorShown = false, joinGroupDraft = "";
@@ -2437,7 +2438,7 @@ function writeVoicePresence(){
        quem abriu o canal precisa saber na hora, não só no console */
     if(isHost && roomState === "on" && roomKind === "grupo" && !presenceWriteWarned){
       presenceWriteWarned = true;
-      toast("⚠️ Não consegui publicar sua presença neste canal — seus amigos podem não conseguir entrar. Confere se as regras do Firestore estão publicadas (Ajuda / configurar Firebase).", true);
+      toast("⚠️ Não consegui publicar sua presença neste canal — seus amigos podem não conseguir entrar. Confere sua internet e sai/entra no canal de novo.", true);
     }
   });
 }
@@ -3176,6 +3177,7 @@ function handleData(d, fromPeer, conn){
       if(!isHost) return;
       if((roomKind==="grupo" || roomKind==="dm") && roomToken && d.token !== roomToken){
         /* sem o token que so membro le no Firestore: nao entra no canal */
+        syncVoicePresence(true); /* republica token atual pra ele buscar fresco */
         if(conn){ try{ conn.send({ type:"join-denied" }); }catch(e){} setTimeout(()=>{ try{ conn.close(); }catch(e){} }, 350); }
         return;
       }
@@ -3195,11 +3197,13 @@ function handleData(d, fromPeer, conn){
     }
     case "join-denied": {
       clearTimeout(watchdog);
-      if(roomKind === "grupo" && pendingGroupObj && !groupTokenRetried && groupRoomAttempts < 4){
-        /* token velho/girado (quem abriu reabriu o canal): busca o token
-           fresco no Firestore e tenta entrar de novo, sem erro na tela */
+      if(roomKind === "grupo" && pendingGroupObj && groupRoomAttempts < 6){
+        /* token velho (presenca de anfitriao anterior / canal reaberto):
+           tenta o proximo candidato; acabaram, busca fresco no Firestore.
+           Sem erro na tela enquanto houver tentativa. */
+        if(groupTokenIdx + 1 < groupTokenCandidates.length) groupTokenIdx++;
+        else { groupTokenCandidates = []; groupTokenIdx = 0; groupForceFreshToken = true; }
         groupTokenRetried = true;
-        groupForceFreshToken = true;
         setRoomWaitMsg("Entrando no canal 🔊 Voz " + pendingVoiceChan + "… confirmando sua entrada");
         const att = groupRoomAttempts;
         setTimeout(()=>{ if(roomState === "wait" && roomKind === "grupo" && pendingGroupObj && groupRoomAttempts === att) tryJoinGroupRoom(); }, 900);
@@ -3208,7 +3212,9 @@ function handleData(d, fromPeer, conn){
       groupJoining = false;
       setRoomState("err", roomKind==="dm"
         ? "A ligação recusou a entrada (token velho). Pede pra ligarem de novo."
-        : "O canal recusou sua entrada: não consegui ler o token do canal no Firestore. Recarrega a página (pra pegar a BNET nova) e confere se as regras do Firestore estão publicadas — o passo a passo está em Ajuda / configurar Firebase.");
+        : groupTokenDenied
+          ? "Não consegui confirmar que você é membro deste grupo pra entrar no canal. Sai e entra na conta de novo, ou pede pro dono te adicionar de novo."
+          : "Quem está no canal não aceitou a entrada (a chave do canal mudou no meio do caminho). Toca em tentar de novo — se continuar, quem está lá sai e entra de novo pra reabrir o canal.");
       renderCallStatus();
       cleanupPeer();
       break;
@@ -6692,6 +6698,7 @@ function enterGroupRoom(g, action, chan){
   roomVoiceChan = chan; pendingVoiceChan = chan;
   pendingGroupObj = g; pendingGroupAction = action; groupRoomAttempts = 0;
   groupHostSeen = false; groupTokenRetried = false; groupForceFreshToken = false;
+  groupTokenCandidates = []; groupTokenIdx = 0; groupTokenDenied = false;
   lastEntry = { kind:"group", gid:g.id, g, action, chan };
   buildNav();
   showView("call");
@@ -6718,30 +6725,40 @@ function finishGroupRoomEntry(){
    le, pelas regras). Quem entra le o token e apresenta no hello; o host
    so aceita quem apresentou. Sem token, ninguem de fora entra no canal.
    Atalho rápido: o token já vem no snapshot de presença que a tela tem. */
-function cachedRoomToken(gid, chan){
-  if(voicePresence.gid !== gid) return "";
-  const now = Date.now(); let token = "";
-  Object.values(voicePresence.map).forEach(v=>{
-    /* token vale por 10 min: a presenca de quem abriu pode atrasar com a
-       aba em segundo plano, mas o token continua sendo o mesmo segredo.
-       (A LISTA de quem esta no canal continua valendo 75s.) */
-    if(v.host && v.channel === chan && v.roomToken && now - v.time < 600000) token = v.roomToken;
+function cachedTokenCandidates(gid, chan){
+  if(voicePresence.gid !== gid) return [];
+  const now = Date.now(), out = [];
+  Object.entries(voicePresence.map).forEach(([uidv,v])=>{
+    /* exclui MINHA presenca velha: se eu abri o canal antes e sai, meu
+       doc continua host:true com token antigo por minutos e competia
+       com o token de quem esta la agora -> join-denied. Token so vale
+       com presenca fresca (heartbeat 20s; 180s cobre aba em 2o plano)
+       e o mais fresco vem primeiro. */
+    if(fbUser && uidv === fbUser.uid) return;
+    if(v.host && v.channel === chan && v.roomToken && now - v.time < 180000)
+      out.push({ token:v.roomToken, time:v.time });
   });
-  return token;
+  out.sort((a,b)=> b.time - a.time);
+  return [...new Set(out.map(x=>x.token))];
+}
+function cachedRoomToken(gid, chan){
+  return cachedTokenCandidates(gid, chan)[0] || "";
 }
 function hostPresenceSeen(gid, chan){
   if(voicePresence.gid !== gid) return false;
   const now = Date.now();
-  return Object.values(voicePresence.map).some(v=> v.channel === chan && now - v.time < 600000);
+  return Object.entries(voicePresence.map).some(([uidv,v])=> !(fbUser && uidv === fbUser.uid) && v.channel === chan && now - v.time < 180000);
 }
 async function fetchRoomToken(gid, chan, forceFresh){
-  /* devolve {token, hostSeen}: hostSeen diz se ja tem gente no canal —
-     se tem, o convidado NUNCA tenta virar anfitriao, so reconecta. */
+  /* devolve {token, tokens, hostSeen, denied}: tokens = candidatos do
+     mais fresco pro mais velho (presenca de anfitriao anterior pode
+     sobrar minutos); se o host recusar um, o convidado tenta o proximo
+     em vez de desistir. hostSeen: ja tem gente -> nunca virar anfitriao. */
   if(!forceFresh){
-    const cached = cachedRoomToken(gid, chan);
-    if(cached) return { token:cached, hostSeen:true };
+    const cached = cachedTokenCandidates(gid, chan);
+    if(cached.length) return { token:cached[0], tokens:cached, hostSeen:true };
   }
-  if(!fbUser || !FB || !fbDb) return { token:"", hostSeen:hostPresenceSeen(gid, chan) };
+  if(!fbUser || !FB || !fbDb) return { token:"", tokens:[], hostSeen:hostPresenceSeen(gid, chan) };
   let hostSeen = hostPresenceSeen(gid, chan);
   for(let i = 0; i < 4; i++){
     try{
@@ -6749,27 +6766,28 @@ async function fetchRoomToken(gid, chan, forceFresh){
         FB.getDocs(FB.collection(fbDb, "groups", gid, "voicePresence")),
         new Promise((_, rej)=> setTimeout(()=> rej(new Error("timeout")), 3000))
       ]);
-      const now = Date.now();
-      let token = "";
+      const now = Date.now(), cands = [];
       snap.docs.forEach(d=>{
-        const v = d.data() || {};
-        if(Number(v.channel) === chan && now - (Number(v.time)||0) < 600000){
+        if(fbUser && d.id === fbUser.uid) return; /* minha presenca velha nao vale */
+        const v = d.data() || {}, t = Number(v.time)||0;
+        if(Number(v.channel) === chan && now - t < 180000){
           hostSeen = true;
-          if(v.host && v.roomToken) token = String(v.roomToken);
+          if(v.host && v.roomToken) cands.push({ token:String(v.roomToken), time:t });
         }
       });
-      if(token) return { token, hostSeen:true };
-      if(!hostSeen) return { token:"", hostSeen:false }; /* canal vazio: eu abro */
-      /* tem gente mas o token ainda nao apareceu (presenca atrasada):
-         espera um pouco e busca de novo em vez de bater na porta errada */
+      cands.sort((a,b)=> b.time - a.time);
+      const tokens = [...new Set(cands.map(x=>x.token))];
+      if(tokens.length) return { token:tokens[0], tokens, hostSeen:true };
+      if(!hostSeen) return { token:"", tokens:[], hostSeen:false }; /* canal vazio: eu abro */
     }catch(e){
-      console.warn("Token do canal de voz (regras publicadas?)", e);
+      console.warn("Token do canal de voz", e);
       if(e && (e.code === "permission-denied" || /permission/i.test(String(e.message||""))))
-        return { token:"", hostSeen:true, denied:true };
+        return { token:"", tokens:[], hostSeen:true, denied:true };
     }
     if(i < 3) await new Promise(r=> setTimeout(r, 1300));
   }
-  return { token:cachedRoomToken(gid, chan), hostSeen };
+  const cached = cachedTokenCandidates(gid, chan);
+  return { token:cached[0]||"", tokens:cached, hostSeen };
 }
 function groupEntryFailed(msg){
   groupJoining = false;
@@ -6791,7 +6809,10 @@ function tryJoinGroupRoom(){
   setRoomState("wait", "Entrando no canal 🔊 Voz " + pendingVoiceChan + " de “" + g.name + "”… conectando" + (attempt>1 ? " (tentativa " + attempt + ")" : ""));
   renderCallStatus();
   /* PeerJS e token do Firestore AO MESMO TEMPO (antes era um depois do outro) */
-  const tokenPromise = fetchRoomToken(g.id, pendingVoiceChan, fresh);
+  const queuedToken = (!fresh && groupTokenCandidates[groupTokenIdx]) ? groupTokenCandidates[groupTokenIdx] : "";
+  const tokenPromise = queuedToken
+    ? Promise.resolve({ token:queuedToken, tokens:groupTokenCandidates, hostSeen:true })
+    : fetchRoomToken(g.id, pendingVoiceChan, fresh);
   peer = newPeer("rede-dos-amigos-guest-" + uid());
   if(!peer){ groupJoining = false; return; }
   const myPeer = peer;
@@ -6878,6 +6899,8 @@ function tryJoinGroupRoom(){
   tokenPromise.then(info=>{
     if(peer !== myPeer) return;
     joinTokenLocal = info.token || ""; joinToken = joinTokenLocal;
+    if(info.tokens && info.tokens.length && !queuedToken){ groupTokenCandidates = info.tokens; groupTokenIdx = Math.max(0, info.tokens.indexOf(joinTokenLocal)); }
+    groupTokenDenied = !!info.denied;
     if(info.hostSeen) groupHostSeen = true;
     tokenReady = true; maybeConnect();
   });
