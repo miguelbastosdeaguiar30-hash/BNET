@@ -527,6 +527,8 @@ h1,h2,h3,.sora,.brand,.bigcode,.invitecode,.codeinput input,.joinrow input,.rail
 .voicemember .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .voicemember svg.ic{width:16px;height:16px;flex:none}
 .voicemember .muted-ic{color:var(--coral)}
+.kickbtn{flex:none;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;border-radius:6px;background:transparent;cursor:pointer;font-size:14px;opacity:.75}
+.kickbtn:hover{background:rgba(237,66,69,.22);opacity:1}
 .voicehint{margin:2px 16px 6px 38px;font-size:12px;color:var(--muted);font-weight:600}
 .datesep{display:flex;align-items:center;gap:10px;margin:6px 0 2px;color:var(--muted);font-size:12px;font-weight:800}
 .datesep::before,.datesep::after{content:"";flex:1;border-top:1px solid rgba(255,255,255,.09)}
@@ -1393,7 +1395,7 @@ body[data-view="dm"] .bottomnav{display:none!important}
     <ol class="helpsteps">
       <li><b>Authentication → Começar → Sign-in method:</b> ative <b>E-mail/senha</b> e, se quiser o botão do Google, ative também <b>Google</b>.</li>
       <li><b>Firestore Database → Criar banco de dados</b> (modo de produção, região São Paulo se der).</li>
-      <li><b>Firestore → Regras:</b> apague o que estiver lá, cole as regras abaixo e clique em <b>Publicar</b>. Elas incluem os <b>grupos com canais</b> (#chat-de-texto, #novidades, #memes — as mensagens de cada canal ficam separadas pelo campo <b>channel</b> na mesma coleção) e a <b>presença nos canais de voz</b> (quem está em cada 🔊 Voz aparece embaixo do canal). Só membros leem/escrevem no grupo, o admin/dono gerencia, e cada um só edita o próprio perfil, os próprios posts e a própria presença. A <b>presença nos canais de voz</b> (quem está em cada 🔊 Voz, com mic/câmera/tela) e o <b>token de entrada do canal</b> (só membro entra na chamada) moram na subcoleção <b>voicePresence</b> do grupo. As regras novas também liberam <b>amigos e conversas privadas</b>: <b>friendCodes</b> (código de amigo), <b>users/{uid}/friends</b> e <b>dmReads</b>, e <b>dms</b> com suas <b>messages</b> (só os dois da conversa leem/escrevem; é lá que mora o estado da ligação privada). Por isso <b>estas regras precisam estar publicadas</b> pra presença, amigos, DM e ligação privada funcionarem. <b>Se os grupos derem erro de permissão, é quase sempre porque estas regras novas ainda não foram publicadas.</b></li>
+      <li><b>Firestore → Regras:</b> apague o que estiver lá, cole as regras abaixo e clique em <b>Publicar</b>. Elas incluem os <b>grupos com canais</b> (#chat-de-texto, #novidades, #memes — as mensagens de cada canal ficam separadas pelo campo <b>channel</b> na mesma coleção) e a <b>presença nos canais de voz</b> (quem está em cada 🔊 Voz aparece embaixo do canal). Só membros leem/escrevem no grupo, o admin/dono gerencia, e cada um só edita o próprio perfil, os próprios posts e a própria presença. A <b>presença nos canais de voz</b> (quem está em cada 🔊 Voz, com mic/câmera/tela) e o <b>token de entrada do canal</b> (só membro entra na chamada) moram na subcoleção <b>voicePresence</b> do grupo. As regras novas também liberam <b>amigos e conversas privadas</b>: <b>friendCodes</b> (código de amigo), <b>users/{uid}/friends</b> e <b>dmReads</b>, e <b>dms</b> com suas <b>messages</b> (só os dois da conversa leem/escrevem; é lá que mora o estado da ligação privada). Por isso <b>estas regras precisam estar publicadas</b> pra presença, amigos, DM e ligação privada funcionarem. <b>Se os grupos derem erro de permissão, é quase sempre porque estas regras novas ainda não foram publicadas.</b> Elas também liberam o <b>dono/admin remover alguém do canal de voz</b> (botão 👢 na lista do canal, pra tirar quem ficou preso/bugado ali) e a <b>limpeza automática de presença velha</b> de quem caiu ou fechou o app.</li>
       <li><b>Authentication → Settings → Domínios autorizados:</b> adicione o domínio onde a Rede está publicada (ex.: <b>seuusuario.github.io</b>). Sem isso, o login com Google é bloqueado.</li>
     </ol>
     <pre class="rules" id="rulesText">rules_version = &#x27;2&#x27;;
@@ -1527,11 +1529,26 @@ service cloud.firestore {
           isAdmin(groupId));
       }
 
-      // presença nos canais de voz: quem está em cada canal
+      // presença nos canais de voz: quem está em cada canal.
+      // Cada um escreve a própria; o dono/admin pode marcar kick
+      // (kicked/kickedAt) e apagar a presença de outro (tirar quem
+      // ficou preso no canal); qualquer membro pode apagar presença
+      // velha (&gt;90s sem heartbeat = fantasma de quem caiu/fechou).
       match /voicePresence/{uid} {
         allow read: if isMember(groupId);
-        allow create, update, delete: if isMember(groupId)
+        allow create: if isMember(groupId)
           &amp;&amp; request.auth.uid == uid;
+        allow update: if isMember(groupId) &amp;&amp; (
+          request.auth.uid == uid ||
+          (isAdmin(groupId)
+            &amp;&amp; request.resource.data.diff(resource.data)
+                 .affectedKeys().hasOnly([&#x27;kicked&#x27;, &#x27;kickedAt&#x27;])
+            &amp;&amp; request.resource.data.kicked == true));
+        allow delete: if isMember(groupId) &amp;&amp; (
+          request.auth.uid == uid ||
+          isAdmin(groupId) ||
+          (resource.data.time is number
+            &amp;&amp; resource.data.time &lt; request.time.toMillis() - 90000));
       }
     }
     match /groupInvites/{code} {
@@ -1763,7 +1780,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.12";
+const BNET_VERSION = "2026-12-24.13";
 const BNET_UPDATED = "24/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -1812,6 +1829,17 @@ let audioCtx = null;
 let roomKind = "sala", roomGroupId = "", roomGroupName = "";
 let pendingGroupObj = null, pendingGroupAction = undefined, groupJoining = false, groupRoomAttempts = 0;
 let groupHostSeen = false, groupTokenRetried = false, groupForceFreshToken = false, presenceWriteWarned = false;
+/* Entrada no canal com prazo total: nunca spinner eterno. Etapa atual
+   (sinalizacao/conectando/aguardando/abrindo) vira a causa no erro. */
+let groupJoinDeadline = 0, groupJoinStage = "", micErrorMsg = "";
+function groupJoinExpired(){ return !!(groupJoinDeadline && Date.now() > groupJoinDeadline); }
+function groupJoinTimeoutMsg(){
+  if(groupJoinStage === "conectando")
+    return "Não consegui fechar a conexão com quem está no canal em 45s (rede/NAT), mesmo tentando relay TURN. Toca em tentar de novo; se continuar, troca de rede (Wi-Fi/4G) ou pede pra quem está lá sair e entrar de novo pra reabrir o canal.";
+  if(groupJoinStage === "aguardando")
+    return "Quem está no canal não respondeu em 45s. Toca em tentar de novo; se continuar, pede pra quem está lá sair e entrar de novo pra reabrir o canal.";
+  return "O servidor de chamadas não respondeu em 45s. No navegador, extensão, VPN ou firewall pode bloquear a conexão — toca em tentar de novo, troca de rede ou usa o app de PC/celular.";
+}
 let groupTokenCandidates = [], groupTokenIdx = 0, groupTokenDenied = false;
 let cfSpawned = false, cfPos = null, lastNonCallView = "feed"; /* popup da chamada: local, spawna pelo botao de janela */
 let myGroups = [], unsubGroups = null, unsubGroupReads = null, groupReads = {};
@@ -2360,6 +2388,12 @@ const VOICE_CHANNELS = [1,2,3,4,5]; // 🔊 Voz 1 … 🔊 Voz 5, cada um com su
 let currentTextChannel = "chat-de-texto";
 let roomVoiceChan = 1, pendingVoiceChan = 1;
 let voicePresence = { gid:"", map:{} }, unsubVoicePresence = null, presenceKey = "", voicePresenceTimer = null, presenceSig = "";
+/* Presenca fantasma: heartbeat de 20s, some da lista com 60s sem sinal
+   e o documento velho (>90s) e apagado por quem estiver olhando o grupo
+   (as regras so deixam apagar presenca alheia se ela estiver velha ou
+   se quem apaga for o dono/admin — kick). */
+const PRESENCE_TTL_MS = 60000, PRESENCE_GHOST_MS = 90000;
+let presenceSince = 0, ghostCleanupAt = {};
 /* Estado de midia de cada pessoa (mic/camera/tela) — viaja na presenca,
    na lista de membros e nas mensagens media-state do canal de dados. */
 function sanitizeMediaState(st){
@@ -2388,11 +2422,21 @@ function subscribeVoicePresence(gid){
     const map = {};
     snap.docs.forEach(d=>{ const v = d.data() || {};
       map[d.id] = { channel:Number(v.channel)||0, time:Number(v.time)||0, host:!!v.host, roomToken:cleanStr(v.roomToken,80),
+        peerId:cleanStr(v.peerId,80), kicked:!!v.kicked, kickedAt:Number(v.kickedAt)||0,
         state:sanitizeMediaState({ mic:v.mic, cam:v.cam, screen:v.screen, inCall:v.inCall }),
         profile:sanitizeProfile({ name:v.name, handle:v.handle, avatar:v.avatar, color:v.color }) };
     });
     voicePresence.map = map;
-    const sig = JSON.stringify(Object.entries(map).map(([u,v])=>[u,v.channel,v.state.mic,v.state.cam,v.state.screen]).sort());
+    /* kick do dono/admin: minha presenca marcada depois que entrei =
+       fui removido do canal; saio na hora, com aviso. Kick velho
+       (de uma entrada anterior) so limpa a marca e segue o jogo. */
+    const mine = fbUser ? map[fbUser.uid] : null;
+    if(mine && mine.kicked && roomState === "on" && roomKind === "grupo" && roomGroupId === gid){
+      if(mine.kickedAt > presenceSince){ leaveRoom(true); return; }
+      writeVoicePresence(true);
+    }
+    cleanupGhostPresence(gid, map);
+    const sig = JSON.stringify(Object.entries(map).map(([u,v])=>[u,v.channel,v.state.mic,v.state.cam,v.state.screen,v.kicked?1:0]).sort());
     if(sig !== presenceSig){ presenceSig = sig; renderSideChannels(); }
   }, e=> console.warn("Presenca de voz (regras do Firestore publicadas?)", e));
 }
@@ -2400,13 +2444,66 @@ function ensureVoicePresenceSub(){
   const gid = sideCtx || currentGroupId || (roomKind === "grupo" ? roomGroupId : "");
   if(gid) subscribeVoicePresence(gid);
 }
+/* Apaga documento de presenca velho (fantasma de quem fechou o app /
+   caiu): sem isso ele fica ocupando o canal e o token por minutos.
+   Throttle por grupo; erro de permissao (regras antigas) e silencioso. */
+function cleanupGhostPresence(gid, map){
+  if(!fbUser || !FB || !fbDb) return;
+  const now = Date.now();
+  if(now - (ghostCleanupAt[gid]||0) < 30000) return;
+  ghostCleanupAt[gid] = now;
+  Object.entries(map).forEach(([uidv,v])=>{
+    if(uidv === fbUser.uid) return;
+    const stale = now - v.time > PRESENCE_GHOST_MS;
+    const kickedOld = v.kicked && now - v.kickedAt > PRESENCE_GHOST_MS;
+    if(stale || kickedOld)
+      FB.deleteDoc(FB.doc(fbDb, "groups", gid, "voicePresence", uidv)).catch(()=>{});
+  });
+}
+/* Kick do canal de voz: so o dono/admin do grupo (a BNET nao tem cargo
+   de mod separado; admin = dono). Marca a presenca da pessoa como
+   removida (ela sai na hora se estiver conectada; se for fantasma, o
+   icone some da lista) e avisa pelo canal de dados se eu estiver na
+   mesma call. Nao e banimento: a pessoa pode entrar de novo depois. */
+function kickFromVoice(gid, targetUid, targetName, chan){
+  const g = myGroups.find(x=>x.id===gid);
+  if(!g || !fbUser || !isGroupAdmin(g) || !targetUid || targetUid === fbUser.uid) return;
+  const name = targetName || "essa pessoa";
+  askConfirm("Remover " + name + " do canal?",
+    name + " sai da call agora e o ícone some do canal (bom pra tirar quem ficou preso/bugado ali). Não é banimento: pode entrar de novo depois.",
+    "Remover da call", async ()=>{
+      if(roomState === "on" && roomKind === "grupo" && roomGroupId === gid)
+        broadcast({ type:"kick", gid, chan:chan || roomVoiceChan, targetUid });
+      /* se eu sou o anfitriao, tiro da lista na hora mesmo se o outro
+         lado nao responder (fantasma/versao antiga) */
+      if(isHost && roomState === "on" && roomKind === "grupo" && roomGroupId === gid){
+        const hit = [...members.entries()].find(([,m])=> m.uid === targetUid);
+        if(hit) removeMemberPeer(hit[0], name + " foi removido(a) do canal 👢");
+      }
+      try{
+        await FB.updateDoc(FB.doc(fbDb, "groups", gid, "voicePresence", targetUid),
+          { kicked:true, kickedAt:Date.now() });
+        toast(name + " removido(a) do canal 👢");
+      }catch(e){
+        try{
+          await FB.deleteDoc(FB.doc(fbDb, "groups", gid, "voicePresence", targetUid));
+          toast(name + " removido(a) do canal 👢");
+        }catch(e2){
+          console.warn("Kick presenca", e2);
+          toast("Não consegui remover do canal: as regras novas do Firestore ainda não estão publicadas (o passo a passo está em Ajuda / configurar Firebase).", true);
+        }
+      }
+      renderSideChannels();
+    });
+}
 /* Quem esta em cada canal: so a subcolecao do grupo, presenca fresca
-   (<75s) e sem eu mesmo. A foto vem do perfil publico pelo uid. */
+   (<60s, heartbeat de 20s), sem eu mesmo e sem quem foi removido.
+   A foto vem do perfil publico pelo uid. */
 function voicePresenceList(gid, chan){
   if(voicePresence.gid !== gid) return [];
   const now = Date.now();
   return Object.entries(voicePresence.map)
-    .filter(([uidv,v])=> v.channel === chan && now - v.time < 75000 && !(fbUser && uidv === fbUser.uid))
+    .filter(([uidv,v])=> v.channel === chan && !v.kicked && now - v.time < PRESENCE_TTL_MS && !(fbUser && uidv === fbUser.uid))
     .map(([uidv,v])=>{
       const u = (typeof cloudUsers !== "undefined" ? cloudUsers : []).find(x=> x.uid === uidv);
       const profile = u ? sanitizeProfile(u) : v.profile;
@@ -2423,16 +2520,22 @@ function refreshPresenceUI(){
   if(sig !== lastPresenceSig){ lastPresenceSig = sig; renderSideChannels(); }
 }
 /* Presenca fantasma expira sozinha na tela, mesmo sem snapshot novo. */
-setInterval(refreshPresenceUI, 15000);
-function writeVoicePresence(){
+setInterval(refreshPresenceUI, 10000);
+function writeVoicePresence(clearKick){
   if(!presenceKey || !fbUser || !FB || !fbDb || !me) return;
   const parts = presenceKey.split(":"), gid = parts[0], chan = Number(parts[1]);
   const st = myMediaState(), now = Date.now();
-  FB.setDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid), {
+  /* peerId na presenca: liga meu uid (autenticado pelas regras, so eu
+     escrevo minha presenca) ao meu peer da call — e assim que o
+     anfitriao confere que um kick veio mesmo do dono/admin.
+     merge:true pra nao apagar a marca de kick antes de eu ver ela. */
+  const docData = {
     channel:chan, name:me.name, handle:me.handle, avatar:me.avatar, color:me.color,
     mic:st.mic, cam:st.cam, screen:st.screen, inCall:st.inCall, time:now,
-    host: !!isHost, roomToken: isHost ? roomToken : ""
-  }).then(()=>{ presenceWriteWarned = false; }).catch(e=>{
+    host: !!isHost, roomToken: isHost ? roomToken : "", peerId: myPeerId || ""
+  };
+  if(clearKick){ docData.kicked = false; docData.kickedAt = 0; }
+  FB.setDoc(FB.doc(fbDb, "groups", gid, "voicePresence", fbUser.uid), docData, { merge:true }).then(()=>{ presenceWriteWarned = false; }).catch(e=>{
     console.warn("Presenca de voz (regras publicadas?)", e);
     /* sem presença publicada o amigo não lê o token do canal e NÃO entra:
        quem abriu o canal precisa saber na hora, não só no console */
@@ -2456,11 +2559,12 @@ function syncVoicePresence(force){
   }
   const prev = presenceKey;
   presenceKey = key;
+  if(key) presenceSince = Date.now();
   clearInterval(voicePresenceTimer); voicePresenceTimer = null;
   if(prev && prev !== key) clearVoicePresence(prev.split(":")[0]);
   if(key){
     writeVoicePresence();
-    /* heartbeat de 20s; presenca vale 75s (aba em segundo plano atrasa timer) */
+    /* heartbeat de 20s; presenca vale 60s na lista (fantasma some) */
     voicePresenceTimer = setInterval(writeVoicePresence, 20000);
   }
   ensureVoicePresenceSub();
@@ -2517,23 +2621,32 @@ function renderSideChannels(){
           (here
             ? '<div class="voicemembers">' + [...members.entries()].map(([pid,m])=>{
                 const st = m.self ? myMediaState() : sanitizeMediaState(m.state);
+                const kickBtn = (isGroupAdmin(g) && !m.self && m.uid && m.uid !== g.ownerUid)
+                  ? '<button class="kickbtn" type="button" data-kickuid="'+esc(m.uid)+'" data-kickname="'+esc(m.profile.name)+'" data-kickchan="'+n+'" title="Remover do canal (só dono/admin)" aria-label="Remover '+esc(m.profile.name)+' do canal">👢</button>' : "";
                 return '<div class="voicemember" data-vmember="'+esc(pid)+'">' + avatarHTML(m.profile) + '<span class="nm">'+esc(m.profile.name)+(m.self?" (você)":"")+'</span>' +
                 (st.screen ? '<span title="Compartilhando a tela">'+IC.screen+'</span>' : "") +
                 (st.cam ? '<span title="Câmera ligada">'+IC.video+'</span>' : "") +
-                (!st.mic || (m.self && mutedSelf) ? '<span class="muted-ic" title="Microfone mutado">'+IC.micOff+'</span>' : IC.mic) + "</div>";
+                (!st.mic || (m.self && mutedSelf) ? '<span class="muted-ic" title="Microfone mutado">'+IC.micOff+'</span>' : IC.mic) + kickBtn + "</div>";
               }).join("") + "</div>"
             : (voicePresenceList(g.id, n).length
-                ? '<div class="voicemembers">' + voicePresenceList(g.id, n).map(p=>
-                    '<div class="voicemember">' + avatarHTML(p.profile) + '<span class="nm">'+esc(p.profile.name)+'</span>' +
+                ? '<div class="voicemembers">' + voicePresenceList(g.id, n).map(p=>{
+                    const kickBtn = (isGroupAdmin(g) && fbUser && p.uid !== fbUser.uid && p.uid !== g.ownerUid)
+                      ? '<button class="kickbtn" type="button" data-kickuid="'+esc(p.uid)+'" data-kickname="'+esc(p.profile.name)+'" data-kickchan="'+n+'" title="Remover do canal (só dono/admin)" aria-label="Remover '+esc(p.profile.name)+' do canal">👢</button>' : "";
+                    return '<div class="voicemember">' + avatarHTML(p.profile) + '<span class="nm">'+esc(p.profile.name)+'</span>' +
                     (p.state.screen ? '<span title="Compartilhando a tela">'+IC.screen+'</span>' : "") +
                     (p.state.cam ? '<span title="Câmera ligada">'+IC.video+'</span>' : "") +
-                    (!p.state.mic ? '<span class="muted-ic" title="Microfone mutado">'+IC.micOff+'</span>' : IC.mic) + "</div>").join("") + "</div>"
+                    (!p.state.mic ? '<span class="muted-ic" title="Microfone mutado">'+IC.micOff+'</span>' : IC.mic) + kickBtn + "</div>";
+                  }).join("") + "</div>"
                 : "")) +
           "</div>";
       }).join("") +
       groupsList;
     $("#chanHead").onclick = ()=> openGroupSettings(g.id);
     box.querySelectorAll("[data-textchan]").forEach(b=> b.onclick = ()=> openGroupChannel(g.id, b.dataset.textchan));
+    box.querySelectorAll("[data-kickuid]").forEach(b=> b.onclick = e=>{
+      e.stopPropagation();
+      kickFromVoice(g.id, b.dataset.kickuid, b.dataset.kickname, Number(b.dataset.kickchan) || 1);
+    });
     box.querySelectorAll("[data-voicechan]").forEach(b=> b.onclick = e=>{
       const vid = e.target.closest("[data-voicevideo]"), scr = e.target.closest("[data-voicescreen]");
       enterGroupRoom(g, vid ? "video" : scr ? "screen" : "voice", Number(b.dataset.voicechan));
@@ -2874,6 +2987,13 @@ function prewarmMedia(video){
 function renderCallStatus(){
   const box = $("#callStatus"); if(!box) return;
   const dmRinging = roomKind==="dm" && roomState==="on" && members.size<=1 && dmCall && dmCall.role==="caller" && dmCall.status==="ringing";
+  if(roomState==="on" && !inCall && micErrorMsg){
+    box.className = "callstatus on err";
+    box.innerHTML = esc(micErrorMsg) + '<div class="row">' +
+      '<button class="btn small" type="button" id="micRetryBtn">Tentar de novo</button></div>';
+    const mb=$("#micRetryBtn"); if(mb) mb.onclick=()=> startCall(null, false);
+    return;
+  }
   if(roomState==="wait" || roomState==="err" || dmRinging){
     box.className = "callstatus on" + (roomState==="err" ? " err" : "");
     const msg = roomState==="err" ? (roomErrMsg || "Não consegui entrar na chamada.")
@@ -2939,12 +3059,15 @@ function setRoomState(s, msg){
   renderRoom(); renderFeed(); renderChat();
   if(typeof refreshCallFloat === "function") refreshCallFloat();
 }
-function newPeer(id){
+function newPeer(id, relayOnly){
   if(typeof Peer === "undefined"){
     setRoomState("err", "A biblioteca de conexão não carregou. Recarrega a página e tenta de novo.");
     return null;
   }
-  const p = new Peer(id, { config: ICE, debug: 0 });
+  /* relayOnly: forca tudo pelo TURN (tentativa avancada quando o caminho
+     direto/UDP do navegador esta quebrado por NAT, VPN ou firewall) */
+  const cfg = relayOnly ? Object.assign({}, ICE, { iceTransportPolicy:"relay" }) : ICE;
+  const p = new Peer(id, { config: cfg, debug: 0 });
   p.on("call", onIncomingCall);
   p.on("error", err=>{
     console.warn("Peer error", err && err.type, err);
@@ -2978,7 +3101,7 @@ function newPeer(id){
       /* servidor de sinalizacao piscou (comum no 4G): refaz a entrada
          com calma em vez de jogar "erro de internet" na cara do amigo */
       clearTimeout(watchdog);
-      if(roomKind === "grupo" && pendingGroupObj && groupRoomAttempts < 5){
+      if(roomKind === "grupo" && pendingGroupObj && groupRoomAttempts < 5 && !groupJoinExpired()){
         setRoomWaitMsg("O servidor de chamadas piscou — tentando de novo…");
         const att = groupRoomAttempts;
         setTimeout(()=>{ if(roomState === "wait" && roomKind === "grupo" && pendingGroupObj && groupRoomAttempts === att){
@@ -3056,7 +3179,7 @@ function createRoom(){
   peer.on("open", id=>{
     clearTimeout(watchdog); pendingCreate = false;
     myPeerId = id;
-    members = new Map([[id, { profile:publicProfile(), self:true, state:myMediaState() }]]);
+    members = new Map([[id, { profile:publicProfile(), self:true, uid:fbUser ? fbUser.uid : "", state:myMediaState() }]]);
     setRoomState("on");
     syncVoicePresence(true); /* publica presenca + token do canal pros membros */
     toast("Sala " + roomCode + " criada! Manda o código pros amigos.");
@@ -3085,7 +3208,7 @@ function joinRoom(code){
     myPeerId = id;
     hostConn = peer.connect(hostIdFor(code), { reliable:true, metadata:{ profile:publicProfile() } });
     hostConn.on("open", ()=>{
-      hostConn.send({ type:"hello", profile:publicProfile(), state:myMediaState() });
+      hostConn.send({ type:"hello", profile:publicProfile(), uid:fbUser ? fbUser.uid : "", state:myMediaState() });
     });
     hostConn.on("data", d=> handleData(d, "host"));
     hostConn.on("close", ()=>{
@@ -3098,7 +3221,8 @@ function joinRoom(code){
     hostConn.on("error", ()=>{});
   });
 }
-function leaveRoom(){
+function leaveRoom(kicked){
+  micErrorMsg = "";
   const wasDm = roomKind==="dm", dmId = roomGroupId, dmUid = dmCall ? dmCall.otherUid : currentDmUid;
   intentionalLeave = true;
   if(wasDm && dmCall){
@@ -3116,9 +3240,63 @@ function leaveRoom(){
   mediaWarmPromise = null;
   setRoomState("off");
   intentionalLeave = false;
-  toast(wasDm ? "Ligação encerrada." : "Você saiu do canal de voz.");
+  toast(kicked ? "Você foi removido(a) do canal pelo dono/admin do grupo 👢" : wasDm ? "Ligação encerrada." : "Você saiu do canal de voz.");
   renderAll(); renderGroupDetail();
   if(wasDm && dmUid && fbUser){ currentDmId = dmId; currentDmUid = dmUid; renderDmHead(); subscribeDmMessages(dmId); showView("dm"); }
+}
+/* Tira um peer da lista da call (fantasma sem pong ou kick): fecha a
+   conexao dele e avisa o resto. So o anfitriao chama. */
+function removeMemberPeer(pid, msg){
+  const m = members.get(pid);
+  const c = guestConns.get(pid);
+  guestConns.delete(pid);
+  if(c){ try{ c.close(); }catch(e){} }
+  if(members.delete(pid)){
+    if(msg) toast(msg);
+    else if(m) toast(m.profile.name + " saiu da sala.");
+    broadcastMembers(); renderAll();
+  }
+  closeCallWith(pid); renderRemoteScreen();
+}
+/* Fantasma DENTRO da call: quem fechou o app/caiu sem avisar continua
+   na lista do anfitriao ate o ICE desistir (minutos). O anfitriao manda
+   ping a cada 15s; quem respondeu pong alguma vez e parou de responder
+   por 50s sai da lista. Versao antiga (nunca responde pong) nao e
+   derrubada por isso — so pelo fechamento normal da conexao. */
+setInterval(()=>{
+  if(!isHost || roomState !== "on") return;
+  const now = Date.now();
+  guestConns.forEach((c,pid)=>{ if(members.has(pid) && c.open){ try{ c.send({ type:"ping", t:now }); }catch(e){} } });
+  [...members.entries()].forEach(([pid,m])=>{
+    if(m.self || !m.pongSeen) return;
+    if(now - (m.lastSeen || 0) > 50000) removeMemberPeer(pid);
+  });
+}, 15000);
+/* Kick pelo canal de dados: so vale se veio do dono/admin de verdade.
+   A prova e a presenca no Firestore: so o dono escreve a propria
+   presenca, e nela vai o peerId dele — kick de outro peer e ignorado. */
+function kickSenderIsOwner(d){
+  const g = myGroups.find(x=>x.id===roomGroupId);
+  if(!g || roomKind !== "grupo" || d.gid !== roomGroupId) return false;
+  if(voicePresence.gid !== roomGroupId) return false;
+  const owner = voicePresence.map[g.ownerUid];
+  return !!(owner && owner.peerId && owner.peerId === d._from && Date.now() - owner.time < 180000);
+}
+function handleKick(d, fromPeer){
+  if(roomKind !== "grupo" || roomState !== "on" || d.gid !== roomGroupId) return;
+  if(!kickSenderIsOwner(d)) return;
+  if(isHost){
+    /* dono e convidado: eu (anfitriao) tiro o alvo e repasso o aviso */
+    const hit = [...members.entries()].find(([,m])=> m.uid && m.uid === d.targetUid);
+    if(hit){
+      const c = guestConns.get(hit[0]);
+      if(c && c.open){ try{ c.send(d); }catch(e){} }
+      setTimeout(()=> removeMemberPeer(hit[0], hit[1].profile.name + " foi removido(a) do canal 👢"), 400);
+    }
+    return;
+  }
+  if(fbUser && d.targetUid === fbUser.uid && (!d.chan || Number(d.chan) === roomVoiceChan))
+    leaveRoom(true);
 }
 function setupGuestConn(conn){
   conn.on("open", ()=>{});
@@ -3136,7 +3314,7 @@ function setupGuestConn(conn){
   guestConns.set(conn.peer, conn);
 }
 function memberListPayload(){
-  return [...members.entries()].map(([peerId,m])=>({ peerId, profile:m.profile,
+  return [...members.entries()].map(([peerId,m])=>({ peerId, profile:m.profile, uid:m.uid || "",
     state: m.self ? myMediaState() : sanitizeMediaState(m.state) }));
 }
 function broadcastMediaState(){
@@ -3162,6 +3340,13 @@ function broadcast(data){
 }
 function handleData(d, fromPeer, conn){
   if(!d || typeof d !== "object") return;
+  if(d.type === "ping"){ if(!isHost && hostConn && hostConn.open){ try{ hostConn.send({ type:"pong" }); }catch(e){} } return; }
+  if(d.type === "pong"){
+    if(isHost){ const m = members.get(fromPeer); if(m){ m.lastSeen = Date.now(); m.pongSeen = true; } }
+    return;
+  }
+  if(d.type === "kick"){ handleKick(d, fromPeer); return; }
+  if(isHost && fromPeer !== "host"){ const m = members.get(fromPeer); if(m) m.lastSeen = Date.now(); }
   /* host: recebe de convidado, redistribui pros outros */
   if(isHost && fromPeer !== "host" && d.type !== "hello" && !members.has(fromPeer)) return;
   if(isHost && fromPeer !== "host" && d.type !== "hello"){
@@ -3182,7 +3367,7 @@ function handleData(d, fromPeer, conn){
         return;
       }
       d.profile = sanitizeProfile(d.profile);
-      members.set(fromPeer, { profile:d.profile, self:false, state:sanitizeMediaState(d.state) });
+      members.set(fromPeer, { profile:d.profile, self:false, uid:cleanStr(d.uid,64), lastSeen:Date.now(), state:sanitizeMediaState(d.state) });
       if(conn) try{ conn.send({ type:"welcome", members:memberListPayload(), posts, chat, token:roomToken }); }catch(e){}
       broadcastMembers(); renderAll();
       toast(roomKind==="dm" ? d.profile.name + " atendeu! 📞" : d.profile.name + " entrou no canal 🔊 Voz " + roomVoiceChan + "! 🎉"); beep(1175,.18);
@@ -3197,7 +3382,7 @@ function handleData(d, fromPeer, conn){
     }
     case "join-denied": {
       clearTimeout(watchdog);
-      if(roomKind === "grupo" && pendingGroupObj && groupRoomAttempts < 6){
+      if(roomKind === "grupo" && pendingGroupObj && groupRoomAttempts < 6 && !groupJoinExpired()){
         /* token velho (presenca de anfitriao anterior / canal reaberto):
            tenta o proximo candidato; acabaram, busca fresco no Firestore.
            Sem erro na tela enquanto houver tentativa. */
@@ -3222,7 +3407,7 @@ function handleData(d, fromPeer, conn){
     case "welcome": {
       if(joinToken && d.token !== joinToken){ try{ if(hostConn) hostConn.close(); }catch(e){} return; }
       clearTimeout(watchdog);
-      members = new Map((d.members||[]).map(m=>[cleanId(m.peerId), { profile:sanitizeProfile(m.profile), self:m.peerId===myPeerId, state:sanitizeMediaState(m.state) }]));
+      members = new Map((d.members||[]).map(m=>[cleanId(m.peerId), { profile:sanitizeProfile(m.profile), self:m.peerId===myPeerId, uid:cleanStr(m.uid,64), state:sanitizeMediaState(m.state) }]));
       (d.posts||[]).map(sanitizePost).filter(Boolean).forEach(p=>{ if(!posts.some(x=>x.id===p.id)) posts.push(p); });
       posts.sort((a,b)=>b.time-a.time);
       (d.chat||[]).map(sanitizeMsg).filter(Boolean).forEach(m=>{ if(!chat.some(x=>x.id===m.id)) chat.push(m); });
@@ -3237,8 +3422,8 @@ function handleData(d, fromPeer, conn){
     }
     case "members": {
       const before = new Set(members.keys());
-      d.members = (d.members||[]).map(m=>({ peerId:cleanId(m.peerId), profile:sanitizeProfile(m.profile), state:sanitizeMediaState(m.state) }));
-      members = new Map(d.members.map(m=>[m.peerId, { profile:m.profile, self:m.peerId===myPeerId, state:m.state }]));
+      d.members = (d.members||[]).map(m=>({ peerId:cleanId(m.peerId), profile:sanitizeProfile(m.profile), uid:cleanStr(m.uid,64), state:sanitizeMediaState(m.state) }));
+      members = new Map(d.members.map(m=>[m.peerId, { profile:m.profile, self:m.peerId===myPeerId, uid:m.uid || "", state:m.state }]));
       before.forEach(pid=>{ if(!members.has(pid)) closeCallWith(pid); });
       d.members.forEach(m=>{
         if(!before.has(m.peerId) && m.peerId!==myPeerId && roomState==="on"){
@@ -3409,6 +3594,25 @@ function makeDummyVideoTrack(){
     return dummyVideoTrack;
   }catch(e){ return null; }
 }
+/* getUserMedia sem prazo = spinner eterno quando o navegador fica
+   esperando a pessoa clicar em Permitir (ou o prompt nem aparece).
+   12s e desiste com causa clara; se a pessoa permitir depois, a
+   trilha tardia e parada e o botao tentar de novo pega na hora. */
+function gumWithTimeout(constraints, ms){
+  return new Promise((resolve, reject)=>{
+    let done = false;
+    const timer = setTimeout(()=>{
+      if(done) return; done = true;
+      const e = new Error("microfone sem resposta"); e.name = "MicTimeoutError"; reject(e);
+    }, ms || 12000);
+    navigator.mediaDevices.getUserMedia(constraints).then(stream=>{
+      if(done){ stream.getTracks().forEach(t=>t.stop()); return; }
+      done = true; clearTimeout(timer); resolve(stream);
+    }, err=>{
+      if(done) return; done = true; clearTimeout(timer); reject(err);
+    });
+  });
+}
 async function getMedia(video){
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
     const err = new Error("getUserMedia indisponivel");
@@ -3416,10 +3620,10 @@ async function getMedia(video){
     throw err;
   }
   if(!localStream){
-    try{ await refreshDeviceList(); }catch(e){}
+    try{ await Promise.race([refreshDeviceList(), new Promise(r=>setTimeout(r, 3000))]); }catch(e){}
     if(video){
       try{
-        localStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:videoConstraints() });
+        localStream = await gumWithTimeout({ audio:audioConstraints(), video:videoConstraints() });
         camOn = true;
         const vt = micTrack();
         if(vt){ vt.enabled = true; watchMicTrack(vt); }
@@ -3428,16 +3632,16 @@ async function getMedia(video){
       }catch(e){
         /* câmera negada/sem câmera não impede entrar só com voz */
         mediaError(e, "câmera");
-        localStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:false });
+        localStream = await gumWithTimeout({ audio:audioConstraints(), video:false });
         camOn = false;
       }
     }else{
       try{
-        localStream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:false });
+        localStream = await gumWithTimeout({ audio:audioConstraints(), video:false });
       }catch(e){
         /* alguns navegadores recusam processamento/device salvo: tenta o mic puro */
         if(e && (e.name === "OverconstrainedError" || e.name === "NotFoundError" || e.name === "TypeError"))
-          localStream = await navigator.mediaDevices.getUserMedia({ audio:true, video:false });
+          localStream = await gumWithTimeout({ audio:true, video:false });
         else throw e;
       }
       camOn = false;
@@ -3460,18 +3664,23 @@ async function getMedia(video){
 }
 function mediaError(e, what){
   console.warn(e);
-  if(e && e.name==="InsecureContextError")
-    toast("O navegador só libera microfone/câmera em página segura (https). Abre a BNET pelo link oficial ou baixa o app de PC/celular.", true);
+  let msg;
+  if(e && e.name==="MicTimeoutError")
+    msg = "O navegador não liberou o " + what + " em 12s — provavelmente está esperando você clicar em Permitir no aviso do navegador. Se o aviso não aparece, clica no cadeado 🔒 na barra de endereço, libera o microfone pra este site, recarrega a página e tenta de novo.";
+  else if(e && e.name==="InsecureContextError")
+    msg = "O navegador só libera microfone/câmera em página segura (https). Abre a BNET pelo link oficial ou baixa o app de PC/celular.";
   else if(e && e.name==="NotSupportedError")
-    toast("Este navegador não deixa a BNET usar microfone/câmera (comum no navegador de dentro de outro app). Abre no Chrome/Safari ou baixa o app de PC/celular.", true);
+    msg = "Este navegador não deixa a BNET usar microfone/câmera (comum no navegador de dentro de outro app). Abre no Chrome/Safari ou baixa o app de PC/celular.";
   else if(e && (e.name==="NotAllowedError" || e.name==="PermissionDeniedError" || e.name==="SecurityError"))
-    toast("Permissão negada pro " + what + ". No navegador, libera o microfone no cadeado da barra de endereço e tenta de novo — no app de PC/celular isso já vem liberado.", true);
+    msg = "Permissão negada pro " + what + ". No navegador: clica no cadeado 🔒 na barra de endereço → libera o microfone pra este site → recarrega a página e tenta de novo. No app de PC/celular isso já vem liberado.";
   else if(e && (e.name==="NotFoundError" || e.name==="OverconstrainedError"))
-    toast("Não achei " + what + " neste aparelho. Confere se ele existe e não está sendo usado por outro app.", true);
+    msg = "Não achei " + what + " neste aparelho. Confere se ele existe e não está sendo usado por outro app.";
   else if(e && e.name==="NotReadableError")
-    toast("O " + what + " está ocupado por outro app/programa. Fecha o outro uso e tenta de novo.", true);
+    msg = "O " + what + " está ocupado por outro app/programa. Fecha o outro uso e tenta de novo.";
   else
-    toast("Não consegui acessar o " + what + ". Confere as permissões e tenta de novo.", true);
+    msg = "Não consegui acessar o " + what + ". Confere as permissões (cadeado 🔒 na barra de endereço) e tenta de novo.";
+  toast(msg, true);
+  return msg;
 }
 async function replaceVideoTrackEverywhere(track){
   const jobs = [];
@@ -3559,8 +3768,13 @@ async function startCall(targetPeerId, video){
     return;
   }
   stopDeviceTest(); /* teste aberto segura mic/câmera e pode deixar a chamada muda */
+  micErrorMsg = ""; renderCallStatus();
   try{ await (mediaWarmPromise && mediaWarmVideo===!!video ? mediaWarmPromise : getMedia(video)); mediaWarmPromise = null; }
-  catch(e){ mediaError(e, video ? "microfone/câmera" : "microfone"); return; }
+  catch(e){
+    micErrorMsg = mediaError(e, video ? "microfone/câmera" : "microfone");
+    renderCallStatus(); updateCallUI();
+    return;
+  }
   let at = micTrack();
   if(!at || at.readyState !== "live" || at.muted) at = await ensureLiveMic();
   if(at){ at.enabled = true; watchMicTrack(at); }
@@ -5751,7 +5965,7 @@ function becomeDmHost(p, video){
   peer.on("open", id=>{
     clearTimeout(watchdog);
     myPeerId = id;
-    members = new Map([[id, { profile:publicProfile(), self:true, state:myMediaState() }]]);
+    members = new Map([[id, { profile:publicProfile(), self:true, uid:fbUser ? fbUser.uid : "", state:myMediaState() }]]);
     setRoomState("on");
     setRoomWaitMsg("Chamando " + p.name + "… esperando atender 📞");
     renderCallStatus();
@@ -5797,7 +6011,7 @@ function joinDmRoom(){
   peer.on("open", id=>{
     myPeerId = id;
     hostConn = peer.connect(dmPeerId(dmCall.dmId), { reliable:true, metadata:{ profile:publicProfile() } });
-    hostConn.on("open", ()=>{ hostConn.send({ type:"hello", profile:publicProfile(), state:myMediaState(), token:joinToken }); });
+    hostConn.on("open", ()=>{ hostConn.send({ type:"hello", profile:publicProfile(), uid:fbUser ? fbUser.uid : "", state:myMediaState(), token:joinToken }); });
     hostConn.on("data", d=> handleData(d, "host"));
     hostConn.on("close", ()=>{
       if(roomState==="wait" && roomKind==="dm" && dmJoining && !intentionalLeave){
@@ -6697,6 +6911,13 @@ function enterGroupRoom(g, action, chan){
   roomKind = "grupo"; roomGroupId = g.id; roomGroupName = g.name; roomCode = "";
   roomVoiceChan = chan; pendingVoiceChan = chan;
   pendingGroupObj = g; pendingGroupAction = action; groupRoomAttempts = 0;
+  groupJoinDeadline = Date.now() + 45000; groupJoinStage = "sinalizacao"; micErrorMsg = "";
+  if(bnetIsBrowser() && navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({ name:"microphone" }).then(st=>{
+      if(st && st.state === "denied" && roomKind === "grupo" && roomGroupId === g.id)
+        toast("🎙️ O microfone está bloqueado neste navegador: clica no cadeado 🔒 na barra de endereço, libera o microfone pra este site e recarrega a página. Sem isso você entra no canal mas ninguém te ouve.", true);
+    }).catch(()=>{});
+  }
   groupHostSeen = false; groupTokenRetried = false; groupForceFreshToken = false;
   groupTokenCandidates = []; groupTokenIdx = 0; groupTokenDenied = false;
   lastEntry = { kind:"group", gid:g.id, g, action, chan };
@@ -6735,7 +6956,7 @@ function cachedTokenCandidates(gid, chan){
        com presenca fresca (heartbeat 20s; 180s cobre aba em 2o plano)
        e o mais fresco vem primeiro. */
     if(fbUser && uidv === fbUser.uid) return;
-    if(v.host && v.channel === chan && v.roomToken && now - v.time < 180000)
+    if(v.host && !v.kicked && v.channel === chan && v.roomToken && now - v.time < 180000)
       out.push({ token:v.roomToken, time:v.time });
   });
   out.sort((a,b)=> b.time - a.time);
@@ -6747,7 +6968,7 @@ function cachedRoomToken(gid, chan){
 function hostPresenceSeen(gid, chan){
   if(voicePresence.gid !== gid) return false;
   const now = Date.now();
-  return Object.entries(voicePresence.map).some(([uidv,v])=> !(fbUser && uidv === fbUser.uid) && v.channel === chan && now - v.time < 180000);
+  return Object.entries(voicePresence.map).some(([uidv,v])=> !(fbUser && uidv === fbUser.uid) && !v.kicked && v.channel === chan && now - v.time < 180000);
 }
 async function fetchRoomToken(gid, chan, forceFresh){
   /* devolve {token, tokens, hostSeen, denied}: tokens = candidatos do
@@ -6770,7 +6991,7 @@ async function fetchRoomToken(gid, chan, forceFresh){
       snap.docs.forEach(d=>{
         if(fbUser && d.id === fbUser.uid) return; /* minha presenca velha nao vale */
         const v = d.data() || {}, t = Number(v.time)||0;
-        if(Number(v.channel) === chan && now - t < 180000){
+        if(Number(v.channel) === chan && !v.kicked && now - t < 180000){
           hostSeen = true;
           if(v.host && v.roomToken) cands.push({ token:String(v.roomToken), time:t });
         }
@@ -6800,7 +7021,9 @@ function groupEntryFailed(msg){
 function tryJoinGroupRoom(){
   const g = pendingGroupObj;
   if(!g) return;
+  if(groupJoinExpired()){ groupEntryFailed(groupJoinTimeoutMsg()); return; }
   groupRoomAttempts++;
+  groupJoinStage = "sinalizacao";
   cleanupPeer();
   isHost = false; groupJoining = true; roomToken = "";
   const attempt = groupRoomAttempts;
@@ -6813,7 +7036,7 @@ function tryJoinGroupRoom(){
   const tokenPromise = queuedToken
     ? Promise.resolve({ token:queuedToken, tokens:groupTokenCandidates, hostSeen:true })
     : fetchRoomToken(g.id, pendingVoiceChan, fresh);
-  peer = newPeer("rede-dos-amigos-guest-" + uid());
+  peer = newPeer("rede-dos-amigos-guest-" + uid(), groupRoomAttempts >= 3); /* 3a tentativa: so relay TURN */
   if(!peer){ groupJoining = false; return; }
   const myPeer = peer;
   let peerReady = false, tokenReady = false, connected = false, joinTokenLocal = "", handedOff = false;
@@ -6824,11 +7047,11 @@ function tryJoinGroupRoom(){
   const maybeConnect = ()=>{
     if(connected || !peerReady || !tokenReady) return;
     if(peer !== myPeer || pendingGroupObj !== g || roomState !== "wait") return;
-    connected = true; stage = "conectando";
+    connected = true; stage = "conectando"; groupJoinStage = "conectando";
     setRoomWaitMsg("Entrando no canal 🔊 Voz " + pendingVoiceChan + " de “" + g.name + "”… achando quem já está lá");
     hostConn = peer.connect(groupHostId(g.id, pendingVoiceChan), { reliable:true, metadata:{ profile:publicProfile() } });
     const myConn = hostConn;
-    hostConn.on("open", ()=>{ stage = "aguardando"; myConn.send({ type:"hello", profile:publicProfile(), state:myMediaState(), token:joinTokenLocal }); });
+    hostConn.on("open", ()=>{ stage = "aguardando"; groupJoinStage = "aguardando"; myConn.send({ type:"hello", profile:publicProfile(), uid:fbUser ? fbUser.uid : "", state:myMediaState(), token:joinTokenLocal }); });
     hostConn.on("data", d=> handleData(d, "host"));
     hostConn.on("close", ()=>{
       clearTimeout(slowTimer);
@@ -6839,9 +7062,10 @@ function tryJoinGroupRoom(){
         clearTimeout(watchdog);
         setTimeout(()=>{
           if(roomState !== "wait" || roomKind !== "grupo" || !pendingGroupObj) return;
-          if(groupHostSeen && attempt < 4) tryJoinGroupRoom();
+          if(groupJoinExpired()) groupEntryFailed(groupJoinTimeoutMsg());
+          else if(groupHostSeen && attempt < 4) tryJoinGroupRoom();
           else if(!groupHostSeen) becomeGroupHost();
-          else groupEntryFailed("Não consegui conectar com quem já está no canal — as redes de vocês não se acharam (NAT de operadora). Toca em tentar de novo; se continuar, quem está no canal sai e entra de novo, ou vocês trocam quem abre o canal primeiro.");
+          else groupEntryFailed("Não consegui conectar com quem já está no canal — as redes de vocês não se acharam (NAT de operadora), mesmo tentando relay TURN. Toca em tentar de novo; se continuar, quem está no canal sai e entra de novo, ou vocês trocam quem abre o canal primeiro.");
         }, 600);
         return;
       }
@@ -6867,6 +7091,7 @@ function tryJoinGroupRoom(){
           pendingGroupAction = wasSharing ? "screen" : wasCam ? "video" : "voice";
           pendingVoiceChan = roomVoiceChan;
           groupRoomAttempts = 0; groupHostSeen = false; groupTokenRetried = false; groupForceFreshToken = true;
+          groupJoinDeadline = Date.now() + 45000; groupJoinStage = "sinalizacao";
           setRoomState("wait", "Reconectando no canal 🔊 Voz " + roomVoiceChan + "…");
           renderCallStatus();
           setTimeout(()=>{
@@ -6891,8 +7116,9 @@ function tryJoinGroupRoom(){
       clearTimeout(watchdog); clearTimeout(slowTimer);
       setTimeout(()=>{
         if(roomState !== "wait" || roomKind !== "grupo" || !pendingGroupObj) return;
-        if(attempt < 4) tryJoinGroupRoom();
-        else groupEntryFailed("Não consegui conectar com quem já está no canal — as redes de vocês não se acharam (NAT de operadora). Toca em tentar de novo; se continuar, quem está no canal sai e entra de novo, ou vocês trocam quem abre o canal primeiro.");
+        if(groupJoinExpired()) groupEntryFailed(groupJoinTimeoutMsg());
+        else if(attempt < 4) tryJoinGroupRoom();
+        else groupEntryFailed("Não consegui conectar com quem já está no canal — as redes de vocês não se acharam (NAT de operadora), mesmo tentando relay TURN. Toca em tentar de novo; se continuar, quem está no canal sai e entra de novo, ou vocês trocam quem abre o canal primeiro.");
       }, 500);
     };
   };
@@ -6912,13 +7138,14 @@ function tryJoinGroupRoom(){
     clearTimeout(slowTimer);
     if(roomState==="wait" && roomKind==="grupo" && groupJoining && peer === myPeer && !handedOff){
       handedOff = true;
-      if(stage === "sinalizacao" && !groupHostSeen) becomeGroupHost(); /* canal vazio */
+      if(groupJoinExpired()) groupEntryFailed(groupJoinTimeoutMsg());
+      else if(stage === "sinalizacao" && !groupHostSeen) becomeGroupHost(); /* canal vazio */
       else if(attempt < 4) tryJoinGroupRoom(); /* anfitriao existe: reconecta */
       else groupEntryFailed(stage === "sinalizacao"
-        ? "O servidor de chamadas não respondeu. Toca em tentar de novo em alguns segundos."
-        : "Não consegui conectar com quem já está no canal — as redes de vocês não se acharam (NAT de operadora). Toca em tentar de novo; se continuar, quem está no canal sai e entra de novo, ou vocês trocam quem abre o canal primeiro.");
+        ? "O servidor de chamadas não respondeu. No navegador, extensão/VPN/firewall pode bloquear — toca em tentar de novo em alguns segundos ou usa o app de PC/celular."
+        : "Não consegui conectar com quem já está no canal — as redes de vocês não se acharam (NAT de operadora), mesmo tentando relay TURN. Toca em tentar de novo; se continuar, quem está no canal sai e entra de novo, ou vocês trocam quem abre o canal primeiro.");
     }
-  }, 25000);
+  }, Math.min(25000, Math.max(4000, (groupJoinDeadline || Date.now() + 25000) - Date.now())));
   peer.on("open", id=>{
     if(peer !== myPeer) return;
     myPeerId = id; peerReady = true; maybeConnect();
@@ -6927,7 +7154,10 @@ function tryJoinGroupRoom(){
 function becomeGroupHost(){
   const g = pendingGroupObj;
   if(!g) return;
-  if(groupRoomAttempts > 5){
+  groupRoomAttempts++; /* virar anfitriao tambem conta: sem loop eterno */
+  groupJoinStage = "abrindo";
+  if(groupJoinExpired()){ groupEntryFailed(groupJoinTimeoutMsg()); return; }
+  if(groupRoomAttempts > 7){
     pendingGroupObj = null;
     groupEntryFailed("Não consegui abrir o canal de voz: o servidor de chamadas não respondeu. Toca em tentar de novo em alguns segundos.");
     return;
@@ -6942,15 +7172,16 @@ function becomeGroupHost(){
   const myPeer = peer;
   watchdog = setTimeout(()=>{
     if(roomState==="wait" && roomKind==="grupo" && peer === myPeer){
-      if(groupRoomAttempts < 4){ tryJoinGroupRoom(); }
-      else { pendingGroupObj = null; groupEntryFailed("Demorou demais pra abrir o canal de voz: o servidor de chamadas não respondeu. Toca em tentar de novo em alguns segundos."); }
+      if(groupJoinExpired()){ pendingGroupObj = null; groupEntryFailed(groupJoinTimeoutMsg()); }
+      else if(groupRoomAttempts < 4){ tryJoinGroupRoom(); }
+      else { pendingGroupObj = null; groupEntryFailed("Demorou demais pra abrir o canal de voz: o servidor de chamadas não respondeu. No navegador, extensão/VPN/firewall pode bloquear — toca em tentar de novo em alguns segundos ou usa o app de PC/celular."); }
     }
-  }, 20000);
+  }, Math.min(20000, Math.max(4000, (groupJoinDeadline || Date.now() + 20000) - Date.now())));
   peer.on("open", id=>{
     if(peer !== myPeer) return;
     clearTimeout(watchdog);
     myPeerId = id;
-    members = new Map([[id, { profile:publicProfile(), self:true, state:myMediaState() }]]);
+    members = new Map([[id, { profile:publicProfile(), self:true, uid:fbUser ? fbUser.uid : "", state:myMediaState() }]]);
     setRoomState("on");
     syncVoicePresence(true); /* publica presença + token pros membros entrarem rápido */
     toast("Canal 🔊 Voz " + pendingVoiceChan + " de “" + g.name + "” aberto! Quem do grupo clicar no canal entra direto.");
