@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-24.4">
+<meta name="bnet-version" content="2026-12-24.5">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1522,7 +1522,32 @@ service cloud.firestore {
       🎨 Pintar junto<br>
       <small style="font-weight:600;opacity:.85">Quadro compartilhado: todo mundo no canal pinta e apaga junto, em tempo real.</small>
     </button>
-    <div class="paintnote">Pra passar o tempo durante a chamada. Mais minigames depois.</div>
+    <button class="btn" id="gameQuem" type="button" style="width:100%;text-align:left;padding:14px;margin-top:10px">
+      🕵️ Quem é?<br>
+      <small style="font-weight:600;opacity:.85">Sorteia um nome da call: “fulano é…” — cada um completa em 15s, vota na melhor resposta (não vale a sua) e o ganhador é anunciado com a frase.</small>
+    </button>
+    <div class="paintnote">Pra passar o tempo durante a chamada. Só quem tá na call joga.</div>
+  </div>
+</div>
+
+<!-- minigame Quem e: completar a frase, votar anonimo, ganhador -->
+<div id="quemOv" class="paintov" role="dialog" aria-modal="true" aria-label="Minigame Quem é">
+  <div class="paintbox" style="width:min(560px,100%)">
+    <div class="painthead">
+      <h3>🕵️ Quem é?</h3>
+      <span id="quemTimer" style="font-weight:900;font-size:18px"></span>
+      <button class="btn danger small" id="quemClose" type="button" aria-label="Fechar o minigame">✕ Fechar</button>
+    </div>
+    <div id="quemPhrase" style="font-size:26px;font-weight:900;text-align:center;margin:14px 0"></div>
+    <div id="quemStatus" style="text-align:center;font-weight:700;color:#b5bac1;margin-bottom:12px"></div>
+    <div id="quemTypeRow" style="display:none;gap:8px">
+      <input id="quemInput" maxlength="80" placeholder="Completa a frase…" autocomplete="off"
+        style="flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#2b2d31;color:#fff;font-size:16px">
+      <button class="btn" id="quemSend" type="button">Enviar</button>
+    </div>
+    <div id="quemAnswers" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div id="quemResult" style="text-align:center;font-size:19px;font-weight:800;line-height:1.5"></div>
+    <button class="btn" id="quemAgain" type="button" style="display:none;width:100%;margin-top:14px;padding:13px">🔁 Jogar de novo</button>
   </div>
 </div>
 
@@ -1630,7 +1655,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.4";
+const BNET_VERSION = "2026-12-24.5";
 let restoreMutedAfterRejoin = false;
 let shareWithAudio = true; /* transmitir som junto com a tela (toggle) */
 try{ shareWithAudio = localStorage.getItem("bnet-share-audio") !== "0"; }catch(e){}
@@ -3111,6 +3136,10 @@ function handleData(d, fromPeer, conn){
         if(m.state.inCall && inCall && localStream && !mediaCalls.has(d._from)) ensureMediaCall(d._from, false);
         renderAll();
       }
+      break;
+    }
+    case "quem": {
+      handleQuem(d);
       break;
     }
     case "paint": {
@@ -7091,6 +7120,273 @@ function closePaint(){ $("#paintOv").classList.remove("on"); }
     broadcast({ type:"paint-clear" });
     toast("Quadro apagado pra galera 🧹");
   };
+})();
+
+/* ================= minigame Quem é? =================
+   Online, so quem ta na call. Sorteia um nome da call ("pedro672
+   e..."), cada player completa em 15s, respostas sao anunciadas
+   anonimas, cada um vota na melhor (nao pode na sua) e no final o
+   ganhador e anunciado junto da frase. Quem comeca coordena a
+   rodada pelo canal de dados que ja existe. */
+let quem = null; /* {id, master, phase, target, deadline, players, answers, votes, myAnswerId, votedFor, timer} */
+function quemPlayers(){
+  return [...members.entries()]
+    .filter(([pid,m])=> m.self || (m.state && sanitizeMediaState(m.state).inCall))
+    .map(([pid,m])=> ({ pid, name:m.profile.name }));
+}
+function quemNameOf(pid){
+  const m = members.get(pid);
+  return m ? m.profile.name : "alguém";
+}
+function startQuem(){
+  if(!inCall || roomState !== "on" || (roomKind !== "grupo" && roomKind !== "dm")){
+    toast("Quem é? é só pra quem tá na call: entra na chamada e toca em 🎮 Minigames.", true);
+    return;
+  }
+  const players = quemPlayers();
+  if(players.length < 2){
+    toast("Quem é? precisa de pelo menos 2 pessoas na call 🕵️", true);
+    return;
+  }
+  const target = players[Math.floor(Math.random() * players.length)];
+  quem = {
+    id: uid(), master: myPeerId, phase: "typing",
+    targetName: target.name, deadline: Date.now() + 15000,
+    players: players.map(p=> p.pid),
+    answers: new Map(), votes: new Map(),
+    myAnswerId: "", votedFor: "", timer: null
+  };
+  broadcast({ type:"quem", action:"start", gameId:quem.id, master:myPeerId,
+              targetName:quem.targetName, deadline:quem.deadline, players:quem.players });
+  openQuemUI();
+  quemTick();
+}
+function openQuemUI(){
+  $("#gamesOv").classList.remove("on");
+  $("#quemOv").classList.add("on");
+  renderQuem();
+}
+function closeQuem(){
+  $("#quemOv").classList.remove("on");
+  if(quem && quem.master === myPeerId && quem.phase !== "result"){
+    broadcast({ type:"quem", action:"abort", gameId:quem.id });
+    quem = null;
+  }
+}
+function quemTimeLeft(){
+  return quem ? Math.max(0, Math.ceil((quem.deadline - Date.now()) / 1000)) : 0;
+}
+function quemTick(){
+  if(!quem) return;
+  clearTimeout(quem.timer);
+  renderQuem();
+  if(quem.phase === "result") return;
+  quem.timer = setTimeout(()=>{
+    if(!quem) return;
+    if(Date.now() >= quem.deadline){
+      if(quem.master === myPeerId){
+        if(quem.phase === "typing") quemToVoting();
+        else if(quem.phase === "voting") quemToResult();
+        return;
+      }
+      renderQuem(); /* cliente: espera o coordenador anunciar a fase */
+    }
+    quemTick();
+  }, 250);
+}
+function submitQuemAnswer(){
+  if(!quem || quem.phase !== "typing") return;
+  const input = $("#quemInput");
+  const text = (input.value || "").trim().slice(0, 80);
+  if(!text){ toast("Escreve alguma coisa pra completar a frase 😄"); return; }
+  input.value = "";
+  if(quem.master === myPeerId){
+    quemReceiveAnswer(myPeerId, text);
+  }else{
+    broadcast({ type:"quem", action:"answer", gameId:quem.id, text });
+  }
+  quem.myAnswerSent = true;
+  renderQuem();
+}
+function quemReceiveAnswer(pid, text){
+  if(!quem || quem.master !== myPeerId || quem.phase !== "typing") return;
+  if(!quem.players.includes(pid) || quem.answers.has(pid)) return;
+  const clean = String(text || "").trim().slice(0, 80);
+  if(!clean) return;
+  quem.answers.set(pid, { id:"a" + (quem.answers.size + 1) + "-" + uid().slice(0, 4), pid, text:clean });
+  if(quem.answers.size >= quem.players.filter(p=> members.has(p)).length) quemToVoting();
+  else renderQuem();
+}
+function quemToVoting(){
+  if(!quem || quem.master !== myPeerId || quem.phase !== "typing") return;
+  const list = [...quem.answers.values()];
+  if(list.length < 2){
+    quem.phase = "result";
+    quem.result = { cancelled:true, text:"Poucas respostas (" + list.length + ") — precisa de pelo menos 2 pra votar. Joga de novo!" };
+    broadcast({ type:"quem", action:"result", gameId:quem.id, result:quem.result, targetName:quem.targetName });
+    renderQuem();
+    return;
+  }
+  /* embaralha: votacao anonima, sem autor */
+  for(let i = list.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  quem.phase = "voting";
+  quem.deadline = Date.now() + 20000;
+  quem.voteList = list.map(a=> ({ id:a.id, text:a.text }));
+  const mine = list.find(a=> a.pid === myPeerId);
+  quem.myAnswerId = mine ? mine.id : "";
+  broadcast({ type:"quem", action:"voting", gameId:quem.id, deadline:quem.deadline,
+              answers:quem.voteList });
+  /* cada um fica sabendo so o id da PROPRIA resposta (pra nao votar
+     nela), em mensagem enderecada -- a votacao continua anonima */
+  list.forEach(a=>{
+    if(a.pid !== myPeerId)
+      broadcast({ type:"quem", action:"own", gameId:quem.id, to:a.pid, answerId:a.id });
+  });
+  quemTick();
+}
+function voteQuem(answerId){
+  if(!quem || quem.phase !== "voting" || quem.votedFor) return;
+  if(answerId === quem.myAnswerId){ toast("Não pode votar na sua resposta 😄"); return; }
+  quem.votedFor = answerId;
+  if(quem.master === myPeerId) quemReceiveVote(myPeerId, answerId);
+  else broadcast({ type:"quem", action:"vote", gameId:quem.id, answerId });
+  renderQuem();
+}
+function quemReceiveVote(pid, answerId){
+  if(!quem || quem.master !== myPeerId || quem.phase !== "voting") return;
+  if(!quem.players.includes(pid) || quem.votes.has(pid)) return;
+  const ans = [...quem.answers.values()].find(a=> a.id === answerId);
+  if(!ans || ans.pid === pid) return; /* nao vota na sua */
+  quem.votes.set(pid, answerId);
+  const eligible = quem.players.filter(p=> members.has(p));
+  if(quem.votes.size >= eligible.length) quemToResult();
+  else renderQuem();
+}
+function quemToResult(){
+  if(!quem || quem.master !== myPeerId || quem.phase !== "voting") return;
+  const counts = new Map();
+  quem.votes.forEach(id=> counts.set(id, (counts.get(id) || 0) + 1));
+  const list = [...quem.answers.values()]
+    .map(a=> ({ id:a.id, pid:a.pid, name:quemNameOf(a.pid), text:a.text, votes:counts.get(a.id) || 0 }))
+    .sort((a,b)=> b.votes - a.votes);
+  const top = list.length ? list[0].votes : 0;
+  const winners = list.filter(a=> a.votes === top && top > 0);
+  quem.phase = "result";
+  quem.result = { cancelled:false, winners, ranking:list };
+  broadcast({ type:"quem", action:"result", gameId:quem.id, result:quem.result, targetName:quem.targetName });
+  renderQuem();
+}
+function handleQuem(d){
+  if(!inCall || !d) return;
+  if(d.action === "start"){
+    if(quem && quem.id === d.gameId) return;
+    quem = {
+      id:d.gameId, master:d.master, phase:"typing",
+      targetName:String(d.targetName || "alguém").slice(0, 60),
+      deadline:Number(d.deadline) || Date.now() + 15000,
+      players:Array.isArray(d.players) ? d.players : [],
+      answers:new Map(), votes:new Map(),
+      myAnswerId:"", votedFor:"", timer:null
+    };
+    openQuemUI();
+    quemTick();
+    toast("🕵️ Quem é? Completa a frase em 15 segundos!");
+    return;
+  }
+  if(!quem || d.gameId !== quem.id) return;
+  if(d.action === "answer" && quem.master === myPeerId){
+    quemReceiveAnswer(d._from, d.text);
+  }else if(d.action === "vote" && quem.master === myPeerId){
+    quemReceiveVote(d._from, d.answerId);
+  }else if(d.action === "voting" && quem.master !== myPeerId){
+    quem.phase = "voting";
+    quem.deadline = Number(d.deadline) || Date.now() + 20000;
+    quem.voteList = Array.isArray(d.answers) ? d.answers : [];
+    openQuemUI();
+    quemTick();
+  }else if(d.action === "own" && d.to === myPeerId){
+    quem.myAnswerId = d.answerId || "";
+    renderQuem();
+  }else if(d.action === "result" && quem.master !== myPeerId){
+    quem.phase = "result";
+    quem.result = d.result;
+    if(d.targetName) quem.targetName = d.targetName;
+    openQuemUI();
+    renderQuem();
+  }else if(d.action === "abort"){
+    toast("O Quem é? foi encerrado por quem começou.");
+    quem = null;
+    $("#quemOv").classList.remove("on");
+  }
+}
+function renderQuem(){
+  const phrase = $("#quemPhrase"), status = $("#quemStatus"), timer = $("#quemTimer");
+  const typeRow = $("#quemTypeRow"), answersBox = $("#quemAnswers");
+  const resultBox = $("#quemResult"), again = $("#quemAgain");
+  if(!phrase) return;
+  if(!quem){
+    phrase.textContent = ""; status.textContent = ""; timer.textContent = "";
+    typeRow.style.display = "none"; answersBox.innerHTML = "";
+    resultBox.textContent = ""; again.style.display = "none";
+    return;
+  }
+  phrase.textContent = quem.targetName + " é…";
+  timer.textContent = quem.phase === "result" ? "" : "⏱️ " + quemTimeLeft() + "s";
+  again.style.display = quem.phase === "result" ? "" : "none";
+  if(quem.phase === "typing"){
+    const sent = !!quem.myAnswerSent || (quem.master === myPeerId && quem.answers.has(myPeerId));
+    typeRow.style.display = sent ? "none" : "flex";
+    answersBox.innerHTML = ""; resultBox.textContent = "";
+    status.textContent = sent
+      ? "Resposta enviada! Esperando a galera…"
+      : "Completa a frase em 15 segundos!";
+    if(!sent && document.activeElement !== $("#quemInput")) $("#quemInput").focus();
+  }else if(quem.phase === "voting"){
+    typeRow.style.display = "none"; resultBox.textContent = "";
+    status.textContent = quem.votedFor
+      ? "Voto registrado! Esperando a galera votar…"
+      : "Vota na melhor resposta (não vale a sua):";
+    answersBox.innerHTML = (quem.voteList || []).map(a=>{
+      const mine = a.id === quem.myAnswerId;
+      const picked = a.id === quem.votedFor;
+      return '<button type="button" class="btn ' + (picked ? "" : "ghost") + '" data-quemvote="' + esc(a.id) + '"'
+        + (mine || quem.votedFor ? " disabled" : "")
+        + ' style="text-align:left;padding:13px;' + (mine ? "opacity:.45" : "") + '">'
+        + "“" + esc(quem.targetName) + " é " + esc(a.text) + "”"
+        + (mine ? " <small>(a sua)</small>" : picked ? " ✅" : "") + "</button>";
+    }).join("");
+    answersBox.querySelectorAll("[data-quemvote]").forEach(b=>
+      b.onclick = ()=> voteQuem(b.dataset.quemvote));
+  }else if(quem.phase === "result"){
+    typeRow.style.display = "none"; answersBox.innerHTML = "";
+    const r = quem.result || {};
+    if(r.cancelled){
+      status.textContent = "";
+      resultBox.textContent = r.text || "Rodada cancelada.";
+    }else{
+      const winners = r.winners || [];
+      status.textContent = winners.length > 1 ? "🏆 Empate!" : "🏆 Ganhador:";
+      resultBox.innerHTML = winners.map(w=>
+        esc(w.name) + " — “" + esc(quem.targetName) + " é " + esc(w.text) + "”"
+        + ' <small>(' + w.votes + (w.votes === 1 ? " voto" : " votos") + ")</small>").join("<br>")
+        + ((r.ranking || []).length > winners.length
+          ? '<div style="font-size:14px;color:#b5bac1;margin-top:10px">'
+            + r.ranking.map(a=> esc(a.name) + ": “" + esc(a.text) + "” (" + a.votes + ")").join("<br>") + "</div>"
+          : "");
+    }
+  }
+}
+(function initQuem(){
+  const send = $("#quemSend"); if(!send) return;
+  send.onclick = submitQuemAnswer;
+  $("#quemInput").addEventListener("keydown", e=>{ if(e.key === "Enter") submitQuemAnswer(); });
+  $("#quemClose").onclick = closeQuem;
+  $("#quemOv").addEventListener("pointerdown", e=>{ if(e.target.id === "quemOv") closeQuem(); });
+  $("#quemAgain").onclick = startQuem;
+  $("#gameQuem").onclick = ()=>{ $("#gamesOv").classList.remove("on"); startQuem(); };
 })();
 
 /* ================= início ================= */
