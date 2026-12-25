@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-24.17">
+<meta name="bnet-version" content="2026-12-24.18">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -967,6 +967,57 @@ mark.bnet-mark{background:#f5c542;color:#1a1633;border-radius:4px;padding:0 2px}
 #historyList .hrow{display:flex;gap:9px;align-items:baseline;background:var(--surface2);border-radius:11px;padding:8px 12px;font-size:14px;font-weight:600}
 #historyList .hrow .ht{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
 
+/* ===== Onda 2: responder/fixar, enquete, recado de voz, figurinhas ===== */
+.chattools{display:flex;gap:6px;padding:2px 14px 6px;flex-wrap:wrap}
+.chattools button{background:var(--surface2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:800}
+.chattools button:hover{color:var(--ink)}
+.chattools button.rec{color:#ff5b5b;border-color:#ff5b5b}
+.replybar,.voicebar{display:flex;gap:8px;align-items:center;margin:0 14px 8px;padding:8px 12px;background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:11px;font-size:13.5px;font-weight:600;min-width:0}
+.replybar .rt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.replybar .rt b{color:var(--ink)}
+.replybar button,.voicebar button{background:transparent;color:var(--muted);font-weight:900;border-radius:99px;width:32px;height:32px;flex:none}
+.voicebar{border-left-color:#ff5b5b;flex-wrap:wrap}
+.voicebar .vdot{width:11px;height:11px;border-radius:99px;background:#ff5b5b;flex:none;animation:bnetPulse 1s infinite}
+@keyframes bnetPulse{50%{opacity:.25}}
+.voicebar .vtime{font-weight:900;font-variant-numeric:tabular-nums}
+.voicebar audio{height:36px;max-width:min(320px,70vw)}
+.voicebar .vsend{background:var(--accent);color:#fff;width:auto;padding:0 16px;border-radius:99px;font-weight:900;height:36px}
+.chatpanel{margin:0 14px 8px;padding:12px;background:var(--surface2);border:1px solid var(--line);border-radius:14px}
+.chatpanel h4{margin:0 0 9px;font-size:14px}
+.chatpanel input[type=text]{width:100%;box-sizing:border-box;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:11px;padding:9px 12px;font-size:14.5px;font-weight:600;margin-bottom:7px}
+.chatpanel .prow{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.stickergrid{display:flex;gap:8px;flex-wrap:wrap}
+.stickergrid .stk{position:relative;width:76px;height:76px}
+.stickergrid .stk>button:first-child{width:76px;height:76px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px}
+.stickergrid .stk img{width:100%;height:100%;object-fit:contain;display:block}
+.stickergrid .stkdel{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:99px;background:#ff5b5b;color:#fff;font-weight:900;font-size:13px;line-height:1;padding:0}
+.stickergrid .stknew{width:76px;height:76px;border-radius:14px;border:2px dashed var(--line);background:transparent;color:var(--muted);font-weight:900;font-size:13px}
+.pinnedbar{margin:8px 14px 0;padding:8px 12px;background:var(--surface2);border:1px solid var(--line);border-left:4px solid #f5c542;border-radius:11px;font-size:13.5px;font-weight:700;cursor:pointer}
+.pinnedbar .pprev{color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinnedbar .plist{margin-top:8px;display:flex;flex-direction:column;gap:6px;cursor:default}
+.pinnedbar .pitem{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:left;color:var(--ink);font-weight:600;font-size:13.5px;width:100%}
+.pinnedbar .pitem .pt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinnedbar .punpin{background:transparent;color:var(--muted);font-weight:900;flex:none;width:30px;height:30px}
+.msg .quote{display:block;width:100%;text-align:left;background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:6px 10px;margin:4px 0 6px;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg .quote b{color:var(--ink)}
+.msg .pinchip{font-size:11px;font-weight:900;color:#f5c542;margin-left:8px}
+.msg.flash .bubble{animation:bnetFlash 1.6s ease-out}
+@keyframes bnetFlash{0%,40%{background:rgba(245,197,66,.35)}100%{background:transparent}}
+.msg .stickerimg{max-width:min(190px,55vw);max-height:190px;display:block;margin-top:5px}
+.msg .voiceplayer{display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap}
+.msg .voiceplayer audio{height:38px;width:min(270px,62vw)}
+.msg .voiceplayer .vdur{font-size:12.5px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums}
+.msg .pollcard{margin-top:6px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;min-width:min(320px,72vw)}
+.msg .pollcard .pq{font-weight:900;font-size:15px;margin-bottom:3px}
+.msg .pollcard .pmeta{font-size:12px;font-weight:800;color:var(--muted);margin-bottom:9px}
+.msg .pollopt{position:relative;display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);color:var(--ink);border-radius:11px;padding:8px 11px;margin-bottom:6px;font-weight:700;font-size:14px;overflow:hidden}
+.msg .pollopt .pfill{position:absolute;inset:0;background:rgba(124,92,255,.22);width:0;transition:width .35s}
+.msg .pollopt .plabel{position:relative;flex:1;min-width:0;word-break:break-word}
+.msg .pollopt .ppct{position:relative;font-weight:900;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.msg .pollopt.mine{border-color:var(--accent)}
+.msg .pollopt:disabled{opacity:.75;cursor:default}
+.msg .pollclose{background:transparent;color:var(--muted);font-weight:900;font-size:13px;padding:4px 2px}
+
 </style>
 <script>/* Onda 1: tema/streamer antes de pintar (sem piscar) */
 try{var __o1=JSON.parse(localStorage.getItem("bnet-onda1")||"{}");
@@ -1251,9 +1302,34 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <span class="cnt" id="dmSearchCount"></span>
           <button class="clr" id="dmSearchClear" type="button" style="display:none" aria-label="Limpar busca" title="Limpar busca">✕</button>
         </div>
+        <div class="pinnedbar" id="dmPinnedBar" hidden></div>
         <div class="msgs" id="dmMsgs"></div>
         <img id="dmMsgPreview" alt="Foto escolhida para a mensagem" style="display:none;max-height:180px;object-fit:cover;margin:0 14px;border-radius:12px">
         <div class="emojibar" id="dmEmojiBar"></div>
+        <div class="chattools">
+          <button type="button" id="dmPollBtn" title="Criar enquete na conversa">📊 Enquete</button>
+          <button type="button" id="dmVoiceBtn" title="Gravar recado de voz (até 1 min)">🎙️ Voz</button>
+          <button type="button" id="dmStickerBtn" title="Minhas figurinhas">🖼️ Figurinhas</button>
+        </div>
+        <div class="replybar" id="dmReplyBar" hidden></div>
+        <div class="voicebar" id="dmVoiceBar" hidden></div>
+        <div class="chatpanel" id="dmPollPanel" hidden>
+          <h4>📊 Nova enquete</h4>
+          <input type="text" id="dmPollQ" maxlength="140" placeholder="Pergunta da enquete…" aria-label="Pergunta da enquete">
+          <input type="text" id="dmPollOpt0" maxlength="60" placeholder="Opção 1" aria-label="Opção 1 da enquete">
+          <input type="text" id="dmPollOpt1" maxlength="60" placeholder="Opção 2" aria-label="Opção 2 da enquete">
+          <input type="text" id="dmPollOpt2" maxlength="60" placeholder="Opção 3 (opcional)" aria-label="Opção 3 da enquete">
+          <input type="text" id="dmPollOpt3" maxlength="60" placeholder="Opção 4 (opcional)" aria-label="Opção 4 da enquete">
+          <div class="prow">
+            <button type="button" class="btn small" id="dmPollCreate">Criar enquete</button>
+            <button type="button" class="btn ghost small" id="dmPollCancel">Cancelar</button>
+          </div>
+        </div>
+        <div class="chatpanel" id="dmStickerPanel" hidden>
+          <h4>🖼️ Minhas figurinhas</h4>
+          <p class="note" style="margin:0 0 9px">Cria de uma imagem do aparelho; fica salva neste aparelho pra reusar. Toca numa figurinha pra enviar, ✕ apaga da coleção.</p>
+          <div class="stickergrid" id="dmStickerGrid"></div>
+        </div>
         <form class="chat-form" id="dmChatForm">
           <button class="iconbtn" id="dmPhotoBtn" type="button" aria-label="Enviar foto" title="Foto" style="flex:none">📷</button>
           <input id="dmChatInput" maxlength="500" placeholder="Mensagem privada…" autocomplete="off" aria-label="Mensagem privada">
@@ -1261,6 +1337,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <button class="sendbtn" id="dmSendBtn" type="submit" aria-label="Enviar mensagem privada"></button>
         </form>
         <input type="file" id="dmPhoto" class="hiddenfile" accept="image/*">
+        <input type="file" id="dmStickerFile" class="hiddenfile" accept="image/*">
       </div>
     </section>
 
@@ -1282,9 +1359,34 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <span class="cnt" id="groupSearchCount"></span>
           <button class="clr" id="groupSearchClear" type="button" style="display:none" aria-label="Limpar busca" title="Limpar busca">✕</button>
         </div>
+        <div class="pinnedbar" id="groupPinnedBar" hidden></div>
         <div class="msgs" id="groupMsgs"></div>
         <img id="groupMsgPreview" alt="Foto escolhida para a mensagem">
         <div class="emojibar" id="groupEmojiBar"></div>
+        <div class="chattools">
+          <button type="button" id="groupPollBtn" title="Criar enquete no canal">📊 Enquete</button>
+          <button type="button" id="groupVoiceBtn" title="Gravar recado de voz (até 1 min)">🎙️ Voz</button>
+          <button type="button" id="groupStickerBtn" title="Minhas figurinhas">🖼️ Figurinhas</button>
+        </div>
+        <div class="replybar" id="groupReplyBar" hidden></div>
+        <div class="voicebar" id="groupVoiceBar" hidden></div>
+        <div class="chatpanel" id="groupPollPanel" hidden>
+          <h4>📊 Nova enquete</h4>
+          <input type="text" id="groupPollQ" maxlength="140" placeholder="Pergunta da enquete…" aria-label="Pergunta da enquete">
+          <input type="text" id="groupPollOpt0" maxlength="60" placeholder="Opção 1" aria-label="Opção 1 da enquete">
+          <input type="text" id="groupPollOpt1" maxlength="60" placeholder="Opção 2" aria-label="Opção 2 da enquete">
+          <input type="text" id="groupPollOpt2" maxlength="60" placeholder="Opção 3 (opcional)" aria-label="Opção 3 da enquete">
+          <input type="text" id="groupPollOpt3" maxlength="60" placeholder="Opção 4 (opcional)" aria-label="Opção 4 da enquete">
+          <div class="prow">
+            <button type="button" class="btn small" id="groupPollCreate">Criar enquete</button>
+            <button type="button" class="btn ghost small" id="groupPollCancel">Cancelar</button>
+          </div>
+        </div>
+        <div class="chatpanel" id="groupStickerPanel" hidden>
+          <h4>🖼️ Minhas figurinhas</h4>
+          <p class="note" style="margin:0 0 9px">Cria de uma imagem do aparelho; fica salva neste aparelho pra reusar. Toca numa figurinha pra enviar, ✕ apaga da coleção.</p>
+          <div class="stickergrid" id="groupStickerGrid"></div>
+        </div>
         <form class="chat-form" id="groupChatForm">
           <button class="iconbtn" id="groupPhotoBtn" type="button" aria-label="Enviar foto" title="Foto" style="flex:none">📷</button>
           <input id="groupChatInput" maxlength="500" placeholder="Conversar em #chat-de-texto" autocomplete="off" aria-label="Mensagem para o grupo">
@@ -1292,6 +1394,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <button class="sendbtn" id="groupSendBtn" type="submit" aria-label="Enviar mensagem para o grupo"></button>
         </form>
         <input type="file" id="groupPhoto" class="hiddenfile" accept="image/*">
+        <input type="file" id="groupStickerFile" class="hiddenfile" accept="image/*">
       </div>
     </section>
 
@@ -1883,7 +1986,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.17";
+const BNET_VERSION = "2026-12-24.18";
 const BNET_UPDATED = "24/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -5999,6 +6102,7 @@ function subscribeDmMessages(dmId){
 }
 function renderDmMessages(){
   const box = $("#dmMsgs"); if(!box) return;
+  renderPinnedBar("dm"); renderReplyBar("dm");
   if(!currentDmUid){ box.innerHTML = '<div class="empty"><span class="big">💬</span><h3>Escolhe um amigo</h3>Abre “amigos” e toca numa conversa.</div>'; return; }
   if(!dmMsgsLoaded){ box.innerHTML = '<div class="empty"><span class="big">💬</span><h3>Carregando conversa…</h3></div>'; return; }
   if(!dmMessages.length){
@@ -6009,14 +6113,19 @@ function renderDmMessages(){
   box.innerHTML = dmMessages.map((m,i)=>{
     const mine = fbUser && m.authorUid===fbUser.uid;
     return dateSepHTML(m.time, i ? dmMessages[i-1].time : 0) +
-      '<div class="msg'+(mine?" mine":"")+'">' + avatarHTML(m.author,"sm") +
+      '<div class="msg'+(mine?" mine":"")+'" data-mid="'+esc(m.id)+'">' + avatarHTML(m.author,"sm") +
       '<div><div class="bubble"><span class="who">' + esc(mine ? "Você" : m.author.name) +
-      '<span class="when">' + new Date(m.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + "</span></span>" +
-      esc(m.text) + (safeImg(m.image) ? '<img class="msgimg" src="'+safeImg(m.image)+'" alt="Foto enviada por '+esc(m.author.name)+'">' : "") +
+      '<span class="when">' + new Date(m.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + "</span>" +
+      (m.pinned ? '<span class="pinchip">📌 fixada</span>' : "") + "</span>" +
+      quoteHTML(m) + esc(m.text) +
+      (safeImg(m.image) ? '<img class="msgimg" src="'+safeImg(m.image)+'" alt="Foto enviada por '+esc(m.author.name)+'">' : "") +
+      msgExtraHTML(m) +
       "</div></div>" +
-      (mine ? '<div class="msgtools"><button type="button" data-dmdel="'+esc(m.id)+'" aria-label="Apagar mensagem" title="Apagar mensagem">🗑️</button></div>' : "") +
-      "</div>";
+      '<div class="msgtools">' + msgToolsExtraHTML(m) +
+      (mine ? '<button type="button" data-dmdel="'+esc(m.id)+'" aria-label="Apagar mensagem" title="Apagar mensagem">🗑️</button>' : "") +
+      "</div></div>";
   }).join("");
+  bindMsgExtras(box, "dm");
   box.querySelectorAll("[data-dmdel]").forEach(b=> b.onclick = ()=> askConfirm("Apagar esta mensagem?", "Ela some da conversa pra vocês dois.", "Apagar mensagem", async ()=>{
     try{ await FB.deleteDoc(FB.doc(fbDb, "dms", currentDmId, "messages", b.dataset.dmdel)); }
     catch(e){ toast("Não consegui apagar: " + firestoreErrorMsg(e), true); }
@@ -6029,17 +6138,20 @@ function clearDmMsgPhoto(){
   const img=$("#dmMsgPreview"); if(img) img.style.display="none";
   const inp=$("#dmPhoto"); if(inp) inp.value="";
 }
-async function sendDmMessage(text){
+async function sendDmMessage(text, extra, preview){
   if(!currentDmId || !currentDmUid){ toast("Abre uma conversa privada primeiro.", true); return; }
   if(!requireGroupAccount("pra mandar mensagem privada")) return;
-  const image = dmMsgImage; clearDmMsgPhoto();
-  const msg = { authorUid:fbUser.uid, author:publicProfile(), text:text||"", image:image||"", time:Date.now(), reactions:{}, channel:"chat-de-texto" };
+  const image = extra ? "" : dmMsgImage; if(!extra) clearDmMsgPhoto();
+  const quote = takeReplyQuote("dm");
+  const msg = Object.assign({ authorUid:fbUser.uid, author:publicProfile(), text:text||"", image:image||"", time:Date.now(), reactions:{}, channel:"chat-de-texto" },
+    extra || {}, quote ? { quote } : {});
   try{
     await ensureDmDoc(currentDmUid);
     const ref = FB.doc(FB.collection(fbDb, "dms", currentDmId, "messages"));
     await FB.setDoc(ref, msg);
+    if(quote) clearReply("dm");
     await FB.updateDoc(FB.doc(fbDb, "dms", currentDmId), {
-      lastMessage:{ id:ref.id, text:(text||"📷 Foto").slice(0,200), authorUid:fbUser.uid, authorName:me.name, time:msg.time },
+      lastMessage:{ id:ref.id, text:(preview||text||"📷 Foto").slice(0,200), authorUid:fbUser.uid, authorName:me.name, time:msg.time },
       updatedAt:msg.time }).catch(e=> console.warn("lastMessage DM", e));
     dmReads[currentDmId] = msg.time;
   }catch(e){
@@ -6266,6 +6378,465 @@ $("#notifTestBtn").onclick = async ()=>{
     ? "Mandei a notificação de teste 🔔" : "Sem permissão ainda — toca em “Ativar notificações” e aceita.", !(notifSupported() && Notification.permission==="granted" || capacitorNotifPlugin()));
 };
 
+
+/* ================= Onda 2: responder/fixar, enquete, voz, figurinhas =================
+   Campos novos na mensagem (mensagens antigas sem eles renderizam igual):
+   quote{id,authorName,text} · pinned/pinnedBy/pinnedAt ·
+   poll{question,options[],votes{uid:idx},closed} ·
+   voice{audio(dataURL),dur} · sticker(dataURL).
+   Criar mensagem com esses campos já era permitido pelas regras; editar
+   pinned/poll de mensagem alheia precisa das regras novas (ver
+   regras-firestore-bnet.txt) — sem elas, o erro vira aviso claro. */
+const replyState = { dm:null, group:null };      /* {id,authorName,text,ctx} */
+const pinnedOpen = { dm:false, group:false };
+let voiceRec = null;                              /* gravação em andamento/preview */
+const VOICE_MAX_S = 60, VOICE_MAX_CHARS = 700000; /* teto seguro pro doc do Firestore */
+
+function sanitizeQuote(q){
+  if(!q || typeof q !== "object") return null;
+  const id = cleanStr(q.id, 64);
+  if(!id) return null;
+  return { id, authorName: cleanStr(q.authorName, 28) || "Amigo", text: cleanStr(q.text, 160) };
+}
+function sanitizePoll(p){
+  if(!p || typeof p !== "object") return null;
+  const question = cleanStr(p.question, 140).trim();
+  const options = Array.isArray(p.options)
+    ? p.options.map(o=>cleanStr(o, 60).trim()).filter(Boolean).slice(0, 4) : [];
+  if(!question || options.length < 2) return null;
+  const votes = {};
+  if(p.votes && typeof p.votes === "object"){
+    Object.entries(p.votes).slice(0, 200).forEach(([u, v])=>{
+      const idx = Number(v);
+      if(cleanStr(u, 64) && Number.isInteger(idx) && idx >= 0 && idx < options.length)
+        votes[cleanStr(u, 64)] = idx;
+    });
+  }
+  return { question, options, votes, closed: !!p.closed };
+}
+function sanitizeVoice(v){
+  if(!v || typeof v !== "object") return null;
+  const audio = typeof v.audio === "string" ? v.audio : "";
+  const ok = audio.length > 100 && audio.length < 720000 &&
+    /^data:audio\/(webm|ogg|mp4|mpeg|x-m4a|wav)(;codecs=[a-z0-9,.\-]+)?;base64,[A-Za-z0-9+/=]+$/i.test(audio);
+  if(!ok) return null;
+  return { audio, dur: Math.min(VOICE_MAX_S, Math.max(1, Math.round(Number(v.dur) || 1))) };
+}
+function sanitizeSticker(s){
+  return (typeof s === "string" && s.length < 300000 && safeImg(s)) ? s : "";
+}
+function fmtDur(s){
+  s = Math.max(0, Math.round(Number(s) || 0));
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+function chatCtxKey(kind){
+  return kind === "dm" ? "dm:" + currentDmId
+                        : "group:" + currentGroupId + ":" + currentTextChannel;
+}
+function chatMsgList(kind){ return kind === "dm" ? dmMessages : groupMessages; }
+function chatMsgRef(kind, id){
+  return kind === "dm"
+    ? FB.doc(fbDb, "dms", currentDmId, "messages", id)
+    : FB.doc(fbDb, "groups", currentGroupId, "messages", id);
+}
+function msgPreviewLabel(m){
+  if(m.poll) return "📊 Enquete: " + m.poll.question;
+  if(m.voice) return "🎙️ Recado de voz (" + fmtDur(m.voice.dur) + ")";
+  if(m.sticker) return "🖼️ Figurinha";
+  if(m.text) return m.text;
+  if(m.image) return "📷 Foto";
+  return "Mensagem";
+}
+function rulesHintMsg(e, what){
+  if(e && String(e.code || "").includes("permission-denied"))
+    return what + " não salvou: falta o Miguel publicar as regras novas do Firestore da BNET (regras-firestore-bnet.txt).";
+  return what + " não salvou: " + firestoreErrorMsg(e);
+}
+function rerenderChat(kind){
+  if(kind === "dm") renderDmMessages(); else renderGroupMessages();
+}
+
+/* ---------- responder citando ---------- */
+function setReply(kind, m){
+  replyState[kind] = { id:m.id, authorName:m.author.name,
+                       text:msgPreviewLabel(m).slice(0, 160), ctx:chatCtxKey(kind) };
+  renderReplyBar(kind);
+  const inp = $(kind === "dm" ? "#dmChatInput" : "#groupChatInput");
+  if(inp) inp.focus();
+}
+function clearReply(kind){ replyState[kind] = null; renderReplyBar(kind); }
+function takeReplyQuote(kind){
+  const r = replyState[kind];
+  if(!r || r.ctx !== chatCtxKey(kind)) return null;
+  return { id:r.id, authorName:r.authorName, text:r.text };
+}
+function renderReplyBar(kind){
+  const bar = $(kind === "dm" ? "#dmReplyBar" : "#groupReplyBar");
+  if(!bar) return;
+  const r = replyState[kind];
+  if(!r || r.ctx !== chatCtxKey(kind)){ bar.hidden = true; bar.innerHTML = ""; return; }
+  bar.hidden = false;
+  bar.innerHTML = '<span class="rt">↩️ Respondendo a <b>' + esc(r.authorName) + "</b>: " +
+    esc(r.text) + '</span><button type="button" aria-label="Cancelar resposta" title="Cancelar resposta">✕</button>';
+  bar.querySelector("button").onclick = ()=> clearReply(kind);
+}
+function jumpToMsg(kind, id){
+  const box = $(kind === "dm" ? "#dmMsgs" : "#groupMsgs");
+  const el = box && box.querySelector('[data-mid="' + id + '"]');
+  if(!el){
+    toast("Essa mensagem não tá carregada aqui (pode ser antiga demais ou de outro canal).");
+    return;
+  }
+  el.scrollIntoView({ behavior:"smooth", block:"center" });
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  setTimeout(()=> el.classList.remove("flash"), 1700);
+}
+
+/* ---------- fixar ---------- */
+async function togglePin(kind, id){
+  const m = chatMsgList(kind).find(x=>x.id === id);
+  if(!m || !fbUser) return;
+  const before = !!m.pinned;
+  m.pinned = !before; rerenderChat(kind);
+  try{
+    await FB.updateDoc(chatMsgRef(kind, id),
+      { pinned:m.pinned, pinnedBy:fbUser.uid, pinnedAt:Date.now() });
+    toast(m.pinned ? "Mensagem fixada 📌" : "Mensagem desafixada.");
+  }catch(e){
+    m.pinned = before; rerenderChat(kind);
+    toast(rulesHintMsg(e, m.pinned ? "Fixar" : "Desafixar"), true);
+  }
+}
+function renderPinnedBar(kind){
+  const bar = $(kind === "dm" ? "#dmPinnedBar" : "#groupPinnedBar");
+  if(!bar) return;
+  let list = chatMsgList(kind).filter(m=>m.pinned);
+  if(kind === "group") list = list.filter(m=>m.channel === currentTextChannel);
+  if(!list.length){ bar.hidden = true; bar.innerHTML = ""; pinnedOpen[kind] = false; return; }
+  const last = list[list.length - 1];
+  bar.hidden = false;
+  bar.innerHTML = "📌 " + list.length + (list.length === 1 ? " mensagem fixada" : " mensagens fixadas") +
+    ' <span class="pprev">· ' + esc(last.author.name) + ": " + esc(msgPreviewLabel(last)) + "</span>" +
+    (pinnedOpen[kind]
+      ? '<div class="plist">' + list.slice().reverse().map(m=>
+          '<div class="pitem" data-pin-jump="' + esc(m.id) + '" role="button" tabindex="0">' +
+          '<span class="pt"><b>' + esc(m.author.name) + ":</b> " + esc(msgPreviewLabel(m)) + "</span>" +
+          '<button type="button" class="punpin" data-pin-toggle="' + esc(m.id) +
+          '" aria-label="Desafixar mensagem" title="Desafixar">✕</button></div>').join("") + "</div>"
+      : "");
+  bar.onclick = e=>{
+    if(e.target.closest(".plist")) return;
+    pinnedOpen[kind] = !pinnedOpen[kind]; renderPinnedBar(kind);
+  };
+  bar.querySelectorAll("[data-pin-jump]").forEach(el=>{
+    el.onclick = ()=> jumpToMsg(kind, el.dataset.pinJump);
+    el.onkeydown = e=>{ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); jumpToMsg(kind, el.dataset.pinJump); } };
+  });
+  bar.querySelectorAll("[data-pin-toggle]").forEach(b=>
+    b.onclick = e=>{ e.stopPropagation(); togglePin(kind, b.dataset.pinToggle); });
+}
+
+/* ---------- enquete ---------- */
+async function votePoll(kind, id, idx){
+  const m = chatMsgList(kind).find(x=>x.id === id);
+  if(!m || !m.poll || m.poll.closed || !fbUser) return;
+  const before = JSON.parse(JSON.stringify(m.poll));
+  const poll = JSON.parse(JSON.stringify(m.poll));
+  if(poll.votes[fbUser.uid] === idx) delete poll.votes[fbUser.uid];
+  else poll.votes[fbUser.uid] = idx;
+  m.poll = poll; rerenderChat(kind);
+  try{ await FB.updateDoc(chatMsgRef(kind, id), { poll }); }
+  catch(e){
+    m.poll = before; rerenderChat(kind);
+    toast(rulesHintMsg(e, "O voto"), true);
+  }
+}
+async function closePoll(kind, id){
+  const m = chatMsgList(kind).find(x=>x.id === id);
+  if(!m || !m.poll || !fbUser || m.authorUid !== fbUser.uid) return;
+  const before = JSON.parse(JSON.stringify(m.poll));
+  const poll = Object.assign({}, m.poll, { closed:true });
+  m.poll = poll; rerenderChat(kind);
+  try{
+    await FB.updateDoc(chatMsgRef(kind, id), { poll });
+    toast("Enquete encerrada 📊");
+  }catch(e){
+    m.poll = before; rerenderChat(kind);
+    toast(rulesHintMsg(e, "Encerrar a enquete"), true);
+  }
+}
+function pollHTML(m, kind){
+  const p = m.poll;
+  const counts = p.options.map(()=>0);
+  Object.values(p.votes).forEach(i=>{ if(counts[i] !== undefined) counts[i]++; });
+  const total = counts.reduce((a, b)=>a + b, 0);
+  const myVote = fbUser ? p.votes[fbUser.uid] : undefined;
+  return '<div class="pollcard"><div class="pq">📊 ' + esc(p.question) + "</div>" +
+    '<div class="pmeta">' + (p.closed ? "Enquete encerrada · " : "Enquete aberta · ") +
+    total + (total === 1 ? " voto" : " votos") +
+    (p.closed ? "" : " · toca numa opção pra votar/trocar") + "</div>" +
+    p.options.map((o, i)=>{
+      const pct = total ? Math.round(counts[i] * 100 / total) : 0;
+      return '<button type="button" class="pollopt' + (myVote === i ? " mine" : "") + '"' +
+        (p.closed ? " disabled" : "") + ' data-pvote="' + esc(m.id) + "|" + i + '">' +
+        '<span class="pfill" style="width:' + pct + '%"></span>' +
+        '<span class="plabel">' + (myVote === i ? "✔ " : "") + esc(o) + "</span>" +
+        '<span class="ppct">' + pct + "% · " + counts[i] + "</span></button>";
+    }).join("") +
+    (!p.closed && fbUser && m.authorUid === fbUser.uid
+      ? '<button type="button" class="pollclose" data-pclose="' + esc(m.id) + '">Encerrar enquete</button>'
+      : "") +
+    "</div>";
+}
+
+/* ---------- trechos da mensagem (citação, figurinha, voz, enquete) ---------- */
+function quoteHTML(m){
+  if(!m.quote) return "";
+  return '<button type="button" class="quote" data-qjump="' + esc(m.quote.id) +
+    '" title="Ir pra mensagem original">↩️ <b>' + esc(m.quote.authorName) + ":</b> " +
+    esc(m.quote.text) + "</button>";
+}
+function msgExtraHTML(m){
+  let h = "";
+  if(m.sticker) h += '<img class="stickerimg" src="' + m.sticker + '" alt="Figurinha enviada por ' + esc(m.author.name) + '">';
+  if(m.voice) h += '<span class="voiceplayer">🎙️<audio controls preload="none" src="' + m.voice.audio +
+    '"></audio><span class="vdur">' + fmtDur(m.voice.dur) + "</span></span>";
+  if(m.poll) h += pollHTML(m);
+  return h;
+}
+function msgToolsExtraHTML(m){
+  return '<button type="button" data-reply="' + esc(m.id) + '" aria-label="Responder citando" title="Responder citando">↩️</button>' +
+    '<button type="button" data-pin="' + esc(m.id) + '" aria-label="' +
+    (m.pinned ? "Desafixar mensagem" : "Fixar mensagem") + '" title="' +
+    (m.pinned ? "Desafixar" : "Fixar") + '">📌</button>';
+}
+function bindMsgExtras(box, kind){
+  box.querySelectorAll("[data-reply]").forEach(b=> b.onclick = ()=>{
+    const m = chatMsgList(kind).find(x=>x.id === b.dataset.reply);
+    if(m) setReply(kind, m);
+  });
+  box.querySelectorAll("[data-pin]").forEach(b=> b.onclick = ()=> togglePin(kind, b.dataset.pin));
+  box.querySelectorAll("[data-qjump]").forEach(b=> b.onclick = ()=> jumpToMsg(kind, b.dataset.qjump));
+  box.querySelectorAll("[data-pvote]").forEach(b=> b.onclick = ()=>{
+    const sep = b.dataset.pvote.lastIndexOf("|");
+    votePoll(kind, b.dataset.pvote.slice(0, sep), Number(b.dataset.pvote.slice(sep + 1)));
+  });
+  box.querySelectorAll("[data-pclose]").forEach(b=> b.onclick = ()=> closePoll(kind, b.dataset.pclose));
+}
+
+/* ---------- figurinhas próprias (coleção local) ---------- */
+const STICKER_KEY = "bnet-stickers-v1", STICKER_MAX = 30;
+function loadStickers(){
+  try{
+    const arr = JSON.parse(localStorage.getItem(STICKER_KEY) || "[]");
+    return Array.isArray(arr) ? arr.filter(s=>sanitizeSticker(s)).slice(0, STICKER_MAX) : [];
+  }catch(e){ return []; }
+}
+let myStickers = loadStickers();
+function saveStickers(){
+  try{ localStorage.setItem(STICKER_KEY, JSON.stringify(myStickers)); return true; }
+  catch(e){
+    toast("A coleção de figurinhas encheu o espaço deste aparelho — apaga algumas e tenta de novo.", true);
+    return false;
+  }
+}
+function renderStickerGrids(){
+  ["dm", "group"].forEach(kind=>{
+    const grid = $(kind === "dm" ? "#dmStickerGrid" : "#groupStickerGrid");
+    if(!grid) return;
+    grid.innerHTML =
+      '<button type="button" class="stknew" data-stknew="' + kind + '">＋<br>Nova<br>figurinha</button>' +
+      myStickers.map((s, i)=>
+        '<span class="stk"><button type="button" data-stksend="' + kind + "|" + i +
+        '" aria-label="Enviar figurinha"><img src="' + s + '" alt=""></button>' +
+        '<button type="button" class="stkdel" data-stkdel="' + i +
+        '" aria-label="Apagar figurinha da coleção" title="Apagar da coleção">✕</button></span>').join("");
+    grid.querySelectorAll("[data-stknew]").forEach(b=> b.onclick = ()=>
+      $(b.dataset.stknew === "dm" ? "#dmStickerFile" : "#groupStickerFile").click());
+    grid.querySelectorAll("[data-stksend]").forEach(b=> b.onclick = ()=>{
+      const sep = b.dataset.stksend.lastIndexOf("|");
+      const k = b.dataset.stksend.slice(0, sep), i = Number(b.dataset.stksend.slice(sep + 1));
+      const data = myStickers[i];
+      if(!data) return;
+      $(k === "dm" ? "#dmStickerPanel" : "#groupStickerPanel").hidden = true;
+      if(k === "dm") sendDmMessage("", { sticker:data }, "🖼️ Figurinha");
+      else sendGroupMessage("", { sticker:data }, "🖼️ Figurinha");
+    });
+    grid.querySelectorAll("[data-stkdel]").forEach(b=> b.onclick = ()=>{
+      myStickers.splice(Number(b.dataset.stkdel), 1);
+      saveStickers(); renderStickerGrids();
+      toast("Figurinha apagada da coleção.");
+    });
+  });
+}
+function makeSticker(file, cb){
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = ()=>{
+    URL.revokeObjectURL(url);
+    const tries = [[256, .8], [224, .72], [192, .65], [160, .55], [128, .5]];
+    for(const [max, q] of tries){
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * scale));
+      c.height = Math.max(1, Math.round(img.height * scale));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const data = c.toDataURL("image/webp", q);
+      if(sanitizeSticker(data) && data.length < 240000){ cb(data); return; }
+    }
+    toast("Essa imagem ficou grande demais pra virar figurinha. Tenta uma menor/mais simples.", true);
+  };
+  img.onerror = ()=>{ URL.revokeObjectURL(url); toast("Não consegui ler essa imagem. Tenta outra.", true); };
+  img.src = url;
+}
+function addStickerFromFile(file){
+  if(myStickers.length >= STICKER_MAX){
+    toast("Coleção cheia (" + STICKER_MAX + " figurinhas) — apaga alguma pra adicionar outra.", true);
+    return;
+  }
+  makeSticker(file, data=>{
+    myStickers.unshift(data);
+    if(saveStickers()){ renderStickerGrids(); toast("Figurinha criada! Toca nela pra enviar 🖼️"); }
+    else { myStickers.shift(); }
+  });
+}
+
+/* ---------- recado de voz ---------- */
+function voiceBarEl(kind){ return $(kind === "dm" ? "#dmVoiceBar" : "#groupVoiceBar"); }
+function stopVoiceTracks(){
+  if(voiceRec && voiceRec.stream) voiceRec.stream.getTracks().forEach(t=>t.stop());
+}
+function clearVoiceBar(kind){
+  const bar = voiceBarEl(kind);
+  if(bar){ bar.hidden = true; bar.innerHTML = ""; }
+  const btn = $(kind === "dm" ? "#dmVoiceBtn" : "#groupVoiceBtn");
+  if(btn) btn.classList.remove("rec");
+}
+async function startVoiceRec(kind){
+  if(voiceRec){ toast("Já tem um recado de voz em andamento — envia ou cancela ele primeiro."); return; }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined"){
+    toast("Este navegador/aparelho não deixa gravar recado de voz aqui.", true);
+    return;
+  }
+  let stream;
+  try{ stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } }); }
+  catch(e){ toast("Sem permissão do microfone — libera o mic pra gravar o recado.", true); return; }
+  const mime = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4", "audio/webm"]
+    .find(m=>{ try{ return MediaRecorder.isTypeSupported(m); }catch(e){ return false; } });
+  let rec;
+  try{ rec = new MediaRecorder(stream, mime ? { mimeType:mime, audioBitsPerSecond:32000 } : { audioBitsPerSecond:32000 }); }
+  catch(e){ try{ rec = new MediaRecorder(stream); }catch(e2){ stream.getTracks().forEach(t=>t.stop());
+    toast("Não consegui começar a gravar neste aparelho.", true); return; } }
+  voiceRec = { kind, ctx:chatCtxKey(kind), stream, rec, chunks:[], startedAt:Date.now(),
+               discard:false, timer:null, preview:null };
+  rec.ondataavailable = e=>{ if(e.data && e.data.size) voiceRec.chunks.push(e.data); };
+  rec.onstop = finishVoiceRec;
+  rec.start(250);
+  const bar = voiceBarEl(kind);
+  bar.hidden = false;
+  bar.innerHTML = '<span class="vdot"></span><span>Gravando…</span>' +
+    '<span class="vtime" id="' + kind + 'VoiceTime">0:00</span>' +
+    '<span style="color:var(--muted)">(máx ' + fmtDur(VOICE_MAX_S) + ')</span>' +
+    '<button type="button" class="vsend" data-vstop>Parar</button>' +
+    '<button type="button" data-vcancel aria-label="Cancelar gravação" title="Cancelar">✕</button>';
+  bar.querySelector("[data-vstop]").onclick = ()=>{ if(rec.state !== "inactive") rec.stop(); };
+  bar.querySelector("[data-vcancel]").onclick = ()=>{
+    voiceRec.discard = true;
+    if(rec.state !== "inactive") rec.stop(); else finishVoiceRec();
+  };
+  const btn = $(kind === "dm" ? "#dmVoiceBtn" : "#groupVoiceBtn");
+  if(btn) btn.classList.add("rec");
+  voiceRec.timer = setInterval(()=>{
+    const s = (Date.now() - voiceRec.startedAt) / 1000;
+    const el = $("#" + kind + "VoiceTime");
+    if(el) el.textContent = fmtDur(s);
+    if(s >= VOICE_MAX_S && rec.state !== "inactive") rec.stop();
+  }, 250);
+}
+function finishVoiceRec(){
+  if(!voiceRec) return;
+  const vr = voiceRec;
+  clearInterval(vr.timer);
+  stopVoiceTracks();
+  const dur = Math.min(VOICE_MAX_S, Math.max(1, Math.round((Date.now() - vr.startedAt) / 1000)));
+  if(vr.discard || !vr.chunks.length){
+    voiceRec = null; clearVoiceBar(vr.kind);
+    if(!vr.discard) toast("A gravação ficou vazia — tenta de novo.", true);
+    return;
+  }
+  const blob = new Blob(vr.chunks, { type: vr.rec.mimeType || "audio/webm" });
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const data = String(reader.result || "");
+    if(data.length > VOICE_MAX_CHARS){
+      voiceRec = null; clearVoiceBar(vr.kind);
+      toast("O recado ficou grande demais pra enviar (limite de tamanho da BNET). Grava um mais curto.", true);
+      return;
+    }
+    vr.preview = { audio:data, dur };
+    const bar = voiceBarEl(vr.kind);
+    bar.hidden = false;
+    bar.innerHTML = "<span>🎙️</span><audio controls preload=\"auto\" src=\"" + data + "\"></audio>" +
+      '<span class="vtime">' + fmtDur(dur) + "</span>" +
+      '<button type="button" class="vsend" data-vsend>Enviar</button>' +
+      '<button type="button" data-vcancel aria-label="Descartar recado" title="Descartar">✕</button>';
+    bar.querySelector("[data-vsend]").onclick = ()=>{
+      if(chatCtxKey(vr.kind) !== vr.ctx){
+        toast("Você trocou de conversa — o recado foi descartado pra não ir pro lugar errado.", true);
+        voiceRec = null; clearVoiceBar(vr.kind); return;
+      }
+      const extra = { voice:{ audio:data, dur } };
+      const preview = "🎙️ Recado de voz (" + fmtDur(dur) + ")";
+      voiceRec = null; clearVoiceBar(vr.kind);
+      if(vr.kind === "dm") sendDmMessage("", extra, preview);
+      else sendGroupMessage("", extra, preview);
+    };
+    bar.querySelector("[data-vcancel]").onclick = ()=>{ voiceRec = null; clearVoiceBar(vr.kind); };
+  };
+  reader.onerror = ()=>{
+    voiceRec = null; clearVoiceBar(vr.kind);
+    toast("Não consegui preparar o recado de voz. Tenta de novo.", true);
+  };
+  reader.readAsDataURL(blob);
+}
+
+/* ---------- barra de ferramentas do chat (enquete / voz / figurinhas) ---------- */
+function setupChatTools(kind){
+  const p = kind; /* prefixo dos ids: dm | group */
+  const pollPanel = $("#" + p + "PollPanel"), stkPanel = $("#" + p + "StickerPanel");
+  $("#" + p + "PollBtn").onclick = ()=>{
+    stkPanel.hidden = true;
+    pollPanel.hidden = !pollPanel.hidden;
+    if(!pollPanel.hidden) $("#" + p + "PollQ").focus();
+  };
+  $("#" + p + "StickerBtn").onclick = ()=>{
+    pollPanel.hidden = true;
+    stkPanel.hidden = !stkPanel.hidden;
+    if(!stkPanel.hidden) renderStickerGrids();
+  };
+  $("#" + p + "VoiceBtn").onclick = ()=> startVoiceRec(kind);
+  $("#" + p + "PollCancel").onclick = ()=>{ pollPanel.hidden = true; };
+  $("#" + p + "PollCreate").onclick = ()=>{
+    const q = $("#" + p + "PollQ").value.trim().slice(0, 140);
+    const opts = [0, 1, 2, 3].map(i=> $("#" + p + "PollOpt" + i).value.trim().slice(0, 60)).filter(Boolean);
+    if(!q){ toast("Escreve a pergunta da enquete."); $("#" + p + "PollQ").focus(); return; }
+    if(opts.length < 2){ toast("A enquete precisa de pelo menos 2 opções."); return; }
+    pollPanel.hidden = true;
+    $("#" + p + "PollQ").value = "";
+    [0, 1, 2, 3].forEach(i=> $("#" + p + "PollOpt" + i).value = "");
+    const extra = { poll:{ question:q, options:opts, votes:{}, closed:false } };
+    if(kind === "dm") sendDmMessage("", extra, "📊 Enquete: " + q);
+    else sendGroupMessage("", extra, "📊 Enquete: " + q);
+  };
+  $("#" + p + "StickerFile").onchange = e=>{
+    const f = e.target.files[0];
+    e.target.value = "";
+    if(f) addStickerFromFile(f);
+  };
+}
+setupChatTools("dm");
+setupChatTools("group");
+renderStickerGrids();
+
 /* ================= grupos (Firestore) ================= */
 const GROUP_EMOJIS = ["🎮","🔥","🚀","⚽","🎧","🍕","🦖","🤖","⭐","🌈","🏆","🎬","📚","🐾","💎","👑"];
 const INVITE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -6305,7 +6876,11 @@ function sanitizeGroupMsg(id, d){
     id: cleanStr(id, 64), authorUid: cleanStr(d.authorUid, 64),
     author: sanitizeProfile(d.author), text: cleanStr(d.text, 500),
     image: safeImg(d.image), time: Number(d.time) || Date.now(), reactions,
-    channel: TEXT_CHANNELS.some(c=>c.id===d.channel) ? d.channel : "chat-de-texto"
+    channel: TEXT_CHANNELS.some(c=>c.id===d.channel) ? d.channel : "chat-de-texto",
+    quote: sanitizeQuote(d.quote), pinned: !!d.pinned,
+    pinnedBy: cleanStr(d.pinnedBy, 64), pinnedAt: Number(d.pinnedAt) || 0,
+    poll: sanitizePoll(d.poll), voice: sanitizeVoice(d.voice),
+    sticker: sanitizeSticker(d.sticker)
   };
 }
 function groupAvatarHTML(g, cls){
@@ -6853,22 +7428,24 @@ $("#groupChatForm").onsubmit = e=>{
   $("#groupChatInput").value = "";
   sendGroupMessage(v);
 };
-async function sendGroupMessage(text){
+async function sendGroupMessage(text, extra, preview){
   const g = currentGroup();
   if(!g){ toast("Abre um grupo primeiro.", true); return; }
   if(!requireGroupAccount("pra mandar mensagem no grupo")) return;
-  const image = groupMsgImage;
-  clearGroupMsgPhoto();
-  const msg = {
+  const image = extra ? "" : groupMsgImage;
+  if(!extra) clearGroupMsgPhoto();
+  const quote = takeReplyQuote("group");
+  const msg = Object.assign({
     authorUid: fbUser.uid, author: publicProfile(), text: text || "",
     image: image || "", time: Date.now(), reactions: {}, channel: currentTextChannel
-  };
+  }, extra || {}, quote ? { quote } : {});
   try{
     const ref = FB.doc(FB.collection(fbDb, "groups", g.id, "messages"));
     await FB.setDoc(ref, msg);
+    if(quote) clearReply("group");
     try{
       await FB.updateDoc(FB.doc(fbDb, "groups", g.id), {
-        lastMessage: { id:ref.id, text:(text || "📷 Foto").slice(0,200), authorUid:fbUser.uid, authorName:me.name, time:msg.time },
+        lastMessage: { id:ref.id, text:(preview || text || "📷 Foto").slice(0,200), authorUid:fbUser.uid, authorName:me.name, time:msg.time },
         updatedAt: msg.time
       });
     }catch(e){ console.warn("lastMessage do grupo", e); }
@@ -6881,6 +7458,7 @@ async function sendGroupMessage(text){
 function renderGroupMessages(){
   const box = $("#groupMsgs");
   if(!box) return;
+  renderPinnedBar("group"); renderReplyBar("group");
   const g = currentGroup();
   if(!g){
     box.innerHTML = '<div class="empty"><span class="big">👥</span><h3>Grupo não encontrado</h3>Ele pode ter sido apagado, ou você não faz mais parte dele.<br><button class="btn small" type="button" id="groupGoneBack2" style="margin-top:12px">Voltar pros meus grupos</button></div>';
@@ -6906,17 +7484,21 @@ function renderGroupMessages(){
       .map(([e,v])=>"<span>"+e+" "+v.length+"</span>").join("");
     const canDelete = mine || admin;
     return dateSepHTML(m.time, i ? chanMsgs[i-1].time : 0) +
-      '<div class="msg'+(mine?" mine":"")+'">' + avatarHTML(m.author,"sm") +
+      '<div class="msg'+(mine?" mine":"")+'" data-mid="'+esc(m.id)+'">' + avatarHTML(m.author,"sm") +
       '<div><div class="bubble"><span class="who">' + esc(mine ? "Você" : m.author.name) +
-      '<span class="when">' + new Date(m.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + "</span></span>" +
-      esc(m.text) +
+      '<span class="when">' + new Date(m.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + "</span>" +
+      (m.pinned ? '<span class="pinchip">📌 fixada</span>' : "") + "</span>" +
+      quoteHTML(m) + esc(m.text) +
       (safeImg(m.image) ? '<img class="msgimg" src="'+safeImg(m.image)+'" alt="Foto enviada por '+esc(m.author.name)+'">' : "") +
+      msgExtraHTML(m) +
       "</div>" + (reacts ? '<div class="reacts">'+reacts+"</div>" : "") + "</div>" +
       '<div class="msgtools">' +
       ["❤️","😂","🔥"].map(e=>'<button type="button" data-greact="'+esc(m.id)+"|"+e+'" aria-label="Reagir com '+e+'">'+e+"</button>").join("") +
+      msgToolsExtraHTML(m) +
       (canDelete ? '<button type="button" data-gdelmsg="'+esc(m.id)+'" aria-label="Apagar mensagem" title="Apagar mensagem">🗑️</button>' : "") +
       "</div></div>";
   }).join("");
+  bindMsgExtras(box, "group");
   box.querySelectorAll("[data-greact]").forEach(b=> b.onclick = ()=> toggleGroupReaction(b.dataset.greact));
   box.querySelectorAll("[data-gdelmsg]").forEach(b=> b.onclick = ()=>{
     askConfirm("Apagar esta mensagem?", "Ela some do grupo pra todo mundo.", "Apagar mensagem",
