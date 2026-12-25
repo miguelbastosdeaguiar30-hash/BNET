@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-24.18">
+<meta name="bnet-version" content="2026-12-24.19">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -347,6 +347,24 @@ body[data-view="call"] #toasts{top:calc(14px + env(safe-area-inset-top,0px));bot
 .grouprow .gtime{color:var(--muted);font-size:12px;font-weight:800;flex:none;text-align:right}
 .newbadge{background:var(--coral);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px}
 .rolebadge{background:var(--surface2);color:var(--accent);font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px}
+.rolebadge.mod{color:#f0b232}
+.av .dot.st-online{background:#23a55a}.av .dot.st-away{background:#f0b232}.av .dot.st-dnd{background:#f23f43}.av .dot.st-offline{background:#80848e}
+.stlabel-online{color:#23a55a;font-weight:800}.stlabel-away{color:#f0b232;font-weight:800}.stlabel-dnd{color:#f23f43;font-weight:800}.stlabel-offline{color:var(--muted);font-weight:700}
+.statuspick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.statuspick button{display:inline-flex;align-items:center;gap:8px}
+.statuspick .sdot{width:12px;height:12px;border-radius:50%;flex:none}
+.groupbanner{height:110px;border-radius:14px;background-size:cover;background-position:center;margin-bottom:14px;border:1px solid var(--line)}
+.grouprow.hasbanner{background-size:cover;background-position:center}
+.chanhead.hasbanner{background-size:cover;background-position:center;border-radius:10px}
+.eventcard{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:10px}
+.eventcard.cancelled{opacity:.55}.eventcard.cancelled .evtitle{text-decoration:line-through}
+.evtitle{font-weight:800;font-size:16px}
+.evmeta{color:var(--muted);font-weight:600;font-size:13.5px;margin-top:2px}
+.evrsvp{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.evnames{color:var(--muted);font-size:13px;font-weight:600;margin-top:8px;line-height:1.55}
+.evform{display:grid;gap:8px;margin-top:10px}
+.evform input{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:15px;color:var(--ink);width:100%;box-sizing:border-box}
+@media(min-width:640px){.evform{grid-template-columns:1fr 210px}.evform .evplace{grid-column:1/-1}}
 .gav{width:52px;height:52px;border-radius:17px;flex:none;display:flex;align-items:center;justify-content:center;font-size:27px;color:#fff;overflow:hidden;background:var(--accent)}
 .gav img{width:100%;height:100%;object-fit:cover}
 .gav.lg{width:72px;height:72px;font-size:38px;border-radius:22px}
@@ -1111,6 +1129,11 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
       </div>
       <div id="settingsExtra" style="display:none">
         <div class="settings-sec">
+          <h3>🟢 Seu status</h3>
+          <p class="note" style="margin:0">Aparece pra galera nas listas de amigos e membros. <b>Não perturbe</b> silencia notificações e avisos de mensagem. Sem mexer por 5 minutos, vira <b>ausente</b> sozinho e volta quando você mexer (ausente/não perturbe escolhidos por você ficam até você trocar).</p>
+          <div class="statuspick" id="statusPick"></div>
+        </div>
+        <div class="settings-sec">
           <h3>🪪 Seu código de amigo</h3>
           <p class="note" style="margin:0 0 8px">Manda esse código (ou seu @usuario) pra quem quiser te adicionar e conversar só com você.</p>
           <div class="friendcode" id="myFriendCode">gerando…</div>
@@ -1295,6 +1318,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <div class="acts">
             <button class="iconbtn" id="dmCallVoice" type="button" aria-label="Ligar por voz" title="Ligar por voz"></button>
             <button class="iconbtn" id="dmCallVideo" type="button" aria-label="Ligar com vídeo" title="Ligar com vídeo"></button>
+            <button class="iconbtn" id="dmCallScreen" type="button" aria-label="Ligar e compartilhar tela" title="Ligar e compartilhar tela">🖥️</button>
           </div>
         </div>
         <div class="chatsearch">
@@ -1367,6 +1391,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <button type="button" id="groupPollBtn" title="Criar enquete no canal">📊 Enquete</button>
           <button type="button" id="groupVoiceBtn" title="Gravar recado de voz (até 1 min)">🎙️ Voz</button>
           <button type="button" id="groupStickerBtn" title="Minhas figurinhas">🖼️ Figurinhas</button>
+          <button type="button" id="groupEventBtn" title="Agendar um rolê com confirmação">📅 Rolê</button>
         </div>
         <div class="replybar" id="groupReplyBar" hidden></div>
         <div class="voicebar" id="groupVoiceBar" hidden></div>
@@ -1498,6 +1523,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
       <button class="iconbtn" id="groupSettingsClose" type="button" aria-label="Fechar configurações do grupo" title="Fechar">✕</button>
     </div>
     <div id="groupInfo"></div>
+    <div id="groupEventsCard"></div>
     <div id="groupMembersCard"></div>
   </div>
 </div>
@@ -1516,9 +1542,20 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
       <div class="pickrow" id="groupEmojiPick"></div>
       <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <button class="btn ghost small" id="gfPhotoBtn" type="button">Usar uma foto do grupo</button>
+        <button class="btn ghost small" id="gfPhotoRemove" type="button" style="display:none">Tirar foto</button>
         <span class="note" id="gfPhotoNote"></span>
       </div>
       <input type="file" id="gfPhoto" class="hiddenfile" accept="image/*">
+      <div style="margin-top:12px">
+        <label>Banner do grupo (imagem larga do cabeçalho)</label>
+        <img id="gfBannerPreview" alt="Banner do grupo" style="display:none;width:100%;height:90px;object-fit:cover;border-radius:12px;margin:8px 0">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="btn ghost small" id="gfBannerBtn" type="button">Usar um banner</button>
+          <button class="btn ghost small" id="gfBannerRemove" type="button" style="display:none">Tirar banner</button>
+          <span class="note" id="gfBannerNote"></span>
+        </div>
+        <input type="file" id="gfBanner" class="hiddenfile" accept="image/*">
+      </div>
     </div>
     <div class="field">
       <label>Cor do grupo</label>
@@ -1619,6 +1656,12 @@ service cloud.firestore {
     function isAdmin(groupId) {
       return signedIn() &amp;&amp; groupData(groupId).ownerUid == request.auth.uid;
     }
+    // mod: cargo dado pelo dono (array mods no grupo). Dono continua
+    // supremo: só ele altera mods, apaga o grupo e gera convite.
+    function isMod(groupId) {
+      return signedIn() &amp;&amp; &#x27;mods&#x27; in groupData(groupId)
+        &amp;&amp; request.auth.uid in groupData(groupId).mods;
+    }
 
     match /users/{uid} {
       allow read: if signedIn();
@@ -1637,7 +1680,7 @@ service cloud.firestore {
         allow read, write: if signedIn() &amp;&amp; request.auth.uid == uid;
       }
     }
-    // código de amigo (XXXX-XXXX) -&gt; uid, só consulta direta
+    // código de amigo (XXXX-XXXX) -> uid, só consulta direta
     match /friendCodes/{code} {
       allow get: if signedIn();
       allow list: if false;
@@ -1663,7 +1706,29 @@ service cloud.firestore {
         allow create: if signedIn() &amp;&amp; request.auth.uid in
           get(/databases/$(database)/documents/dms/$(dmId)).data.memberUids
           &amp;&amp; request.resource.data.authorUid == request.auth.uid;
-        allow update, delete: if signedIn()
+        allow update: if signedIn()
+          &amp;&amp; request.auth.uid in
+            get(/databases/$(database)/documents/dms/$(dmId)).data.memberUids
+          &amp;&amp; (
+            // autor edita/encerra a própria enquete
+            resource.data.authorUid == request.auth.uid ||
+            // fixar/desafixar: qualquer participante, só os campos do pin
+            request.resource.data.diff(resource.data)
+              .affectedKeys().hasOnly([&#x27;pinned&#x27;, &#x27;pinnedBy&#x27;, &#x27;pinnedAt&#x27;]) ||
+            // votar na enquete: só o campo poll, sem mudar a pergunta,
+            // as opções nem o encerramento (só o autor encerra)
+            (request.resource.data.diff(resource.data)
+               .affectedKeys().hasOnly([&#x27;poll&#x27;])
+             &amp;&amp; &#x27;poll&#x27; in resource.data
+             &amp;&amp; &#x27;poll&#x27; in request.resource.data
+             &amp;&amp; request.resource.data.poll.question
+                  == resource.data.poll.question
+             &amp;&amp; request.resource.data.poll.options
+                  == resource.data.poll.options
+             &amp;&amp; request.resource.data.poll.closed
+                  == resource.data.poll.closed)
+          );
+        allow delete: if signedIn()
           &amp;&amp; resource.data.authorUid == request.auth.uid;
       }
     }
@@ -1704,7 +1769,7 @@ service cloud.firestore {
                .hasAll(resource.data.memberUids)
           &amp;&amp; request.resource.data.diff(resource.data)
                .affectedKeys().hasOnly([&#x27;memberUids&#x27;, &#x27;updatedAt&#x27;])) ||
-        // sair do grupo (só remove a si mesmo)
+        // sair do grupo (só remove a si mesmo; também sai dos mods)
         (request.auth.uid in resource.data.memberUids
           &amp;&amp; !(request.auth.uid in request.resource.data.memberUids)
           &amp;&amp; request.resource.data.memberUids.size()
@@ -1712,7 +1777,16 @@ service cloud.firestore {
           &amp;&amp; resource.data.memberUids
                .hasAll(request.resource.data.memberUids)
           &amp;&amp; request.resource.data.diff(resource.data)
-               .affectedKeys().hasOnly([&#x27;memberUids&#x27;, &#x27;updatedAt&#x27;])) ||
+               .affectedKeys().hasOnly([&#x27;memberUids&#x27;, &#x27;mods&#x27;, &#x27;updatedAt&#x27;])
+          &amp;&amp; (!(&#x27;mods&#x27; in request.resource.data)
+              || !(request.auth.uid in request.resource.data.mods))) ||
+        // mod edita o visual do grupo (nome/descrição/emoji/cor/
+        // foto/banner) — nunca dono, membros, mods nem convite
+        (isMod(groupId)
+          &amp;&amp; request.auth.uid in resource.data.memberUids
+          &amp;&amp; request.resource.data.diff(resource.data)
+               .affectedKeys().hasOnly([&#x27;name&#x27;, &#x27;description&#x27;, &#x27;emoji&#x27;,
+                 &#x27;color&#x27;, &#x27;photo&#x27;, &#x27;banner&#x27;, &#x27;updatedAt&#x27;])) ||
         // membro atualiza a última mensagem ao enviar
         (request.auth.uid in resource.data.memberUids
           &amp;&amp; request.resource.data.diff(resource.data)
@@ -1729,32 +1803,84 @@ service cloud.firestore {
           resource.data.authorUid == request.auth.uid ||
           isAdmin(groupId) ||
           request.resource.data.diff(resource.data)
-            .affectedKeys().hasOnly([&#x27;reactions&#x27;]));
+            .affectedKeys().hasOnly([&#x27;reactions&#x27;]) ||
+          // fixar/desafixar: qualquer membro, só os campos do pin
+          request.resource.data.diff(resource.data)
+            .affectedKeys().hasOnly([&#x27;pinned&#x27;, &#x27;pinnedBy&#x27;, &#x27;pinnedAt&#x27;]) ||
+          // votar na enquete: só o campo poll, sem mudar a pergunta,
+          // as opções nem o encerramento (só o autor/admin encerra)
+          (request.resource.data.diff(resource.data)
+             .affectedKeys().hasOnly([&#x27;poll&#x27;])
+           &amp;&amp; &#x27;poll&#x27; in resource.data
+           &amp;&amp; &#x27;poll&#x27; in request.resource.data
+           &amp;&amp; request.resource.data.poll.question
+                == resource.data.poll.question
+           &amp;&amp; request.resource.data.poll.options
+                == resource.data.poll.options
+           &amp;&amp; request.resource.data.poll.closed
+                == resource.data.poll.closed));
         allow delete: if isMember(groupId) &amp;&amp; (
           resource.data.authorUid == request.auth.uid ||
-          isAdmin(groupId));
+          isAdmin(groupId) || isMod(groupId));
       }
 
       // presença nos canais de voz: quem está em cada canal.
-      // Cada um escreve a própria; o dono/admin pode marcar kick
+      // Cada um escreve a própria; o dono ou um mod pode marcar kick
       // (kicked/kickedAt) e apagar a presença de outro (tirar quem
       // ficou preso no canal); qualquer membro pode apagar presença
-      // velha (&gt;90s sem heartbeat = fantasma de quem caiu/fechou).
+      // velha (>90s sem heartbeat = fantasma de quem caiu/fechou).
       match /voicePresence/{uid} {
         allow read: if isMember(groupId);
         allow create: if isMember(groupId)
           &amp;&amp; request.auth.uid == uid;
         allow update: if isMember(groupId) &amp;&amp; (
           request.auth.uid == uid ||
-          (isAdmin(groupId)
+          ((isAdmin(groupId)
+             || (isMod(groupId)
+                 &amp;&amp; uid != groupData(groupId).ownerUid))
             &amp;&amp; request.resource.data.diff(resource.data)
                  .affectedKeys().hasOnly([&#x27;kicked&#x27;, &#x27;kickedAt&#x27;])
             &amp;&amp; request.resource.data.kicked == true));
         allow delete: if isMember(groupId) &amp;&amp; (
           request.auth.uid == uid ||
           isAdmin(groupId) ||
+          (isMod(groupId) &amp;&amp; uid != groupData(groupId).ownerUid) ||
           (resource.data.time is number
-            &amp;&amp; resource.data.time &lt; request.time.toMillis() - 90000));
+            &amp;&amp; resource.data.time < request.time.toMillis() - 90000));
+      }
+
+      // rolês agendados do grupo: membro cria e confirma (vou/não
+      // vou/talvez só na própria chave de rsvps); criador ou dono
+      // cancela/edita. Mod não cancela rolê dos outros.
+      match /events/{eventId} {
+        allow read: if isMember(groupId);
+        allow create: if isMember(groupId)
+          &amp;&amp; request.resource.data.createdBy == request.auth.uid
+          &amp;&amp; request.resource.data.title is string
+          &amp;&amp; request.resource.data.title.size() > 0
+          &amp;&amp; request.resource.data.title.size() <= 80
+          &amp;&amp; request.resource.data.startsAt is number;
+        allow update: if isMember(groupId) &amp;&amp; (
+          // criador ou dono: cancelar/editar (sem trocar o criador)
+          ((resource.data.createdBy == request.auth.uid
+             || isAdmin(groupId))
+            &amp;&amp; request.resource.data.createdBy
+                 == resource.data.createdBy) ||
+          // confirmar presença: só rsvps/updatedAt, e dentro de
+          // rsvps só a própria chave muda
+          (request.resource.data.diff(resource.data)
+             .affectedKeys().hasOnly([&#x27;rsvps&#x27;, &#x27;updatedAt&#x27;])
+           &amp;&amp; &#x27;rsvps&#x27; in resource.data
+           &amp;&amp; &#x27;rsvps&#x27; in request.resource.data
+           &amp;&amp; request.resource.data.rsvps.diff(resource.data.rsvps)
+                .affectedKeys().hasOnly([request.auth.uid])
+           &amp;&amp; (!(&#x27;rsvps&#x27; in request.resource.data)
+               || !(request.auth.uid in request.resource.data.rsvps)
+               || request.resource.data.rsvps[request.auth.uid]
+                    in [&#x27;yes&#x27;, &#x27;no&#x27;, &#x27;maybe&#x27;])));
+        allow delete: if isMember(groupId) &amp;&amp; (
+          resource.data.createdBy == request.auth.uid ||
+          isAdmin(groupId));
       }
     }
     match /groupInvites/{code} {
@@ -1986,7 +2112,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.18";
+const BNET_VERSION = "2026-12-24.19";
 const BNET_UPDATED = "24/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -2026,6 +2152,10 @@ function bnetIsBrowser(){ return !bnetIsNativeApp(); }
   };
 })();
 let restoreMutedAfterRejoin = false;
+/* Onda 3: status da conta + rolês do grupo + tela na DM */
+let myStatus = "online", myStatusAuto = false, myStatusAt = 0, lastActivityAt = Date.now();
+let pendingDmShare = false;
+let groupEvents = [], unsubGroupEvents = null, groupEventsGid = "", groupEventsError = false;
 let shareWithAudio = true; /* transmitir som junto com a tela (toggle) */
 try{ shareWithAudio = localStorage.getItem("bnet-share-audio") !== "0"; }catch(e){}
 let mediaRetry = new Map(), screenReqAt = new Map(), tilesSig = "";
@@ -2051,7 +2181,7 @@ let cfSpawned = false, cfPos = null, lastNonCallView = "feed"; /* popup da chama
 let myGroups = [], unsubGroups = null, unsubGroupReads = null, groupReads = {};
 let groupsLoaded = false, groupsErrorShown = false, joinGroupDraft = "";
 let currentGroupId = "", groupMessages = [], unsubGroupMsgs = null, groupMsgsLoaded = false, lastGroupMsgRendered = "";
-let editingGroupId = null, groupDraft = { emoji:"🎮", color:COLORS[0], photo:"" };
+let editingGroupId = null, groupDraft = { emoji:"🎮", color:COLORS[0], photo:"", banner:"" };
 let groupMsgImage = "", confirmCb = null, presenceTimer = null, deafened = false;
 /* ================= aparelhos (câmera/mic/saída) + notificações =================
    Câmera/mic/saída são escolha DESTE aparelho e ficam salvas só aqui
@@ -2478,6 +2608,7 @@ async function requestNotifications(){
   renderNotifSettings();
 }
 function notifyUser(title, body, tag, onClick, kind){
+  if(myStatus === "dnd" && (kind === "messages" || kind === "groups")) return; /* não perturbe: sem notificação de mensagem */
   if(!devicePrefs.notif.enabled) return;
   if(kind && devicePrefs.notif[kind] === false) return;
   if(devicePrefs.notif.sound && kind !== "calls") beep(990,.15);
@@ -2496,7 +2627,8 @@ function notifyUser(title, body, tag, onClick, kind){
 function pageInBackground(){ return document.hidden || !document.hasFocus(); }
 
 
-function toast(msg, err){
+function toast(msg, err, kind){
+  if(kind === "message" && myStatus === "dnd") return; /* não perturbe: sem aviso de mensagem na tela */
   const box = $("#toasts");
   /* no máximo 2 avisos por vez: nunca vira um blocão tampando a tela */
   while(box.children.length >= 2) box.firstChild.remove();
@@ -2575,7 +2707,8 @@ function avatarHTML(p, cls, dot){
   if(!p) p = {name:"?", color:COLORS[0], avatar:"⭐"};
   const photo = safeImg(p.photo);
   const inner = photo ? '<img src="'+photo+'" alt="">' : esc(p.avatar || (p.name||"?").slice(0,1).toUpperCase());
-  return '<div class="av '+(cls||"")+'" style="background:'+(/^#[0-9a-fA-F]{6}$/.test(p.color||"") ? p.color : COLORS[0])+'">'+inner+(dot?'<span class="dot"></span>':"")+'</div>';
+  const dotSt = dot === true ? "online" : (typeof dot === "string" && dot ? dot : "");
+  return '<div class="av '+(cls||"")+'" style="background:'+(/^#[0-9a-fA-F]{6}$/.test(p.color||"") ? p.color : COLORS[0])+'">'+inner+(dotSt?'<span class="dot st-'+dotSt+'" title="'+esc(statusLabel(dotSt))+'"></span>':"")+'</div>';
 }
 function showApp(){
   $("#app").style.display = "";
@@ -2733,7 +2866,7 @@ function cleanupGhostPresence(gid, map){
    mesma call. Nao e banimento: a pessoa pode entrar de novo depois. */
 function kickFromVoice(gid, targetUid, targetName, chan){
   const g = myGroups.find(x=>x.id===gid);
-  if(!g || !fbUser || !isGroupAdmin(g) || !targetUid || targetUid === fbUser.uid) return;
+  if(!g || !fbUser || !canModerateGroup(g) || !targetUid || targetUid === fbUser.uid || targetUid === g.ownerUid) return;
   const name = targetName || "essa pessoa";
   askConfirm("Remover " + name + " do canal?",
     name + " sai da call agora e o ícone some do canal (bom pra tirar quem ficou preso/bugado ali). Não é banimento: pode entrar de novo depois.",
@@ -2756,7 +2889,7 @@ function kickFromVoice(gid, targetUid, targetName, chan){
           toast(name + " removido(a) do canal 👢");
         }catch(e2){
           console.warn("Kick presenca", e2);
-          toast("Não consegui remover do canal: as regras novas do Firestore ainda não estão publicadas (o passo a passo está em Ajuda / configurar Firebase).", true);
+          toast("Não consegui remover do canal: as regras novas do Firestore ainda não estão publicadas (mod removendo da call precisa delas — passo a passo em Ajuda / configurar Firebase).", true);
         }
       }
       renderSideChannels();
@@ -2890,7 +3023,8 @@ function renderSideChannels(){
     const inVoice = roomState==="on" && roomKind==="grupo" && roomGroupId===g.id;
     const mutedSelf = !!(localStream && localStream.getAudioTracks()[0] && !localStream.getAudioTracks()[0].enabled);
     box.innerHTML =
-      '<button class="chanhead" type="button" id="chanHead" title="Configurações do grupo"><span class="nm">'+esc(g.name)+
+      '<button class="chanhead'+(g.banner ? " hasbanner" : "")+'" type="button" id="chanHead" title="Configurações do grupo"' +
+        (g.banner ? ' style="background-image:linear-gradient(rgba(20,20,28,.72),rgba(20,20,28,.72)),url(\''+g.banner+'\')"' : "") + '><span class="nm">'+esc(g.name)+
         '<small>'+g.memberUids.length+(g.memberUids.length===1?" membro":" membros")+'</small></span><span class="chev">⌄</span></button>' +
       '<div class="chanlabel">Canais de texto</div>' +
       TEXT_CHANNELS.map(c=>
@@ -2905,8 +3039,8 @@ function renderSideChannels(){
           (here
             ? '<div class="voicemembers">' + [...members.entries()].map(([pid,m])=>{
                 const st = m.self ? myMediaState() : sanitizeMediaState(m.state);
-                const kickBtn = (isGroupAdmin(g) && !m.self && m.uid && m.uid !== g.ownerUid)
-                  ? '<button class="kickbtn" type="button" data-kickuid="'+esc(m.uid)+'" data-kickname="'+esc(m.profile.name)+'" data-kickchan="'+n+'" title="Remover do canal (só dono/admin)" aria-label="Remover '+esc(m.profile.name)+' do canal">👢</button>' : "";
+                const kickBtn = (canModerateGroup(g) && !m.self && m.uid && m.uid !== g.ownerUid)
+                  ? '<button class="kickbtn" type="button" data-kickuid="'+esc(m.uid)+'" data-kickname="'+esc(m.profile.name)+'" data-kickchan="'+n+'" title="Remover do canal (dono/mod)" aria-label="Remover '+esc(m.profile.name)+' do canal">👢</button>' : "";
                 return '<div class="voicemember" data-vmember="'+esc(pid)+'">' + avatarHTML(m.profile) + '<span class="nm">'+esc(m.profile.name)+(m.self?" (você)":"")+'</span>' +
                 (st.screen ? '<span title="Compartilhando a tela">'+IC.screen+'</span>' : "") +
                 (st.cam ? '<span title="Câmera ligada">'+IC.video+'</span>' : "") +
@@ -2914,8 +3048,8 @@ function renderSideChannels(){
               }).join("") + "</div>"
             : (voicePresenceList(g.id, n).length
                 ? '<div class="voicemembers">' + voicePresenceList(g.id, n).map(p=>{
-                    const kickBtn = (isGroupAdmin(g) && fbUser && p.uid !== fbUser.uid && p.uid !== g.ownerUid)
-                      ? '<button class="kickbtn" type="button" data-kickuid="'+esc(p.uid)+'" data-kickname="'+esc(p.profile.name)+'" data-kickchan="'+n+'" title="Remover do canal (só dono/admin)" aria-label="Remover '+esc(p.profile.name)+' do canal">👢</button>' : "";
+                    const kickBtn = (canModerateGroup(g) && fbUser && p.uid !== fbUser.uid && p.uid !== g.ownerUid)
+                      ? '<button class="kickbtn" type="button" data-kickuid="'+esc(p.uid)+'" data-kickname="'+esc(p.profile.name)+'" data-kickchan="'+n+'" title="Remover do canal (dono/mod)" aria-label="Remover '+esc(p.profile.name)+' do canal">👢</button>' : "";
                     return '<div class="voicemember">' + avatarHTML(p.profile) + '<span class="nm">'+esc(p.profile.name)+'</span>' +
                     (p.state.screen ? '<span title="Compartilhando a tela">'+IC.screen+'</span>' : "") +
                     (p.state.cam ? '<span title="Câmera ligada">'+IC.video+'</span>' : "") +
@@ -3045,12 +3179,12 @@ function openEditProfile(){
 $("#editProfile2").onclick = openEditProfile;
 function refreshMe(){
   if(!me) return;
-  $("#meAv").innerHTML = avatarHTML(me);
+  $("#meAv").innerHTML = avatarHTML(me, "", fbUser ? myStatus : "online");
   $("#compAv").innerHTML = avatarHTML(me);
   $("#meName").textContent = me.name;
-  $("#meHandle").textContent = "@" + me.handle;
+  $("#meHandle").textContent = "@" + me.handle + (fbUser ? " · " + statusLabel(myStatus) : "");
   $("#profileCard").innerHTML =
-    '<div style="display:flex;gap:13px;align-items:center">' + avatarHTML(me,"lg",true) +
+    '<div style="display:flex;gap:13px;align-items:center">' + avatarHTML(me,"lg",fbUser ? myStatus : "online") +
     '<div style="min-width:0"><div style="font-weight:800;font-size:17px">'+esc(me.name)+'</div>'+
     '<div class="note">@'+esc(me.handle)+'</div></div></div>' +
     (me.bio ? '<p class="note" style="margin:12px 0 0">'+esc(me.bio)+"</p>" : "");
@@ -3530,7 +3664,7 @@ function leaveRoom(kicked){
   mediaWarmPromise = null;
   setRoomState("off");
   intentionalLeave = false;
-  toast(kicked ? "Você foi removido(a) do canal pelo dono/admin do grupo 👢" : wasDm ? "Ligação encerrada." : "Você saiu do canal de voz.");
+  toast(kicked ? "Você foi removido(a) do canal pelo dono/mod do grupo 👢" : wasDm ? "Ligação encerrada." : "Você saiu do canal de voz.");
   renderAll(); renderGroupDetail();
   if(wasDm && dmUid && fbUser){ currentDmId = dmId; currentDmUid = dmUid; renderDmHead(); subscribeDmMessages(dmId); showView("dm"); }
 }
@@ -3569,12 +3703,18 @@ function kickSenderIsOwner(d){
   const g = myGroups.find(x=>x.id===roomGroupId);
   if(!g || roomKind !== "grupo" || d.gid !== roomGroupId) return false;
   if(voicePresence.gid !== roomGroupId) return false;
-  const owner = voicePresence.map[g.ownerUid];
-  /* dono pode estar em mais de um aparelho: qualquer sessao dele vale */
-  return !!(owner && (owner.entries||[]).some(e=> e.peerId && e.peerId === d._from && Date.now() - e.time < 180000));
+  /* dono ou mod: a prova é a presença (só o próprio uid escreve a sua,
+     e nela vai o peerId) de algum uid com cargo no grupo */
+  const mods = [g.ownerUid].concat(g.mods || []);
+  return mods.some(uidv=>{
+    const pres = voicePresence.map[uidv];
+    return !!(pres && (pres.entries||[]).some(e=> e.peerId && e.peerId === d._from && Date.now() - e.time < 180000));
+  });
 }
 function handleKick(d, fromPeer){
   if(roomKind !== "grupo" || roomState !== "on" || d.gid !== roomGroupId) return;
+  const gk = myGroups.find(x=>x.id===roomGroupId);
+  if(gk && d.targetUid === gk.ownerUid) return; /* dono é supremo: ninguém kicka ele */
   if(!kickSenderIsOwner(d)) return;
   if(isHost){
     /* dono e convidado: eu (anfitriao) tiro o alvo e repasso o aviso */
@@ -4089,6 +4229,7 @@ async function startCall(targetPeerId, video){
   syncVoicePresence(true);
   const targets = targetPeerId ? [targetPeerId] : others().map(([pid])=> pid);
   targets.forEach(pid=> ensureMediaCall(pid, false));
+  if(pendingDmShare && roomKind === "dm"){ pendingDmShare = false; if(!sharingScreen) shareScreen(); }
   toast(roomKind==="dm" ? (members.size>1 ? "Ligação conectada! 📞" : "Chamando " + roomGroupName + "… 📞") : camOn ? "Vídeo ligado no canal! 🎥" : "Você está no canal de voz! 🔊");
   renderCallStatus();
 }
@@ -4863,7 +5004,7 @@ $("#ctlMute").onclick = ()=>{
   updateCallUI(); renderSideChannels();
 };
 $("#ctlCam").onclick = async ()=>{
-  if(!localStream) return;
+  if(!localStream){ if(roomState==="on" && (roomKind==="dm" || roomKind==="grupo")) startCall(null, true); return; }
   const ok = await setCamera(!camOn);
   if(ok) toast(camOn ? "Câmera ligada! A galera já está te vendo. 🎥" : "Câmera desligada.");
 };
@@ -5137,7 +5278,7 @@ async function shareScreen(){
   broadcastMediaState();
   syncVoicePresence(true);
   renderSideChannels();
-  toast(others().length ? "Tela compartilhada! A galera já está vendo. 🖥️" : "Tela pronta pra compartilhar — quando alguém do grupo entrar no canal, já vê sua tela.");
+  toast(others().length ? "Tela compartilhada! A galera já está vendo. 🖥️" : roomKind === "dm" ? "Tela pronta — quando a pessoa atender, já vê sua tela. 🖥️" : "Tela pronta pra compartilhar — quando alguém do grupo entrar no canal, já vê sua tela.");
 }
 function stopScreenShare(silent){
   if(!sharingScreen && !screenStream) return;
@@ -5493,6 +5634,7 @@ async function onFbUser(user){
     const snap = await FB.getDoc(FB.doc(fbDb, "users", user.uid));
     if(snap.exists()){
       const data = snap.data() || {};
+      myStatus = cleanStatus(data.status); myStatusAuto = !!data.statusAuto; myStatusAt = Number(data.statusAt) || 0;
       applyDevicePrefs(data.devicePrefs);
       enterWithProfile(sanitizeProfile(data), false);
       startCloudListeners();
@@ -5582,10 +5724,14 @@ function startCloudListeners(){
   });
   const usersQ = FB.query(FB.collection(fbDb, "users"), FB.limit(60));
   unsubUsers = FB.onSnapshot(usersQ, snap=>{
-    cloudUsers = snap.docs.map(d=> Object.assign({ uid:d.id, lastSeen:Number(d.data().lastSeen)||0, friendCode:cleanStr(d.data().friendCode,20) }, sanitizeProfile(d.data())));
+    cloudUsers = snap.docs.map(d=> Object.assign({ uid:d.id, lastSeen:Number(d.data().lastSeen)||0, friendCode:cleanStr(d.data().friendCode,20),
+      status:cleanStatus(d.data().status), statusAuto:!!d.data().statusAuto, statusAt:Number(d.data().statusAt)||0 }, sanitizeProfile(d.data())));
     const selfDoc = cloudUsers.find(u=>u.uid===fbUser.uid);
+    if(selfDoc && selfDoc.statusAt > myStatusAt){ myStatus = selfDoc.status; myStatusAuto = selfDoc.statusAuto; myStatusAt = selfDoc.statusAt; refreshMe(); renderStatusSettings(); }
     if(selfDoc && selfDoc.friendCode && !myFriendCode){ myFriendCode = selfDoc.friendCode; refreshSettingsExtra(); }
     renderCloudFriends(); refreshPresenceUI(); renderFriends();
+    const stSig = cloudUsers.map(u=>u.uid+":"+statusOfUid(u.uid)).sort().join(",");
+    if(stSig !== window.__bnetStatusSig){ window.__bnetStatusSig = stSig; renderSideChannels(); if(currentDmUid) renderDmHead(); }
   }, e=>{ console.warn("Usuários Firestore", e); });
   startGroupListeners();
   startFriendsDmListeners();
@@ -5632,9 +5778,9 @@ function renderCloudFriends(){
   }
   const sorted = cloudUsers.slice().sort((a,b)=> a.name.localeCompare(b.name));
   box.innerHTML = sorted.map(u=>
-    '<div class="friend">' + avatarHTML(u) +
+    '<div class="friend">' + avatarHTML(u, "", statusOfUid(u.uid)) +
     '<div class="info"><div class="nm">' + esc(u.name) + (fbUser && u.uid===fbUser.uid ? ' <span class="note">(você)</span>' : "") + '</div>' +
-    '<div class="st">@' + esc(u.handle) + (u.bio ? " · " + esc(u.bio) : "") + '</div></div>' +
+    '<div class="st"><span class="stlabel-' + statusOfUid(u.uid) + '">● ' + statusLabel(statusOfUid(u.uid)) + '</span> · @' + esc(u.handle) + (u.bio ? " · " + esc(u.bio) : "") + '</div></div>' +
     (fbUser && u.uid!==fbUser.uid
       ? '<div class="acts">' + (isFriend(u.uid)
           ? '<button class="iconbtn" type="button" data-cloudm="'+esc(u.uid)+'" aria-label="Conversar com '+esc(u.name)+'" title="Conversa privada">'+IC.chat+'</button>'
@@ -5826,7 +5972,7 @@ async function ensureFriendCode(existing){
 function refreshSettingsExtra(){
   const el = $("#myFriendCode");
   if(el) el.textContent = fbUser ? (myFriendCode || "gerando… (se não aparecer, publica as regras novas)") : "precisa de conta";
-  renderNotifSettings();
+  renderNotifSettings(); renderStatusSettings();
 }
 async function copyFriendCode(){
   if(!myFriendCode){ toast("Seu código de amigo ainda não gerou. Confere se as regras novas do Firestore foram publicadas.", true); return; }
@@ -5862,7 +6008,7 @@ function startFriendsDmListeners(){
           const viewing = currentView==="dm" && currentDmId===dm.id && !pageInBackground();
           if(!viewing){
             if(pageInBackground()) notifyUser("💬 " + other.name + " na BNET", lm.text || "📷 Foto", "dm-"+dm.id, ()=> openDmById(dm.id), "messages");
-            else if(!(currentView==="dm" && currentDmId===dm.id)) toast("💬 " + other.name + ": " + (lm.text || "📷 Foto"));
+            else if(!(currentView==="dm" && currentDmId===dm.id)) toast("💬 " + other.name + ": " + (lm.text || "📷 Foto"), false, "message");
           }
         }
       }else if(lm) seenDmLast[dm.id] = lm.id;
@@ -5979,12 +6125,12 @@ async function removeFriend(otherUid){
 }
 function friendRowHTML(uidv, dm){
   const p = profileForUid(uidv, dm);
-  const online = isOnlineUid(uidv);
+  const st = statusOfUid(uidv);
   const lm = dm && dm.lastMessage;
   const unread = dm && dmUnread(dm);
-  return '<div class="friend">' + avatarHTML(p, "", online) +
+  return '<div class="friend">' + avatarHTML(p, "", st) +
     '<div class="info"><div class="nm">' + esc(p.name) + (unread ? ' <span class="unread">nova</span>' : "") + '</div>' +
-    '<div class="st">' + (lm ? esc((lm.authorUid===fbUser.uid ? "Você: " : "") + (lm.text || "📷 Foto")) : ((online ? '<span class="on">● online</span>' : "○ offline") + (p.handle ? " · @" + esc(p.handle) : ""))) + '</div></div>' +
+    '<div class="st">' + (lm ? esc((lm.authorUid===fbUser.uid ? "Você: " : "") + (lm.text || "📷 Foto")) : ('<span class="stlabel-' + st + '">● ' + statusLabel(st) + '</span>' + (p.handle ? " · @" + esc(p.handle) : ""))) + '</div></div>' +
     '<div class="acts">' +
     '<button class="iconbtn" type="button" data-dmopen="'+esc(uidv)+'" aria-label="Conversar com '+esc(p.name)+'" title="Conversar">'+IC.chat+'</button>' +
     '<button class="iconbtn" type="button" data-dmcall="'+esc(uidv)+'" aria-label="Ligar pra '+esc(p.name)+'" title="Ligar (voz)">'+IC.call+'</button>' +
@@ -6040,7 +6186,7 @@ function sideDmListHTML(){
   const rows = dms.slice(0,5).map(dm=>{
     const uidv = dmOtherUid(dm); if(!uidv) return "";
     const p = profileForUid(uidv, dm);
-    return '<button class="friend dmrow" type="button" data-sidedm="'+esc(uidv)+'">' + avatarHTML(p,"sm",isOnlineUid(uidv)) +
+    return '<button class="friend dmrow" type="button" data-sidedm="'+esc(uidv)+'">' + avatarHTML(p,"sm",statusOfUid(uidv)) +
       '<span class="info"><span class="nm" style="display:block">'+esc(p.name)+'</span>' +
       '<span class="st" style="display:block">'+esc(dm.lastMessage ? (dm.lastMessage.text || "📷 Foto") : "@"+(p.handle||""))+'</span></span>' +
       (dmUnread(dm) ? '<span class="unread">nova</span>' : "") + '</button>';
@@ -6081,9 +6227,10 @@ function renderDmHead(){
   if(!currentDmUid) return;
   const dm = dms.find(d=>d.id===currentDmId);
   const p = profileForUid(currentDmUid, dm);
-  $("#dmHeadAv").innerHTML = avatarHTML(p, "sm", isOnlineUid(currentDmUid));
+  const dst = statusOfUid(currentDmUid);
+  $("#dmHeadAv").innerHTML = avatarHTML(p, "sm", dst);
   $("#dmTitle").textContent = p.name;
-  $("#dmDesc").textContent = (isOnlineUid(currentDmUid) ? "● online" : "○ offline") + (p.handle ? " · @" + p.handle : "") + " · conversa privada";
+  $("#dmDesc").textContent = "● " + statusLabel(dst) + (p.handle ? " · @" + p.handle : "") + " · conversa privada";
   $("#dmChatInput").placeholder = "Mensagem pra " + p.name + "…";
 }
 function closeDmMessages(){ if(unsubDmMsgs){ try{unsubDmMsgs();}catch(e){} unsubDmMsgs=null; } }
@@ -6347,6 +6494,11 @@ $("#dmCallVoice").innerHTML = IC.call;
 $("#dmCallVideo").innerHTML = IC.video;
 $("#dmCallVoice").onclick = ()=> startDmCall(currentDmUid, false);
 $("#dmCallVideo").onclick = ()=> startDmCall(currentDmUid, true);
+$("#dmCallScreen").onclick = ()=>{
+  if(roomState==="on" && roomKind==="dm"){ showView("call"); if(!sharingScreen) shareScreen(); return; }
+  pendingDmShare = true;
+  startDmCall(currentDmUid, false);
+};
 $("#dmSendBtn").innerHTML = IC.send;
 $("#dmEmojiBar").innerHTML = EMOJIS.map(e=>'<button type="button" data-dmemoji="'+e+'" aria-label="Enviar '+e+'">'+e+"</button>").join("");
 document.querySelectorAll("[data-dmemoji]").forEach(b=> b.onclick = ()=> sendDmMessage(b.dataset.dmemoji));
@@ -6842,7 +6994,14 @@ const GROUP_EMOJIS = ["🎮","🔥","🚀","⚽","🎧","🍕","🦖","🤖","�
 const INVITE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
 function currentGroup(){ return myGroups.find(g=>g.id===currentGroupId) || null; }
-function isGroupAdmin(g){ return !!(g && fbUser && g.ownerUid===fbUser.uid); }
+function isGroupAdmin(g){ return !!(g && fbUser && g.ownerUid===fbUser.uid); } /* dono, supremo */
+function isGroupMod(g, uidv){ return !!(g && (g.mods || []).includes(uidv || (fbUser && fbUser.uid))); }
+function canModerateGroup(g){ return isGroupAdmin(g) || isGroupMod(g); } /* dono ou mod */
+function groupRoleBadge(g, uidv){
+  if(g && uidv === g.ownerUid) return ' <span class="rolebadge">👑 dono</span>';
+  if(isGroupMod(g, uidv)) return ' <span class="rolebadge mod">🛡️ mod</span>';
+  return "";
+}
 function sanitizeGroup(id, d){
   d = (d && typeof d==="object") ? d : {};
   const lm = (d.lastMessage && typeof d.lastMessage==="object") ? d.lastMessage : null;
@@ -6852,8 +7011,10 @@ function sanitizeGroup(id, d){
     emoji: cleanStr(d.emoji, 4) || "👥",
     color: /^#[0-9a-fA-F]{6}$/.test(d.color||"") ? d.color : COLORS[0],
     photo: safeImg(d.photo),
+    banner: safeImg(d.banner),
     description: cleanStr(d.description, 160),
     ownerUid: cleanStr(d.ownerUid, 64),
+    mods: Array.isArray(d.mods) ? d.mods.map(u=>cleanStr(u,64)).filter(Boolean).slice(0,100) : [],
     memberUids: Array.isArray(d.memberUids) ? d.memberUids.map(u=>cleanStr(u,64)).filter(Boolean).slice(0,100) : [],
     inviteCode: cleanStr(d.inviteCode, 12).toUpperCase(),
     createdAt: Number(d.createdAt) || 0,
@@ -6953,10 +7114,11 @@ function renderGroups(){
         const preview = lm
           ? esc((lm.authorUid===fbUser.uid ? "Você" : (lm.authorName||"Amigo")) + ": " + (lm.text || "📷 Foto"))
           : esc(g.description || "Nenhuma mensagem ainda — manda a primeira!");
-        return '<button class="grouprow" type="button" data-opengroup="'+esc(g.id)+'">' +
+        return '<button class="grouprow'+(g.banner ? " hasbanner" : "")+'" type="button" data-opengroup="'+esc(g.id)+'"' +
+          (g.banner ? ' style="background-image:linear-gradient(rgba(20,20,28,.82),rgba(20,20,28,.82)),url(\''+g.banner+'\')"' : "") + '>' +
           groupAvatarHTML(g) +
           '<span class="ginfo"><span class="gname">'+esc(g.name) +
-          (isGroupAdmin(g) ? '<span class="rolebadge">👑 admin</span>' : "") +
+          groupRoleBadge(g, fbUser && fbUser.uid) +
           (groupUnread(g) ? '<span class="newbadge">nova mensagem</span>' : "") + "</span>" +
           '<span class="glast" style="display:block">'+preview+"</span>" +
           '<span class="glast" style="display:block">'+g.memberUids.length+(g.memberUids.length===1?" membro":" membros")+"</span></span>" +
@@ -7064,6 +7226,7 @@ function stopGroupListeners(){
 }
 function clearGroupsState(){
   stopGroupListeners();
+  closeGroupEvents();
   closeGroupMessages();
   closeVoicePresence();
   myGroups = []; groupReads = {}; currentGroupId = ""; sideCtx = ""; groupsLoaded = false;
@@ -7097,10 +7260,11 @@ function buildGroupPickers(){
 }
 function openGroupForm(g){
   if(!requireGroupAccount(g ? "pra editar o grupo" : "pra criar um grupo")) return;
+  if(g && !canModerateGroup(g)){ toast("Só o dono ou um mod pode editar foto, banner e descrição do grupo.", true); return; }
   editingGroupId = g ? g.id : null;
   groupDraft = g
-    ? { emoji:g.emoji, color:g.color, photo:g.photo || "" }
-    : { emoji:GROUP_EMOJIS[0], color:COLORS[0], photo:"" };
+    ? { emoji:g.emoji, color:g.color, photo:g.photo || "", banner:g.banner || "" }
+    : { emoji:GROUP_EMOJIS[0], color:COLORS[0], photo:"", banner:"" };
   $("#groupFormTitle").textContent = g ? "Editar grupo" : "Criar grupo";
   $("#groupFormSub").textContent = g
     ? "Muda nome, emoji/foto, cor e descrição. O código de convite continua o mesmo."
@@ -7108,6 +7272,11 @@ function openGroupForm(g){
   $("#gfName").value = g ? g.name : "";
   $("#gfDesc").value = g ? (g.description || "") : "";
   $("#gfPhotoNote").textContent = groupDraft.photo ? "Foto atual ✓" : "";
+  $("#gfPhotoRemove").style.display = groupDraft.photo ? "" : "none";
+  $("#gfBannerNote").textContent = groupDraft.banner ? "Banner atual ✓" : "";
+  $("#gfBannerRemove").style.display = groupDraft.banner ? "" : "none";
+  const bp = $("#gfBannerPreview");
+  if(groupDraft.banner){ bp.src = groupDraft.banner; bp.style.display = "block"; } else bp.style.display = "none";
   $("#gfSave").textContent = g ? "Salvar alterações" : "Criar grupo";
   buildGroupPickers();
   $("#groupFormOv").classList.add("on");
@@ -7116,8 +7285,28 @@ function openGroupForm(g){
 $("#gfCancel").onclick = ()=> $("#groupFormOv").classList.remove("on");
 $("#gfPhotoBtn").onclick = ()=> $("#gfPhoto").click();
 $("#gfPhoto").onchange = e=>{
-  const f = e.target.files[0]; if(!f) return;
-  resizeImage(f, 256, data=>{ groupDraft.photo = data; $("#gfPhotoNote").textContent = "Foto escolhida ✓"; buildGroupPickers(); });
+  const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+  resizeImageCapped(f, 256, 256, 180000, data=>{
+    groupDraft.photo = data; $("#gfPhotoNote").textContent = "Foto escolhida ✓";
+    $("#gfPhotoRemove").style.display = ""; buildGroupPickers();
+  });
+};
+$("#gfPhotoRemove").onclick = ()=>{
+  groupDraft.photo = ""; $("#gfPhotoNote").textContent = "Sem foto (volta o emoji)";
+  $("#gfPhotoRemove").style.display = "none"; buildGroupPickers();
+};
+$("#gfBannerBtn").onclick = ()=> $("#gfBanner").click();
+$("#gfBanner").onchange = e=>{
+  const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+  resizeImageCapped(f, 960, 320, 350000, data=>{
+    groupDraft.banner = data; $("#gfBannerNote").textContent = "Banner escolhido ✓";
+    $("#gfBannerRemove").style.display = "";
+    const bp = $("#gfBannerPreview"); bp.src = data; bp.style.display = "block";
+  });
+};
+$("#gfBannerRemove").onclick = ()=>{
+  groupDraft.banner = ""; $("#gfBannerNote").textContent = "Sem banner (volta o padrão)";
+  $("#gfBannerRemove").style.display = "none"; $("#gfBannerPreview").style.display = "none";
 };
 function makeInviteCode(){
   let code = "";
@@ -7143,7 +7332,7 @@ $("#gfSave").onclick = async ()=>{
     if(editingGroupId){
       await FB.updateDoc(FB.doc(fbDb, "groups", editingGroupId), {
         name, description, emoji:groupDraft.emoji, color:groupDraft.color,
-        photo:groupDraft.photo, updatedAt:Date.now()
+        photo:groupDraft.photo, banner:groupDraft.banner, updatedAt:Date.now()
       });
       $("#groupFormOv").classList.remove("on");
       toast("Grupo atualizado!");
@@ -7151,7 +7340,7 @@ $("#gfSave").onclick = async ()=>{
       const inviteCode = await freshInviteCode();
       const ref = await FB.addDoc(FB.collection(fbDb, "groups"), {
         name, description, emoji:groupDraft.emoji, color:groupDraft.color,
-        photo:groupDraft.photo, ownerUid:fbUser.uid, memberUids:[fbUser.uid],
+        photo:groupDraft.photo, banner:groupDraft.banner, ownerUid:fbUser.uid, mods:[], memberUids:[fbUser.uid],
         inviteCode, createdAt:Date.now(), updatedAt:Date.now(), lastMessage:null
       });
       try{
@@ -7173,7 +7362,8 @@ $("#gfSave").onclick = async ()=>{
       }, 350);
     }
   }catch(e){
-    toast((editingGroupId ? "Não consegui salvar o grupo: " : "Não consegui criar o grupo: ") + firestoreErrorMsg(e), true);
+    toast((editingGroupId ? "Não consegui salvar o grupo: " : "Não consegui criar o grupo: ") + firestoreErrorMsg(e) +
+      (editingGroupId ? " Se você é mod, editar foto/banner precisa das regras novas do Firestore publicadas." : ""), true);
   }finally{
     btn.disabled = false;
     btn.textContent = editingGroupId ? "Salvar alterações" : "Criar grupo";
@@ -7244,7 +7434,7 @@ function openGroup(id, channel){
   renderGroupMessages();
   showView("grupo");
   subscribeVoicePresence(id);
-  if(switching){ subscribeGroupMessages(id); }
+  if(switching){ subscribeGroupMessages(id); subscribeGroupEvents(id); }
   const g = currentGroup();
   if(g) markGroupRead(g);
 }
@@ -7304,16 +7494,19 @@ function renderGroupDetail(){
   if(!g){
     info.innerHTML = '<div class="empty"><span class="big">👥</span><h3>Grupo não encontrado</h3>Ele pode ter sido apagado, ou você não faz mais parte dele.<br><button class="btn small" type="button" id="groupGoneBack" style="margin-top:12px">Voltar pros meus grupos</button></div>';
     membersCard.innerHTML = "";
+    const evCard = $("#groupEventsCard"); if(evCard) evCard.innerHTML = "";
     updateGroupChannelUI();
     const b = $("#groupGoneBack"); if(b) b.onclick = ()=> showView("grupos");
     return;
   }
   const admin = isGroupAdmin(g);
+  const moderator = canModerateGroup(g);
   updateGroupChannelUI();
   info.innerHTML =
+    (g.banner ? '<div class="groupbanner" style="background-image:url(\'' + g.banner + '\')" role="img" aria-label="Banner do grupo ' + esc(g.name) + '"></div>' : "") +
     '<div style="display:flex;gap:15px;align-items:center;flex-wrap:wrap">' + groupAvatarHTML(g,"lg") +
     '<div style="flex:1;min-width:180px"><h2 style="margin:0;font-size:23px">' + esc(g.name) +
-    (admin ? ' <span class="rolebadge">👑 você é o admin</span>' : "") + "</h2>" +
+    groupRoleBadge(g, fbUser && fbUser.uid) + "</h2>" +
     (g.description ? '<p class="note" style="margin:5px 0 0">' + esc(g.description) + "</p>" : "") +
     '<p class="note" style="margin:5px 0 0">' + g.memberUids.length + (g.memberUids.length===1?" membro":" membros") +
     " · " + g.memberUids.filter(isOnlineUid).length + " online agora</p></div></div>" +
@@ -7324,8 +7517,8 @@ function renderGroupDetail(){
     (admin ? '<button class="btn ghost small" type="button" id="regenInviteBtn">Novo código</button>' : "") +
     "</div>" +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">' +
-    (admin ? '<button class="btn ghost small" type="button" id="editGroupBtn">✏️ Editar grupo</button>' +
-             '<button class="btn ghost small" type="button" id="addMemberBtn">➕ Adicionar membro</button>' : "") +
+    (moderator ? '<button class="btn ghost small" type="button" id="editGroupBtn">✏️ Editar grupo (foto/banner)</button>' : "") +
+    (admin ? '<button class="btn ghost small" type="button" id="addMemberBtn">➕ Adicionar membro</button>' : "") +
     "</div>" +
     '<div class="danger-zone">' +
     (admin
@@ -7345,6 +7538,7 @@ function renderGroupDetail(){
     "Você para de ver as mensagens do grupo. Pra voltar, precisa do código de convite de novo.",
     "Sair do grupo", ()=> leaveGroup(g));
   renderGroupMembers(g);
+  renderGroupEvents(g);
 }
 function groupMemberProfile(uidv){
   const u = cloudUsers.find(x=>x.uid===uidv);
@@ -7359,20 +7553,27 @@ function renderGroupMembers(g){
   const sorted = g.memberUids.slice().sort((a,b)=>{
     if(a===g.ownerUid) return -1;
     if(b===g.ownerUid) return 1;
+    const ma = isGroupMod(g,a) ? 1 : 0, mb = isGroupMod(g,b) ? 1 : 0;
+    if(ma !== mb) return mb - ma;
     return (isOnlineUid(b)?1:0) - (isOnlineUid(a)?1:0) ||
       groupMemberProfile(a).name.localeCompare(groupMemberProfile(b).name);
   });
   const rowHTML = uidv=>{
       const p = groupMemberProfile(uidv);
-      const online = isOnlineUid(uidv);
+      const st = statusOfUid(uidv);
       const self = fbUser && uidv===fbUser.uid;
-      return '<div class="friend'+(online?"":" offline")+'">' + avatarHTML(p, "", online) +
+      return '<div class="friend'+(st==="offline"?" offline":"")+'">' + avatarHTML(p, "", st) +
         '<div class="info"><div class="nm">' + esc(p.name) + (self ? ' <span class="note">(você)</span>' : "") +
-        (uidv===g.ownerUid ? ' <span class="rolebadge">👑 admin</span>' : "") + "</div>" +
-        '<div class="st">' + (online ? '<span class="on">● online</span>' : "○ offline") +
+        groupRoleBadge(g, uidv) + "</div>" +
+        '<div class="st"><span class="stlabel-' + st + '">● ' + statusLabel(st) + '</span>' +
         (p.handle ? " · @" + esc(p.handle) : "") + "</div></div>" +
         '<div class="memberacts">' +
         (!self ? '<button class="iconbtn" type="button" data-memberdm="'+esc(uidv)+'" aria-label="Conversa privada com '+esc(p.name)+'" title="Conversa privada">'+IC.chat+'</button>' : "") +
+        (admin && !self && uidv!==g.ownerUid
+          ? (isGroupMod(g, uidv)
+              ? '<button class="btn ghost small" type="button" data-demotemod="'+esc(uidv)+'">Tirar mod</button>'
+              : '<button class="btn ghost small" type="button" data-promotemod="'+esc(uidv)+'">🛡️ Virar mod</button>')
+          : "") +
         (admin && !self && uidv!==g.ownerUid
           ? '<button class="btn ghost small" type="button" data-removemember="'+esc(uidv)+'">Remover</button>'
           : "") + '</div>' +
@@ -7387,6 +7588,8 @@ function renderGroupMembers(g){
     if(isFriend(b.dataset.memberdm)) openDm(b.dataset.memberdm);
     else addFriendUid(b.dataset.memberdm, true);
   });
+  card.querySelectorAll("[data-promotemod]").forEach(b=> b.onclick = ()=> toggleGroupMod(g, b.dataset.promotemod, true));
+  card.querySelectorAll("[data-demotemod]").forEach(b=> b.onclick = ()=> toggleGroupMod(g, b.dataset.demotemod, false));
   card.querySelectorAll("[data-removemember]").forEach(b=> b.onclick = ()=>{
     const uidv = b.dataset.removemember;
     const p = groupMemberProfile(uidv);
@@ -7477,7 +7680,7 @@ function renderGroupMessages(){
       "Este é o canal de " + esc(chan ? chan.desc : "conversa") + ". Manda a primeira mensagem — ela fica salva aqui pra todo mundo do grupo ver quando entrar.</div>";
     return;
   }
-  const admin = isGroupAdmin(g);
+  const admin = canModerateGroup(g); /* dono ou mod apaga mensagem dos outros */
   box.innerHTML = chanMsgs.map((m,i)=>{
     const mine = fbUser && m.authorUid===fbUser.uid;
     const reacts = Object.entries(m.reactions||{}).filter(([,v])=>v.length)
@@ -7540,7 +7743,7 @@ async function deleteGroupMessage(id){
     }
     toast("Mensagem apagada.");
   }catch(e){
-    toast("Não consegui apagar a mensagem: " + firestoreErrorMsg(e), true);
+    toast("Não consegui apagar a mensagem: " + firestoreErrorMsg(e) + " Se você é mod, apagar mensagem dos outros precisa das regras novas do Firestore publicadas.", true);
   }
 }
 
@@ -7557,7 +7760,7 @@ function renderAddMemberList(g){
     .sort((a,b)=> a.name.localeCompare(b.name));
   box.innerHTML = candidates.length
     ? candidates.map(u=>
-        '<div class="friend">' + avatarHTML(u, "", isOnlineUid(u.uid)) +
+        '<div class="friend">' + avatarHTML(u, "", statusOfUid(u.uid)) +
         '<div class="info"><div class="nm">' + esc(u.name) + '</div><div class="st">@' + esc(u.handle) + "</div></div>" +
         '<button class="btn small" type="button" data-addmember="'+esc(u.uid)+'">Adicionar</button></div>'
       ).join("")
@@ -7600,9 +7803,15 @@ async function addMemberUid(g, uidv){
 }
 async function removeMember(g, uidv){
   try{
-    await FB.updateDoc(FB.doc(fbDb, "groups", g.id), {
-      memberUids: FB.arrayRemove(uidv), updatedAt: Date.now()
-    });
+    try{
+      await FB.updateDoc(FB.doc(fbDb, "groups", g.id), {
+        memberUids: FB.arrayRemove(uidv), mods: FB.arrayRemove(uidv), updatedAt: Date.now()
+      });
+    }catch(e){ /* regras antigas não conhecem mods: remove só o membro */
+      await FB.updateDoc(FB.doc(fbDb, "groups", g.id), {
+        memberUids: FB.arrayRemove(uidv), updatedAt: Date.now()
+      });
+    }
     toast(groupMemberProfile(uidv).name + " foi removido(a) do grupo.");
   }catch(e){
     toast("Não consegui remover: " + firestoreErrorMsg(e), true);
@@ -7610,9 +7819,15 @@ async function removeMember(g, uidv){
 }
 async function leaveGroup(g){
   try{
-    await FB.updateDoc(FB.doc(fbDb, "groups", g.id), {
-      memberUids: FB.arrayRemove(fbUser.uid), updatedAt: Date.now()
-    });
+    try{
+      await FB.updateDoc(FB.doc(fbDb, "groups", g.id), {
+        memberUids: FB.arrayRemove(fbUser.uid), mods: FB.arrayRemove(fbUser.uid), updatedAt: Date.now()
+      });
+    }catch(e){ /* regras antigas: sai sem tocar em mods */
+      await FB.updateDoc(FB.doc(fbDb, "groups", g.id), {
+        memberUids: FB.arrayRemove(fbUser.uid), updatedAt: Date.now()
+      });
+    }
     if(roomKind==="grupo" && roomGroupId===g.id) leaveRoom();
     closeGroupMessages(); currentGroupId = "";
     closeGroupSettings(); $("#groupAddOv").classList.remove("on");
@@ -10127,6 +10342,266 @@ function onda1SetupChatSearch(inputId, boxId, countId, clearId){
 }
 onda1SetupChatSearch("groupSearchInput", "groupMsgs", "groupSearchCount", "groupSearchClear");
 onda1SetupChatSearch("dmSearchInput", "dmMsgs", "dmSearchCount", "dmSearchClear");
+
+
+/* ================= Onda 3: status, mods, foto/banner, rolês =================
+   Status mora em users/{uid}.status (online|away|dnd) + statusAuto +
+   statusAt; o heartbeat que já existia (lastSeen a cada 45s) diz se a
+   conta está viva — status sem heartbeat fresco vira offline na tela.
+   Mods moram em groups/{id}.mods (só o dono altera; regras novas).
+   Banner em groups/{id}.banner (base64 comprimido com teto).
+   Rolês em groups/{id}/events (regras novas; sem elas, aviso claro). */
+
+function cleanStatus(v){ return (v === "away" || v === "dnd") ? v : "online"; }
+function statusLabel(st){
+  return st === "away" ? "ausente" : st === "dnd" ? "não perturbe" : st === "offline" ? "offline" : "online";
+}
+function statusOfUid(uidv){
+  if(!uidv) return "offline";
+  if(fbUser && uidv === fbUser.uid) return myStatus;
+  const u = cloudUsers.find(x=>x.uid===uidv);
+  if(!u || !u.lastSeen || Date.now() - u.lastSeen >= 150000) return "offline";
+  return cleanStatus(u.status);
+}
+function renderStatusSettings(){
+  const box = $("#statusPick");
+  if(!box) return;
+  const opts = [["online","#23a55a","🟢 Online"],["away","#f0b232","🟡 Ausente"],["dnd","#f23f43","🔴 Não perturbe"]];
+  box.innerHTML = opts.map(([v,c,label])=>
+    '<button type="button" class="tglbtn'+(myStatus===v ? " on" : "")+'" data-statuspick="'+v+'" aria-pressed="'+(myStatus===v)+'">' +
+    '<span class="sdot" style="background:'+c+'"></span>'+label+(myStatus===v && myStatusAuto ? " (automático)" : "")+"</button>").join("");
+  box.querySelectorAll("[data-statuspick]").forEach(b=> b.onclick = ()=> setMyStatus(b.dataset.statuspick, false));
+}
+async function setMyStatus(st, auto){
+  st = cleanStatus(st);
+  if(myStatus === st && myStatusAuto === !!auto) { renderStatusSettings(); return; }
+  myStatus = st; myStatusAuto = !!auto; myStatusAt = Date.now();
+  refreshMe(); renderStatusSettings(); renderFriends(); renderSideChannels();
+  if(currentGroupId && currentGroup()) renderGroupMembers(currentGroup());
+  if(!fbUser || !FB || !fbDb) return;
+  try{
+    await FB.setDoc(FB.doc(fbDb, "users", fbUser.uid),
+      { status:st, statusAuto:!!auto, statusAt:myStatusAt, lastSeen:Date.now() }, { merge:true });
+    if(!auto) toast("Status: " + statusLabel(st) + (st === "dnd" ? " — notificações e avisos de mensagem silenciados 🔴" : ""));
+  }catch(e){
+    console.warn("Status Firestore", e);
+    if(!auto) toast("Status trocado aqui, mas não salvou na conta: " + firestoreErrorMsg(e), true);
+  }
+}
+/* ausente automático: 5 min sem mexer (fora de chamada) vira ausente;
+   mexer de novo volta pra online. Escolha manual nunca é desfeita. */
+["pointerdown","keydown","touchstart","wheel"].forEach(ev=>
+  document.addEventListener(ev, ()=>{
+    lastActivityAt = Date.now();
+    if(fbUser && myStatus === "away" && myStatusAuto) setMyStatus("online", false);
+  }, { passive:true }));
+setInterval(()=>{
+  if(!fbUser || myStatus !== "online") return;
+  if(roomState === "on" || roomState === "wait") return; /* em chamada não fica ausente */
+  if(Date.now() - lastActivityAt > 5*60*1000) setMyStatus("away", true);
+}, 30000);
+
+/* ---------- cargos: dono promove/rebaixa mod ---------- */
+async function toggleGroupMod(g, uidv, promote){
+  if(!isGroupAdmin(g)){ toast("Só o dono do grupo promove ou rebaixa mod.", true); return; }
+  const p = groupMemberProfile(uidv);
+  try{
+    await FB.updateDoc(FB.doc(fbDb, "groups", g.id), {
+      mods: promote ? FB.arrayUnion(uidv) : FB.arrayRemove(uidv), updatedAt: Date.now()
+    });
+    toast(promote
+      ? p.name + " agora é mod 🛡️ Pode tirar da call, apagar mensagem dos outros, fixar e editar foto/banner."
+      : p.name + " não é mais mod.");
+  }catch(e){
+    toast("Não consegui " + (promote ? "promover" : "rebaixar") + ": " + firestoreErrorMsg(e) +
+      " Cargo de mod precisa das regras novas do Firestore publicadas (Ajuda / configurar Firebase).", true);
+  }
+}
+
+/* ---------- imagem com teto (foto/banner do grupo) ---------- */
+function resizeImageCapped(file, maxW, maxH, maxChars, cb){
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = ()=>{
+    URL.revokeObjectURL(url);
+    /* recorta o centro na proporção alvo (banner largo / foto quadrada) */
+    const target = maxW / maxH;
+    let sw = img.width, sh = img.height;
+    if(sw / sh > target) sw = Math.round(sh * target); else sh = Math.round(sw / target);
+    const sx = Math.round((img.width - sw) / 2), sy = Math.round((img.height - sh) / 2);
+    let w = Math.min(maxW, sw), h = Math.round(w / target);
+    for(let tries = 0; tries < 8; tries++){
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, w); c.height = Math.max(1, h);
+      c.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      for(const q of [.82, .7, .58, .46]){
+        const data = c.toDataURL("image/jpeg", q);
+        if(data.length <= maxChars){ cb(data); return; }
+      }
+      w = Math.round(w * .75); h = Math.round(h * .75);
+    }
+    toast("Essa imagem ficou grande demais mesmo comprimindo. Tenta uma foto menor.", true);
+  };
+  img.onerror = ()=>{ URL.revokeObjectURL(url); toast("Não consegui ler essa imagem. Tenta outra foto.", true); };
+  img.src = url;
+}
+
+/* ---------- rolês do grupo (agendar + confirmar) ---------- */
+function sanitizeGroupEvent(id, d){
+  if(!d || typeof d !== "object") return null;
+  const rsvps = {};
+  if(d.rsvps && typeof d.rsvps === "object")
+    Object.entries(d.rsvps).slice(0,100).forEach(([u,v])=>{
+      if(v === "yes" || v === "no" || v === "maybe") rsvps[cleanStr(u,64)] = v;
+    });
+  return {
+    id: cleanStr(id,64), title: cleanStr(d.title,80) || "Rolê",
+    startsAt: Number(d.startsAt) || 0, place: cleanStr(d.place,80),
+    createdBy: cleanStr(d.createdBy,64), createdByName: cleanStr(d.createdByName,28),
+    createdAt: Number(d.createdAt) || 0, cancelled: !!d.cancelled, rsvps
+  };
+}
+function closeGroupEvents(){
+  if(unsubGroupEvents){ try{ unsubGroupEvents(); }catch(e){} unsubGroupEvents = null; }
+  groupEvents = []; groupEventsGid = ""; groupEventsError = false;
+}
+function subscribeGroupEvents(gid){
+  closeGroupEvents();
+  if(!gid || !fbUser || !FB || !fbDb) return;
+  groupEventsGid = gid;
+  const q = FB.query(FB.collection(fbDb, "groups", gid, "events"), FB.orderBy("startsAt", "asc"), FB.limit(60));
+  unsubGroupEvents = FB.onSnapshot(q, snap=>{
+    if(groupEventsGid !== gid) return;
+    groupEvents = snap.docs.map(d=> sanitizeGroupEvent(d.id, d.data())).filter(Boolean);
+    groupEventsError = false;
+    const g = currentGroup();
+    if(g && g.id === gid) renderGroupEvents(g);
+  }, e=>{
+    console.warn("Rolês do grupo (regras novas?)", e);
+    if(groupEventsGid !== gid) return;
+    groupEventsError = true;
+    const g = currentGroup();
+    if(g && g.id === gid) renderGroupEvents(g);
+  });
+}
+function eventWhenStr(ts){
+  const d = new Date(ts);
+  return d.toLocaleDateString("pt-BR", { weekday:"short", day:"2-digit", month:"2-digit" }) +
+    " às " + d.toLocaleTimeString("pt-BR", { hour:"2-digit", minute:"2-digit" });
+}
+function renderGroupEvents(g){
+  const card = $("#groupEventsCard");
+  if(!card || !g) return;
+  if(groupEventsGid !== g.id && fbUser) subscribeGroupEvents(g.id);
+  const now = Date.now();
+  const upcoming = groupEvents.filter(ev=> ev.startsAt > now - 3*3600*1000);
+  const list = upcoming.length ? upcoming.map(ev=>{
+    const counts = { yes:0, no:0, maybe:0 };
+    const names = { yes:[], no:[], maybe:[] };
+    Object.entries(ev.rsvps).forEach(([u,v])=>{
+      counts[v]++; names[v].push(groupMemberProfile(u).name);
+    });
+    const mine = fbUser ? ev.rsvps[fbUser.uid] : "";
+    const canCancel = !ev.cancelled && fbUser && (ev.createdBy === fbUser.uid || isGroupAdmin(g));
+    const rsvpBtn = (v,label)=> '<button type="button" class="btn '+(mine===v ? "" : "ghost ")+'small" data-evrsvp="'+esc(ev.id)+"|"+v+'" aria-pressed="'+(mine===v)+'">'+label+" · "+counts[v]+"</button>";
+    return '<div class="eventcard'+(ev.cancelled ? " cancelled" : "")+'">' +
+      '<div class="evtitle">📅 ' + esc(ev.title) + (ev.cancelled ? " (cancelado)" : "") + "</div>" +
+      '<div class="evmeta">' + esc(eventWhenStr(ev.startsAt)) +
+        (ev.place ? " · 📍 " + esc(ev.place) : "") +
+        (ev.createdByName ? " · marcado por " + esc(ev.createdByName) : "") + "</div>" +
+      (ev.cancelled ? "" : '<div class="evrsvp">' + rsvpBtn("yes","✅ Vou") + rsvpBtn("maybe","🤔 Talvez") + rsvpBtn("no","❌ Não vou") +
+        (canCancel ? '<button type="button" class="btn danger small" data-evcancel="'+esc(ev.id)+'">Cancelar rolê</button>' : "") + "</div>") +
+      '<div class="evnames">' +
+        (names.yes.length ? "✅ Vão ("+counts.yes+"): " + esc(names.yes.join(", ")) + "<br>" : "") +
+        (names.maybe.length ? "🤔 Talvez ("+counts.maybe+"): " + esc(names.maybe.join(", ")) + "<br>" : "") +
+        (names.no.length ? "❌ Não vão ("+counts.no+"): " + esc(names.no.join(", ")) : "") +
+        (!names.yes.length && !names.maybe.length && !names.no.length ? "Ninguém confirmou ainda — confirma aí!" : "") +
+      "</div></div>";
+  }).join("") : '<p class="note" style="margin:8px 0 0">Nenhum rolê marcado. Agenda o primeiro aí embaixo!</p>';
+  const draft = { t:($("#evTitle")||{}).value || "", w:($("#evWhen")||{}).value || "", p:($("#evPlace")||{}).value || "" };
+  card.innerHTML =
+    '<h3 class="cardt" style="margin-top:20px">📅 Rolês do grupo</h3>' +
+    (groupEventsError
+      ? '<p class="note" style="margin:0">Os rolês não carregaram — eles precisam das <b>regras novas do Firestore</b> publicadas (Ajuda / configurar Firebase). O resto do grupo funciona normal.</p>'
+      : list) +
+    '<div class="evform">' +
+      '<input type="text" id="evTitle" maxlength="80" placeholder="O que vai rolar? Ex.: Churrasco na casa do Miguel" aria-label="Título do rolê">' +
+      '<input type="datetime-local" id="evWhen" aria-label="Data e hora do rolê">' +
+      '<input type="text" id="evPlace" class="evplace" maxlength="80" placeholder="Local (opcional)" aria-label="Local do rolê">' +
+    "</div>" +
+    '<button class="btn small" type="button" id="evCreate" style="margin-top:10px">📅 Agendar rolê</button>';
+  if(draft.t) $("#evTitle").value = draft.t;
+  if(draft.w) $("#evWhen").value = draft.w;
+  if(draft.p) $("#evPlace").value = draft.p;
+  const cb = $("#evCreate");
+  if(cb) cb.onclick = ()=> createGroupEvent(g);
+  card.querySelectorAll("[data-evrsvp]").forEach(b=> b.onclick = ()=>{
+    const sep = b.dataset.evrsvp.lastIndexOf("|");
+    rsvpGroupEvent(g, b.dataset.evrsvp.slice(0,sep), b.dataset.evrsvp.slice(sep+1));
+  });
+  card.querySelectorAll("[data-evcancel]").forEach(b=> b.onclick = ()=>{
+    const ev = groupEvents.find(x=>x.id===b.dataset.evcancel);
+    askConfirm("Cancelar o rolê “" + (ev ? ev.title : "") + "”?",
+      "Ele fica marcado como cancelado pra todo mundo do grupo.", "Cancelar rolê",
+      ()=> cancelGroupEvent(g, b.dataset.evcancel));
+  });
+}
+async function createGroupEvent(g){
+  if(!requireGroupAccount("pra agendar rolê")) return;
+  const title = ($("#evTitle").value || "").trim();
+  const whenRaw = $("#evWhen").value;
+  const place = ($("#evPlace").value || "").trim();
+  if(!title){ toast("Coloca o que vai rolar, ex.: Churrasco / ranked / cinema.", true); $("#evTitle").focus(); return; }
+  const startsAt = whenRaw ? new Date(whenRaw).getTime() : 0;
+  if(!startsAt || isNaN(startsAt)){ toast("Escolhe a data e a hora do rolê.", true); $("#evWhen").focus(); return; }
+  if(startsAt < Date.now() - 3600*1000){ toast("Essa data já passou — escolhe um dia/hora daqui pra frente.", true); return; }
+  const btn = $("#evCreate"); if(btn){ btn.disabled = true; btn.textContent = "Agendando…"; }
+  try{
+    await FB.addDoc(FB.collection(fbDb, "groups", g.id, "events"), {
+      title, startsAt, place, createdBy: fbUser.uid, createdByName: me ? me.name : "",
+      createdAt: Date.now(), cancelled: false, rsvps: { [fbUser.uid]: "yes" }
+    });
+    toast("Rolê agendado! 📅 A galera confirma aqui nas configurações do grupo.");
+  }catch(e){
+    toast("Não consegui agendar: " + firestoreErrorMsg(e) +
+      " Rolê precisa das regras novas do Firestore publicadas (Ajuda / configurar Firebase).", true);
+  }finally{
+    if(btn){ btn.disabled = false; btn.textContent = "📅 Agendar rolê"; }
+  }
+}
+async function rsvpGroupEvent(g, eventId, value){
+  const ev = groupEvents.find(x=>x.id===eventId);
+  if(!ev || !fbUser) return;
+  const rsvps = Object.assign({}, ev.rsvps);
+  if(rsvps[fbUser.uid] === value) delete rsvps[fbUser.uid]; else rsvps[fbUser.uid] = value;
+  const before = ev.rsvps; ev.rsvps = rsvps; renderGroupEvents(g);
+  try{
+    await FB.updateDoc(FB.doc(fbDb, "groups", g.id, "events", eventId), { rsvps, updatedAt: Date.now() });
+  }catch(e){
+    ev.rsvps = before; renderGroupEvents(g);
+    toast("A confirmação não salvou: " + firestoreErrorMsg(e) +
+      " Confirmar rolê precisa das regras novas do Firestore publicadas.", true);
+  }
+}
+async function cancelGroupEvent(g, eventId){
+  try{
+    await FB.updateDoc(FB.doc(fbDb, "groups", g.id, "events", eventId),
+      { cancelled:true, updatedAt: Date.now() });
+    toast("Rolê cancelado.");
+  }catch(e){
+    toast("Não consegui cancelar: " + firestoreErrorMsg(e) +
+      " Cancelar rolê precisa das regras novas do Firestore publicadas.", true);
+  }
+}
+const groupEventBtnEl = $("#groupEventBtn");
+if(groupEventBtnEl) groupEventBtnEl.onclick = ()=>{
+  if(!currentGroupId) return;
+  openGroupSettings(currentGroupId);
+  setTimeout(()=>{
+    const card = $("#groupEventsCard");
+    if(card) card.scrollIntoView({ behavior:"smooth", block:"start" });
+    const t = $("#evTitle"); if(t && !isMobile()) t.focus();
+  }, 80);
+};
 
 /* ================= início ================= */
 buildPickers();
