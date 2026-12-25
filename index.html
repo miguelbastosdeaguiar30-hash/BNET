@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-24.20">
+<meta name="bnet-version" content="2026-12-25.8">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1030,6 +1030,36 @@ mark.bnet-mark{background:#f5c542;color:#1a1633;border-radius:4px;padding:0 2px}
 .msg .pollopt.mine{border-color:var(--accent)}
 .msg .pollopt:disabled{opacity:.75;cursor:default}
 .msg .pollclose{background:transparent;color:var(--muted);font-weight:900;font-size:13px;padding:4px 2px}
+
+/* ===== chat simples no celular (25/12): texto com largura total,
+   ações da mensagem discretas por cima (toque na mensagem abre),
+   emojis/atalhos compactos sem cobrir a conversa ===== */
+.msg{position:relative}
+.msg>div:nth-child(2){flex:1;min-width:0}
+.msg .bubble{overflow-wrap:break-word;word-break:normal}
+.msg .who{display:flex;align-items:baseline;gap:8px;white-space:nowrap;overflow:hidden}
+.msg .who .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.msg .when{flex:none;white-space:nowrap;margin-left:0}
+.msg .pinchip{flex:none;margin-left:0}
+.msgtools{position:absolute;top:-14px;right:2px;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:2px;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(3px);transition:opacity .15s,transform .15s}
+.msg:hover .msgtools,.msg:focus-within .msgtools,.msg.tools-open .msgtools{opacity:1;pointer-events:auto;transform:none}
+.msgtools button{border:0;background:transparent}
+@media (hover:none){.msgtools{opacity:0;pointer-events:none}.msg.tools-open .msgtools{opacity:1;pointer-events:auto}}
+#dmEmojiBar,#groupEmojiBar{display:none}
+#dmEmojiBar.on,#groupEmojiBar.on{display:flex}
+.emojibar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 10px 4px}
+.emojibar::-webkit-scrollbar{display:none}
+.emojibar button{flex:none}
+.chattools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 10px 6px}
+.chattools::-webkit-scrollbar{display:none}
+.chattools button{flex:none;white-space:nowrap}
+@media (max-width:860px){
+  .msgs{padding:16px 12px 10px;gap:14px}
+  .msg .av{width:36px;height:36px;font-size:16px}
+  .msgtools button{width:38px;height:38px;min-height:38px;font-size:16px}
+  .emojibar button{width:42px;height:42px;font-size:22px}
+  .chattools button{padding:6px 11px;font-size:12.5px}
+}
 
 </style>
 <script>/* Onda 1: tema/streamer antes de pintar (sem piscar) */
@@ -2176,7 +2206,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-25.7";
+const BNET_VERSION = "2026-12-25.8";
 const BNET_UPDATED = "25/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -2823,7 +2853,7 @@ function renderPushSettings(){
                           : "Ligado, mas este celular ainda não registrou o token. Desliga e liga de novo aceitando a permissão de notificação (precisa estar logado).")
       : "Este APK é antigo e não tem push. Instala o APK novo (1.4+) por cima do atual e liga aqui de novo.";
   }else if(/Electron/i.test(navigator.userAgent||"")){
-    st.textContent = "No programa do PC o push com tudo fechado não registra (limite do Electron, sem serviço de push do Google). Com o programa aberto ou minimizado, as notificações acima avisam. Push fechado de verdade é no app do celular 📲";
+    st.textContent = "No programa do PC o push com tudo fechado não existe (limite do Electron, sem serviço de push do Google). Fechar a janela manda a BNET pra bandeja do Windows (programa 1.0.5+) e ela continua avisando mensagem e ligação; sair de verdade é botão direito no ícone da bandeja → Sair. Push com tudo fechado é no app do celular 📲";
   }else if(!BNET_PUSH_VAPID_KEY){
     st.textContent = "Intenção salva ✅ Falta a chave VAPID: Firebase Console → projeto bnet-bfcff → ⚙️ Configurações do projeto → aba Cloud Messaging → Certificados push da Web → Gerar par de chaves → manda a chave pública pro Muse colar aqui. Sem ela o navegador não registra o aparelho.";
   }else if(!pushTokenSaved()){
@@ -2981,28 +3011,43 @@ function restorePushIfEnabled(){
    configurada, não faz nada. Nunca bloqueia o envio da mensagem. */
 function notifyPushServer(kind, ids, preview){
   if(!BNET_PUSH_WORKER_URL || !fbUser) return;
-  try{
-    fbUser.getIdToken().then(idToken=>fetch(BNET_PUSH_WORKER_URL,{
+  const rotulo = kind==="group-message" ? "grupo" : kind==="dm-message" ? "privada" : "ligação";
+  const body = JSON.stringify(Object.assign(
+    { kind, preview:String(preview||"").slice(0,120), senderToken:pushTokenAtual||"" }, ids||{}));
+  const tentativa = n=> fbUser.getIdToken().then(idToken=>fetch(BNET_PUSH_WORKER_URL,{
       method:"POST",
       headers:{ "Authorization":"Bearer "+idToken, "Content-Type":"application/json" },
-      body:JSON.stringify(Object.assign({ kind, preview:String(preview||"").slice(0,120), senderToken:pushTokenAtual||"" }, ids||{})),
-      keepalive:true
+      body, keepalive:true
     })).then(async r=>{
-      let info = "HTTP " + r.status;
-      try{ const j = await r.json();
-        info = j && j.ok ? ("servidor aceitou, enviou pra " + (j.sent||0) + " aparelho(s)")
-                         : ("servidor recusou: " + ((j&&j.error)||r.status));
-      }catch(e){}
+      let j=null; try{ j = await r.json(); }catch(e){}
+      if(r.status>=500 && n<1) throw new Error("HTTP "+r.status);
+      const info = rotulo + ": " + (j && j.ok
+        ? ("servidor aceitou, enviou pra " + (j.sent||0) + " aparelho(s)" +
+           (j.recipients!=null ? " de " + j.recipients + " pessoa(s)" : "") +
+           (j.skipped ? ", pulou " + j.skipped + " (não perturbe/sem aparelho)" : ""))
+        : ("servidor recusou: " + ((j&&j.error)||("HTTP "+r.status))));
       try{ localStorage.setItem("bnet-push-last", JSON.stringify({ at:Date.now(), info })); }catch(e){}
       renderPushSettings();
     }).catch(e=>{
-      try{ localStorage.setItem("bnet-push-last", JSON.stringify({ at:Date.now(), info:"não alcançou o servidor (" + ((e&&e.message)||"rede") + ")" })); }catch(_){}
+      if(n<1){ setTimeout(()=>tentativa(n+1), 1500); return; }
+      try{ localStorage.setItem("bnet-push-last", JSON.stringify(
+        { at:Date.now(), info:rotulo + ": não alcançou o servidor (" + ((e&&e.message)||"rede") + ")" })); }catch(_){}
+      renderPushSettings();
     });
-  }catch(e){}
+  try{ tentativa(0); }catch(e){}
 }
 
 
 
+/* toque na mensagem mostra as ações (reagir/responder/fixar/apagar)
+   por cima, sem espremer o texto; toque de novo fecha */
+document.addEventListener("click", e=>{
+  const m = e.target.closest && e.target.closest(".msg");
+  document.querySelectorAll(".msg.tools-open").forEach(x=>{ if(x!==m) x.classList.remove("tools-open"); });
+  if(!m) return;
+  if(e.target.closest("button,a,input,textarea,audio,video,.pollcard")) return;
+  m.classList.toggle("tools-open");
+});
 function toast(msg, err, kind){
   if(kind === "message" && myStatus === "dnd") return; /* não perturbe: sem aviso de mensagem na tela */
   const box = $("#toasts");
@@ -6661,7 +6706,7 @@ function renderDmMessages(){
     const mine = fbUser && m.authorUid===fbUser.uid;
     return dateSepHTML(m.time, i ? dmMessages[i-1].time : 0) +
       '<div class="msg'+(mine?" mine":"")+'" data-mid="'+esc(m.id)+'">' + avatarHTML(m.author,"sm") +
-      '<div><div class="bubble"><span class="who">' + esc(mine ? "Você" : m.author.name) +
+      '<div><div class="bubble"><span class="who"><span class="nm">' + esc(mine ? "Você" : m.author.name) + '</span>' +
       '<span class="when">' + new Date(m.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + "</span>" +
       (m.pinned ? '<span class="pinchip">📌 fixada</span>' : "") + "</span>" +
       quoteHTML(m) + esc(m.text) +
@@ -6696,12 +6741,12 @@ async function sendDmMessage(text, extra, preview){
     await ensureDmDoc(currentDmUid);
     const ref = FB.doc(FB.collection(fbDb, "dms", currentDmId, "messages"));
     await FB.setDoc(ref, msg);
+    notifyPushServer("dm-message", { dmId:currentDmId }, preview||text||"📷 Foto");
     if(quote) clearReply("dm");
     await FB.updateDoc(FB.doc(fbDb, "dms", currentDmId), {
       lastMessage:{ id:ref.id, text:(preview||text||"📷 Foto").slice(0,200), authorUid:fbUser.uid, authorName:me.name, time:msg.time },
       updatedAt:msg.time }).catch(e=> console.warn("lastMessage DM", e));
     dmReads[currentDmId] = msg.time;
-    notifyPushServer("dm-message", { dmId:currentDmId }, preview||text||"📷 Foto");
   }catch(e){
     toast("A mensagem não enviou: " + firestoreErrorMsg(e), true);
     if(text) $("#dmChatInput").value = text;
@@ -8047,6 +8092,7 @@ async function sendGroupMessage(text, extra, preview){
   try{
     const ref = FB.doc(FB.collection(fbDb, "groups", g.id, "messages"));
     await FB.setDoc(ref, msg);
+    notifyPushServer("group-message", { groupId:g.id }, preview||text||"📷 Foto");
     if(quote) clearReply("group");
     try{
       await FB.updateDoc(FB.doc(fbDb, "groups", g.id), {
@@ -8055,7 +8101,6 @@ async function sendGroupMessage(text, extra, preview){
       });
     }catch(e){ console.warn("lastMessage do grupo", e); }
     groupReads[g.id] = msg.time;
-    notifyPushServer("group-message", { groupId:g.id }, preview||text||"📷 Foto");
   }catch(e){
     toast("A mensagem não enviou: " + firestoreErrorMsg(e), true);
     if(text) $("#groupChatInput").value = text;
@@ -8091,7 +8136,7 @@ function renderGroupMessages(){
     const canDelete = mine || admin;
     return dateSepHTML(m.time, i ? chanMsgs[i-1].time : 0) +
       '<div class="msg'+(mine?" mine":"")+'" data-mid="'+esc(m.id)+'">' + avatarHTML(m.author,"sm") +
-      '<div><div class="bubble"><span class="who">' + esc(mine ? "Você" : m.author.name) +
+      '<div><div class="bubble"><span class="who"><span class="nm">' + esc(mine ? "Você" : m.author.name) + '</span>' +
       '<span class="when">' + new Date(m.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + "</span>" +
       (m.pinned ? '<span class="pinchip">📌 fixada</span>' : "") + "</span>" +
       quoteHTML(m) + esc(m.text) +
