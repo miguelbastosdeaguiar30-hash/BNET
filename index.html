@@ -348,8 +348,8 @@ body[data-view="call"] #toasts{top:calc(14px + env(safe-area-inset-top,0px));bot
 .newbadge{background:var(--coral);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px}
 .rolebadge{background:var(--surface2);color:var(--accent);font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px}
 .rolebadge.mod{color:#f0b232}
-.av .dot.st-online{background:#23a55a}.av .dot.st-away{background:#f0b232}.av .dot.st-dnd{background:#f23f43}.av .dot.st-offline{background:#80848e}
-.stlabel-online{color:#23a55a;font-weight:800}.stlabel-away{color:#f0b232;font-weight:800}.stlabel-dnd{color:#f23f43;font-weight:800}.stlabel-offline{color:var(--muted);font-weight:700}
+.av .dot.st-online{background:#23a55a}.av .dot.st-away{background:#f0b232}.av .dot.st-dnd{background:#f23f43}.av .dot.st-offline{background:#80848e}.av .dot.st-acordado{background:#23a55a}.av .dot.st-dormindo{background:#6c4cf1}
+.stlabel-online{color:#23a55a;font-weight:800}.stlabel-away{color:#f0b232;font-weight:800}.stlabel-dnd{color:#f23f43;font-weight:800}.stlabel-offline{color:var(--muted);font-weight:700}.stlabel-acordado{color:#23a55a;font-weight:800}.stlabel-dormindo{color:#9b7ff2;font-weight:800}
 .statuspick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .statuspick button{display:inline-flex;align-items:center;gap:8px}
 .statuspick .sdot{width:12px;height:12px;border-radius:50%;flex:none}
@@ -2206,7 +2206,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-25.8";
+const BNET_VERSION = "2026-12-25.9";
 const BNET_UPDATED = "25/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -6148,7 +6148,7 @@ function startCloudListeners(){
   const usersQ = FB.query(FB.collection(fbDb, "users"), FB.limit(60));
   unsubUsers = FB.onSnapshot(usersQ, snap=>{
     cloudUsers = snap.docs.map(d=> Object.assign({ uid:d.id, lastSeen:Number(d.data().lastSeen)||0, friendCode:cleanStr(d.data().friendCode,20),
-      status:cleanStatus(d.data().status), statusAuto:!!d.data().statusAuto, statusAt:Number(d.data().statusAt)||0 }, sanitizeProfile(d.data())));
+      status:cleanStatus(d.data().status), statusAuto:!!d.data().statusAuto, statusAt:Number(d.data().statusAt)||0, isBot:!!d.data().isBot }, sanitizeProfile(d.data())));
     const selfDoc = cloudUsers.find(u=>u.uid===fbUser.uid);
     if(selfDoc && selfDoc.statusAt > myStatusAt){ myStatus = selfDoc.status; myStatusAuto = selfDoc.statusAuto; myStatusAt = selfDoc.statusAt; refreshMe(); renderStatusSettings(); }
     if(selfDoc && selfDoc.friendCode && !myFriendCode){ myFriendCode = selfDoc.friendCode; refreshSettingsExtra(); }
@@ -10807,15 +10807,29 @@ onda1SetupChatSearch("dmSearchInput", "dmMsgs", "dmSearchCount", "dmSearchClear"
 
 function cleanStatus(v){ return (v === "away" || v === "dnd") ? v : "online"; }
 function statusLabel(st){
-  return st === "away" ? "ausente" : st === "dnd" ? "não perturbe" : st === "offline" ? "offline" : "online";
+  return st === "away" ? "ausente" : st === "dnd" ? "não perturbe" : st === "offline" ? "offline"
+    : st === "acordado" ? "🟢 acordado" : st === "dormindo" ? "💤 dormindo" : "online";
 }
 function statusOfUid(uidv){
   if(!uidv) return "offline";
   if(fbUser && uidv === fbUser.uid) return myStatus;
   const u = cloudUsers.find(x=>x.uid===uidv);
+  /* bot Muse: batimento fresco = 🟢 acordado; parou de bater = 💤 dormindo */
+  if(u && u.isBot) return (u.lastSeen && Date.now() - u.lastSeen < 150000) ? "acordado" : "dormindo";
   if(!u || !u.lastSeen || Date.now() - u.lastSeen >= 150000) return "offline";
   return cleanStatus(u.status);
 }
+/* status vira sozinho com o tempo (ex.: bot dormiu) mesmo sem snapshot novo */
+setInterval(()=>{
+  if(!fbUser || !cloudUsers.length) return;
+  const sig = cloudUsers.map(u=>u.uid+":"+statusOfUid(u.uid)).sort().join(",");
+  if(sig !== window.__bnetStatusSig){
+    window.__bnetStatusSig = sig;
+    renderSideChannels(); renderCloudFriends(); renderFriends();
+    if(currentGroupId && currentGroup()) renderGroupMembers(currentGroup());
+    if(currentDmUid) renderDmHead();
+  }
+}, 20000);
 function renderStatusSettings(){
   const box = $("#statusPick");
   if(!box) return;
