@@ -2176,7 +2176,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-25.4";
+const BNET_VERSION = "2026-12-25.5";
 const BNET_UPDATED = "25/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -2831,6 +2831,13 @@ function renderPushSettings(){
   }else{
     st.textContent = "Push ativo neste aparelho ✅ Mensagem e ligação avisam mesmo com a BNET fechada.";
   }
+  if(on && pushTokenSaved()){
+    try{ const d = JSON.parse(localStorage.getItem("bnet-push-diag")||"null");
+      if(d && d.at) st.textContent += " Token registrado " +
+        new Date(d.at).toLocaleString("pt-BR") + " (…" + (d.tail||"") + ")" +
+        (d.subOk===false ? " — subcoleção sem regra ainda, usando array." : ".");
+    }catch(e){}
+  }
 }
 async function registerWebPushToken(){
   /* Só chamado com intenção explícita (toggle) ou restauração pós-login
@@ -2866,16 +2873,22 @@ function pushTokenDocId(token){
 async function savePushToken(token, platform){
   if(!token || !fbUser || !FB) return false;
   pushTokenAtual = token;
-  /* array no doc do dono (regra atual já permite) */
+  /* arrays no doc do dono (regra atual já permite). fcmTokens também:
+     é o array que o Worker já publicado na Cloudflare lê — sem ele,
+     com a subcoleção ainda sem regra publicada, o Worker não achava
+     token nenhum e o push não chegava (bug 25/12). */
   await FB.setDoc(FB.doc(fbDb,"users",fbUser.uid),
-    { pushTokens:FB.arrayUnion(token) },{ merge:true });
+    { pushTokens:FB.arrayUnion(token), fcmTokens:FB.arrayUnion(token) },{ merge:true });
   /* subcoleção users/{uid}/pushTokens (caminho principal do Worker);
      se a regra ainda não foi publicada, o array acima já resolve */
+  let subOk = true;
   try{
     await FB.setDoc(FB.doc(fbDb,"users",fbUser.uid,"pushTokens",pushTokenDocId(token)),
       { token, platform:platform||"", updatedAt:Date.now() },{ merge:true });
-  }catch(e){ console.warn("pushTokens subcoleção", e); }
-  try{ localStorage.setItem("bnet-push-token-ok","1"); }catch(e){}
+  }catch(e){ subOk = false; console.warn("pushTokens subcoleção", e); }
+  try{ localStorage.setItem("bnet-push-token-ok","1");
+       localStorage.setItem("bnet-push-diag", JSON.stringify(
+         { at:Date.now(), platform:platform||"", subOk, tail:token.slice(-6) })); }catch(e){}
   return true;
 }
 let nativePushListenerReady = false;
@@ -2914,7 +2927,7 @@ async function togglePush(){
     try{ localStorage.removeItem("bnet-push-token-ok"); }catch(e){}
     if(pushTokenAtual && fbUser && FB){
       FB.setDoc(FB.doc(fbDb,"users",fbUser.uid),
-        { pushTokens:FB.arrayRemove(pushTokenAtual) },{ merge:true }).catch(()=>{});
+        { pushTokens:FB.arrayRemove(pushTokenAtual), fcmTokens:FB.arrayRemove(pushTokenAtual) },{ merge:true }).catch(()=>{});
       FB.deleteDoc(FB.doc(fbDb,"users",fbUser.uid,"pushTokens",pushTokenDocId(pushTokenAtual))).catch(()=>{});
       pushTokenAtual="";
     }
@@ -2966,7 +2979,7 @@ function notifyPushServer(kind, ids, preview){
     fbUser.getIdToken().then(idToken=>fetch(BNET_PUSH_WORKER_URL,{
       method:"POST",
       headers:{ "Authorization":"Bearer "+idToken, "Content-Type":"application/json" },
-      body:JSON.stringify(Object.assign({ kind, preview:String(preview||"").slice(0,120) }, ids||{})),
+      body:JSON.stringify(Object.assign({ kind, preview:String(preview||"").slice(0,120), senderToken:pushTokenAtual||"" }, ids||{})),
       keepalive:true
     })).catch(()=>{});
   }catch(e){}
