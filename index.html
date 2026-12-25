@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-24.16">
+<meta name="bnet-version" content="2026-12-24.17">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -914,7 +914,65 @@ body[data-view="dm"] .bottomnav{display:none!important}
 @keyframes bnetSignSwing{from{transform:rotate(-1.15deg)}to{transform:rotate(1.15deg)}}
 @keyframes bnetSignUp{to{transform:translate(-50%,-118%);opacity:.2}}
 @media (prefers-reduced-motion:reduce){#bnetBrowserSign,#bnetBrowserSign .sign-board{animation:none}#bnetBrowserSign{transform:translate(-50%,0)}}
+/* ===== Onda 1 (2026-12-24.17): temas, streamer, reações, zoom,
+   busca no chat e histórico — tudo local neste aparelho ===== */
+html[data-bnet-theme="oceano"]{--accent:#2f7fe0;--rail:#0a1626;--chan:#12233c;--mainbg:#182c47;--surface:#24405f;--surface2:#16283f;--line:#0b1a2c;--hover:rgba(47,127,224,.18);--active:rgba(47,127,224,.38);--inev:#7db8ff;--bg:#0e1d33;--bg2:#12263f}
+html[data-bnet-theme="floresta"]{--accent:#2ea36b;--rail:#0a1f16;--chan:#12291d;--mainbg:#193325;--surface:#24483a;--surface2:#152b1f;--line:#0b1f15;--hover:rgba(46,163,107,.18);--active:rgba(46,163,107,.38);--inev:#7fe0ae;--bg:#0f241a;--bg2:#14301f}
+html[data-bnet-theme="por-do-sol"]{--accent:#e05a7a;--rail:#260f1c;--chan:#3c1830;--mainbg:#47203a;--surface:#5f2c4c;--surface2:#3f1b33;--line:#2c1022;--hover:rgba(224,90,122,.20);--active:rgba(224,90,122,.40);--inev:#ffb37d;--bg:#33142a;--bg2:#3f1a33}
+html[data-bnet-theme="grafite"]{--accent:#9aa3b2;--rail:#101114;--chan:#1c1e22;--mainbg:#26282d;--surface:#35383f;--surface2:#22242a;--line:#141519;--hover:rgba(154,163,178,.16);--active:rgba(154,163,178,.34);--inev:#c8d0de;--bg:#17181c;--bg2:#1e2025}
+html[data-bnet-theme="vinho"]{--accent:#c0395a;--rail:#200a12;--chan:#33121f;--mainbg:#3f1828;--surface:#55263a;--surface2:#371624;--line:#260c17;--hover:rgba(192,57,90,.20);--active:rgba(192,57,90,.40);--inev:#ff9db4;--bg:#2b0f1b;--bg2:#351322}
+html[data-bnet-theme]:not([data-bnet-theme="padrao"]) body{background:var(--mainbg)}
+html[data-bnet-theme]:not([data-bnet-theme="padrao"]) .modal{background:var(--mainbg)}
+html[data-bnet-theme]:not([data-bnet-theme="padrao"]) .btn{background:var(--accent)}
+.themepick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.themebtn{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--surface2);color:var(--muted);font-weight:800;font-size:12px;border:2px solid transparent;border-radius:13px;padding:8px 10px;min-height:44px}
+.themebtn .sw{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
+.themebtn.on{border-color:var(--accent);color:var(--ink)}
+.onda1row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.onda1row select{background:var(--surface2);color:var(--ink);border:2px solid var(--line);border-radius:11px;padding:9px 10px;font-weight:800;min-height:40px}
+/* modo streamer: borra o que é sensível na tela (só visual, neste aparelho) */
+html.bnet-streamer .acctmail,html.bnet-streamer .friendcode,html.bnet-streamer .invitecode,
+html.bnet-streamer #meHandle,html.bnet-streamer #dmDesc,html.bnet-streamer #backupText,
+html.bnet-streamer #importText,html.bnet-streamer input[type="email"],html.bnet-streamer #pfHandle,
+html.bnet-streamer .bnet-sensitive{filter:blur(8px);user-select:none;-webkit-user-select:none}
+/* reações voando na call */
+#callReactions{display:none;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+#callReactions.on{display:flex}
+#callReactions button{font-size:24px;background:var(--surface2);border:2px solid var(--line);border-radius:99px;width:52px;height:52px;line-height:1}
+#callReactions button:active{transform:scale(1.18)}
+#reactionLayer{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.flyreact{position:absolute;bottom:12%;display:flex;flex-direction:column;align-items:center;gap:2px;animation:flyUp 2.6s ease-out forwards;will-change:transform,opacity}
+.flyreact .em{font-size:52px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.flyreact .nm{font-size:12px;font-weight:800;color:#fff;background:rgba(0,0,0,.45);border-radius:99px;padding:2px 9px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes flyUp{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:1;transform:translateY(-6vh) scale(1.15)}30%{transform:translateY(-22vh) translateX(14px) scale(1)}100%{transform:translateY(-72vh) translateX(-18px) scale(1.05);opacity:0}}
+@media (prefers-reduced-motion:reduce){.flyreact{animation-duration:1.2s}}
+/* zoom na tela compartilhada */
+#screenZoomBar{position:absolute;right:10px;bottom:10px;z-index:5;display:none;gap:6px;align-items:center;background:rgba(0,0,0,.55);border-radius:99px;padding:5px 7px}
+#screenWrap.on #screenZoomBar{display:flex}
+#screenZoomBar button{background:rgba(255,255,255,.14);color:#fff;font-weight:900;font-size:17px;border-radius:99px;width:38px;height:38px;line-height:1}
+#screenZoomBar .zpct{color:#fff;font-weight:800;font-size:12.5px;min-width:44px;text-align:center}
+#screenVideo{transform-origin:center center}
+#screenWrap.zoomed #screenVideo{cursor:grab;touch-action:none}
+#screenWrap.zoomed #screenVideo:active{cursor:grabbing}
+/* busca no chat */
+.chatsearch{display:flex;gap:7px;align-items:center;padding:10px 14px 2px}
+.chatsearch input{flex:1;min-width:0;background:var(--surface2);color:var(--ink);border:2px solid var(--line);border-radius:99px;padding:9px 15px;font-size:14.5px;font-weight:600}
+.chatsearch .cnt{font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.chatsearch .clr{background:var(--surface2);color:var(--muted);font-weight:900;border-radius:99px;width:36px;height:36px;flex:none}
+.msg.bnet-hide{display:none}
+.datesep.bnet-hide{display:none}
+mark.bnet-mark{background:#f5c542;color:#1a1633;border-radius:4px;padding:0 2px}
+/* histórico local */
+#historyList{display:flex;flex-direction:column;gap:7px;margin-top:10px;max-height:260px;overflow-y:auto}
+#historyList .hrow{display:flex;gap:9px;align-items:baseline;background:var(--surface2);border-radius:11px;padding:8px 12px;font-size:14px;font-weight:600}
+#historyList .hrow .ht{margin-left:auto;flex:none;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+
 </style>
+<script>/* Onda 1: tema/streamer antes de pintar (sem piscar) */
+try{var __o1=JSON.parse(localStorage.getItem("bnet-onda1")||"{}");
+if(__o1.theme)document.documentElement.dataset.bnetTheme=__o1.theme;
+if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(e){}
+</script>
 </head>
 <body>
 <canvas id="xmasSnow" aria-hidden="true"></canvas>
@@ -1037,6 +1095,37 @@ body[data-view="dm"] .bottomnav{display:none!important}
           <div class="togglerow" id="notifToggles"></div>
           <p class="note" style="margin:10px 0 0">Com o app/site aberto (mesmo em segundo plano) funciona. Com tudo fechado, notificação push exigiria servidor de push — a BNET ainda não tem isso, então não prometo milagre. No app Android, se o sistema não deixar, precisa recompilar o APK com permissão de notificação.</p>
         </div>
+        <div class="settings-sec" id="onda1Settings">
+          <h3>🎨 Tema do app</h3>
+          <p class="note" style="margin:0">A cor da BNET neste aparelho — cada um escolhe a sua, fica salva aqui.</p>
+          <div class="themepick" id="themePick"></div>
+        </div>
+        <div class="settings-sec">
+          <h3>🕶️ Modo streamer</h3>
+          <p class="note" style="margin:0">Pra transmitir/gravar a tela sem vazar: borra seu e-mail, código de amigo, código de convite, código de backup e @usuarios na tela. Só visual, neste aparelho.</p>
+          <div class="onda1row"><button class="tglbtn" id="streamerToggle" type="button" aria-pressed="false">Modo streamer: desligado</button></div>
+        </div>
+        <div class="settings-sec">
+          <h3>⌨️ Atalhos e sons da chamada</h3>
+          <p class="note" style="margin:0">No PC: <b>M</b> (fora de campo de texto) ou <b>Ctrl+M</b> muta/desmuta o microfone. Push-to-talk: com ele ligado, o mic fica mutado e só abre enquanto você segura a tecla escolhida.</p>
+          <div class="onda1row">
+            <button class="tglbtn" id="callSoundToggle" type="button" aria-pressed="true">Som entrar/sair da call: ligado</button>
+            <button class="tglbtn" id="pttToggle" type="button" aria-pressed="false">Push-to-talk: desligado</button>
+            <label class="note" for="pttKey" style="font-weight:800">Tecla do push-to-talk</label>
+            <select id="pttKey" aria-label="Tecla do push-to-talk">
+              <option value="KeyV">V</option>
+              <option value="KeyB">B</option>
+              <option value="KeyF">F</option>
+              <option value="KeyG">G</option>
+            </select>
+          </div>
+        </div>
+        <div class="settings-sec">
+          <h3>🕘 Histórico recente</h3>
+          <p class="note" style="margin:0">Quem entrou/saiu das chamadas e dos grupos, registrado só neste aparelho (últimos 60 eventos).</p>
+          <div id="historyList"></div>
+          <div class="onda1row"><button class="btn ghost small" id="historyClear" type="button">Limpar histórico</button></div>
+        </div>
         <div class="settings-sec">
           <h3>🐆 Versão da BNET</h3>
           <p class="note" id="bnetVersionInfo" style="margin:0 0 10px">Versão 2026-12-24.9 · atualizado em 24/12/2026</p>
@@ -1157,6 +1246,11 @@ body[data-view="dm"] .bottomnav{display:none!important}
             <button class="iconbtn" id="dmCallVideo" type="button" aria-label="Ligar com vídeo" title="Ligar com vídeo"></button>
           </div>
         </div>
+        <div class="chatsearch">
+          <input id="dmSearchInput" type="search" placeholder="🔎 Buscar nesta conversa…" autocomplete="off" aria-label="Buscar nesta conversa">
+          <span class="cnt" id="dmSearchCount"></span>
+          <button class="clr" id="dmSearchClear" type="button" style="display:none" aria-label="Limpar busca" title="Limpar busca">✕</button>
+        </div>
         <div class="msgs" id="dmMsgs"></div>
         <img id="dmMsgPreview" alt="Foto escolhida para a mensagem" style="display:none;max-height:180px;object-fit:cover;margin:0 14px;border-radius:12px">
         <div class="emojibar" id="dmEmojiBar"></div>
@@ -1183,6 +1277,11 @@ body[data-view="dm"] .bottomnav{display:none!important}
             <button class="iconbtn" id="groupSettingsBtn" type="button" aria-label="Configurações do grupo" title="Configurações do grupo"></button>
           </div>
         </div>
+        <div class="chatsearch">
+          <input id="groupSearchInput" type="search" placeholder="🔎 Buscar neste canal…" autocomplete="off" aria-label="Buscar neste canal">
+          <span class="cnt" id="groupSearchCount"></span>
+          <button class="clr" id="groupSearchClear" type="button" style="display:none" aria-label="Limpar busca" title="Limpar busca">✕</button>
+        </div>
         <div class="msgs" id="groupMsgs"></div>
         <img id="groupMsgPreview" alt="Foto escolhida para a mensagem">
         <div class="emojibar" id="groupEmojiBar"></div>
@@ -1207,7 +1306,7 @@ body[data-view="dm"] .bottomnav{display:none!important}
           <div class="sub" id="callSub">Chat de voz mora dentro de um grupo: clica num canal 🔊 Voz pra entrar direto.</div>
         </div>
         <div class="screenwrap" id="screenWrap">
-          <div class="frame"><video id="screenVideo" autoplay playsinline muted></video><div class="screenloading" id="screenLoading" style="display:none">Carregando a tela…</div></div>
+          <div class="frame"><video id="screenVideo" autoplay playsinline muted></video><div class="screenloading" id="screenLoading" style="display:none">Carregando a tela…</div><div id="screenZoomBar" role="group" aria-label="Zoom da tela compartilhada"><button id="screenZoomOut" type="button" aria-label="Diminuir zoom" title="Diminuir zoom">−</button><span class="zpct" id="screenZoomPct">100%</span><button id="screenZoomIn" type="button" aria-label="Aumentar zoom" title="Aumentar zoom (ou clica na tela; arrasta pra mover)">+</button><button id="screenZoomReset" type="button" aria-label="Resetar zoom" title="Resetar zoom">⤢</button></div></div>
           <div class="bar">
             <span id="screenWho"></span>
             <span id="screenSwitch" style="display:none;gap:6px;flex-wrap:wrap"></span>
@@ -1244,6 +1343,12 @@ body[data-view="dm"] .bottomnav{display:none!important}
           <button class="ctl" id="ctlPopup" type="button" aria-label="Mostrar o popup flutuante da chamada" title="Popup da chamada na tela (só pra você)"></button>
           <button class="ctl" id="ctlDevices" type="button" aria-label="Escolher câmera, microfone e saída de áudio"></button>
           <button class="ctl hang" id="ctlHang" type="button"></button>
+        </div>
+        <div id="callReactions" role="group" aria-label="Reações rápidas da chamada">
+          <button type="button" data-react="😂" aria-label="Reagir rindo" title="Rir">😂</button>
+          <button type="button" data-react="❤️" aria-label="Reagir com coração" title="Coração">❤️</button>
+          <button type="button" data-react="🔥" aria-label="Reagir com fogo" title="Fogo">🔥</button>
+          <button type="button" data-react="👏" aria-label="Reagir aplaudindo" title="Aplaudir">👏</button>
         </div>
         <div class="controls" id="shareAudioRow" style="display:flex;justify-content:center;margin-top:8px">
           <button class="btn ghost small" id="shareAudioToggle" type="button" aria-pressed="true" title="Transmitir o som do sistema junto com a tela compartilhada"></button>
@@ -1778,7 +1883,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.16";
+const BNET_VERSION = "2026-12-24.17";
 const BNET_UPDATED = "24/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -3453,7 +3558,7 @@ function handleData(d, fromPeer, conn){
       members.set(fromPeer, { profile:d.profile, self:false, uid:cleanStr(d.uid,64), lastSeen:Date.now(), state:sanitizeMediaState(d.state) });
       if(conn) try{ conn.send({ type:"welcome", members:memberListPayload(), posts, chat, token:roomToken }); }catch(e){}
       broadcastMembers(); renderAll();
-      toast(roomKind==="dm" ? d.profile.name + " atendeu! 📞" : d.profile.name + " entrou no canal 🔊 Voz " + roomVoiceChan + "! 🎉"); beep(1175,.18);
+      toast(roomKind==="dm" ? d.profile.name + " atendeu! 📞" : d.profile.name + " entrou no canal 🔊 Voz " + roomVoiceChan + "! 🎉"); /* som: vigia Onda 1 */
       if(roomKind==="dm"){ setRoomWaitMsg(""); renderCallStatus(); }
       const newPid = fromPeer;
       /* quem entra depois recebe minha tela e minha voz/camera;
@@ -3496,7 +3601,7 @@ function handleData(d, fromPeer, conn){
       (d.chat||[]).map(sanitizeMsg).filter(Boolean).forEach(m=>{ if(!chat.some(x=>x.id===m.id)) chat.push(m); });
       chat.sort((a,b)=>a.time-b.time);
       setRoomState("on"); renderAll();
-      toast(roomKind==="dm" ? "Ligação conectada com " + roomGroupName + "! 📞" : "Você entrou no canal 🔊 Voz " + roomVoiceChan + " de " + roomGroupName + "! 🎉"); beep(1175,.18);
+      toast(roomKind==="dm" ? "Ligação conectada com " + roomGroupName + "! 📞" : "Você entrou no canal 🔊 Voz " + roomVoiceChan + " de " + roomGroupName + "! 🎉"); /* som: vigia Onda 1 */
       broadcastMediaState();
       flushPendingScreenCalls();
       if(roomKind==="grupo") finishGroupRoomEntry();
@@ -3556,6 +3661,10 @@ function handleData(d, fromPeer, conn){
         if(m.state.inCall && inCall && localStream && !mediaCalls.has(d._from)) ensureMediaCall(d._from, false);
         renderAll();
       }
+      break;
+    }
+    case "call-reaction": {
+      handleCallReaction(d);
       break;
     }
     case "secret-music": {
@@ -8958,6 +9067,484 @@ function handleSecretMusic(d){
     stopSecretMusic();
   }
 }
+
+
+/* ================= Onda 1 (v2026-12-24.17) =================
+   Tema por usuário, modo streamer, atalhos/push-to-talk, som de
+   entrar/sair, reações voando, zoom na tela, busca no chat e
+   histórico local. Tudo neste aparelho (localStorage), sem regras
+   novas no Firestore e sem mexer em popup/presença/chat. */
+const ONDA1_THEMES = [
+  ["padrao", "Pantera", "linear-gradient(135deg,#8a5cf6,#3b2a6b)"],
+  ["oceano", "Oceano", "linear-gradient(135deg,#2f7fe0,#0e2c52)"],
+  ["floresta", "Floresta", "linear-gradient(135deg,#2ea36b,#0f3a26)"],
+  ["por-do-sol", "Pôr do sol", "linear-gradient(135deg,#ffb37d,#e05a7a)"],
+  ["vinho", "Vinho", "linear-gradient(135deg,#c0395a,#4a1024)"],
+  ["grafite", "Grafite", "linear-gradient(135deg,#9aa3b2,#26282d)"]
+];
+let onda1Prefs = { theme:"padrao", streamer:false, callSounds:true, ptt:false, pttKey:"KeyV" };
+try{
+  const raw = JSON.parse(localStorage.getItem("bnet-onda1") || "{}");
+  if(raw && typeof raw === "object"){
+    if(ONDA1_THEMES.some(t=> t[0] === raw.theme)) onda1Prefs.theme = raw.theme;
+    onda1Prefs.streamer = !!raw.streamer;
+    onda1Prefs.callSounds = raw.callSounds !== false;
+    onda1Prefs.ptt = !!raw.ptt;
+    if(["KeyV","KeyB","KeyF","KeyG"].includes(raw.pttKey)) onda1Prefs.pttKey = raw.pttKey;
+  }
+}catch(e){}
+function onda1Save(){
+  try{ localStorage.setItem("bnet-onda1", JSON.stringify(onda1Prefs)); }catch(e){}
+}
+function onda1PttLabel(){ return onda1Prefs.pttKey.replace("Key", ""); }
+
+/* ---- 9: tema do app por usuário ---- */
+function onda1ApplyTheme(){
+  document.documentElement.dataset.bnetTheme = onda1Prefs.theme;
+  document.querySelectorAll("#themePick .themebtn").forEach(b=>{
+    b.classList.toggle("on", b.dataset.theme === onda1Prefs.theme);
+    b.setAttribute("aria-pressed", b.dataset.theme === onda1Prefs.theme ? "true" : "false");
+  });
+}
+(function onda1BuildThemes(){
+  const box = $("#themePick"); if(!box) return;
+  box.innerHTML = ONDA1_THEMES.map(([id, label, sw]) =>
+    '<button type="button" class="themebtn" data-theme="' + id + '" aria-pressed="false">' +
+    '<span class="sw" style="background:' + sw + '"></span>' + label + "</button>").join("");
+  box.querySelectorAll(".themebtn").forEach(b=> b.onclick = ()=>{
+    onda1Prefs.theme = b.dataset.theme; onda1Save(); onda1ApplyTheme();
+    toast("Tema " + b.textContent.trim() + " aplicado neste aparelho 🎨");
+  });
+  onda1ApplyTheme();
+})();
+
+/* ---- 17: modo streamer ---- */
+let onda1StreamerObs = null, onda1StreamerTimer = 0;
+function onda1ScanSensitive(){
+  if(!onda1Prefs.streamer) return;
+  const emailRe = /[^\s@]+@[^\s@]+\.[^\s@]+/;
+  const handleRe = /(^|\s)@[a-z0-9_]{2,}/i;
+  document.querySelectorAll("span,div,p,small").forEach(el=>{
+    if(el.children.length || el.classList.contains("bnet-sensitive")) return;
+    if(el.closest("#onda1Settings")) return;
+    const t = (el.textContent || "").trim();
+    if(t.length < 3 || t.length > 90) return;
+    if(emailRe.test(t) || handleRe.test(t)) el.classList.add("bnet-sensitive");
+  });
+}
+function onda1ApplyStreamer(){
+  document.documentElement.classList.toggle("bnet-streamer", !!onda1Prefs.streamer);
+  const b = $("#streamerToggle");
+  if(b){
+    b.classList.toggle("on", !!onda1Prefs.streamer);
+    b.setAttribute("aria-pressed", onda1Prefs.streamer ? "true" : "false");
+    b.textContent = "Modo streamer: " + (onda1Prefs.streamer ? "ligado 🕶️" : "desligado");
+  }
+  if(onda1Prefs.streamer){
+    onda1ScanSensitive();
+    if(!onda1StreamerObs && typeof MutationObserver !== "undefined"){
+      onda1StreamerObs = new MutationObserver(()=>{
+        clearTimeout(onda1StreamerTimer);
+        onda1StreamerTimer = setTimeout(onda1ScanSensitive, 250);
+      });
+      onda1StreamerObs.observe(document.body, { childList:true, subtree:true, characterData:true });
+    }
+  }else if(onda1StreamerObs){
+    onda1StreamerObs.disconnect(); onda1StreamerObs = null;
+  }
+}
+(function onda1BindStreamer(){
+  const b = $("#streamerToggle"); if(!b) return;
+  b.onclick = ()=>{
+    onda1Prefs.streamer = !onda1Prefs.streamer; onda1Save(); onda1ApplyStreamer();
+    toast(onda1Prefs.streamer
+      ? "Modo streamer ligado: e-mail, códigos e @usuarios borrados na tela 🕶️"
+      : "Modo streamer desligado.");
+  };
+  onda1ApplyStreamer();
+})();
+
+/* ---- 10: som entrar/sair da call (beeps distintos) ---- */
+function onda1CallSound(kind){
+  if(!onda1Prefs.callSounds) return;
+  if(kind === "join"){ beep(880, .14); setTimeout(()=> beep(1175, .18), 130); }
+  else { beep(880, .14); setTimeout(()=> beep(587, .2), 130); }
+}
+function onda1RenderCallToggles(){
+  const s = $("#callSoundToggle"), p = $("#pttToggle"), k = $("#pttKey");
+  if(s){
+    s.classList.toggle("on", !!onda1Prefs.callSounds);
+    s.setAttribute("aria-pressed", onda1Prefs.callSounds ? "true" : "false");
+    s.textContent = "Som entrar/sair da call: " + (onda1Prefs.callSounds ? "ligado" : "desligado");
+  }
+  if(p){
+    p.classList.toggle("on", !!onda1Prefs.ptt);
+    p.setAttribute("aria-pressed", onda1Prefs.ptt ? "true" : "false");
+    p.textContent = "Push-to-talk: " + (onda1Prefs.ptt ? "ligado (segura " + onda1PttLabel() + ")" : "desligado");
+  }
+  if(k) k.value = onda1Prefs.pttKey;
+}
+let onda1PttHeld = false;
+function onda1SetMicEnabled(on){
+  if(!localStream) return false;
+  const t = localStream.getAudioTracks()[0]; if(!t) return false;
+  if(t.enabled !== on){
+    t.enabled = on;
+    broadcastMediaState(); syncVoicePresence(true); updateCallUI(); renderSideChannels();
+  }
+  return true;
+}
+(function onda1BindCallToggles(){
+  const s = $("#callSoundToggle"), p = $("#pttToggle"), k = $("#pttKey");
+  if(s) s.onclick = ()=>{
+    onda1Prefs.callSounds = !onda1Prefs.callSounds; onda1Save(); onda1RenderCallToggles();
+    toast(onda1Prefs.callSounds ? "Som de entrar/sair da call ligado 🔊" : "Som de entrar/sair da call desligado 🔇");
+    if(onda1Prefs.callSounds) onda1CallSound("join");
+  };
+  if(p) p.onclick = ()=>{
+    onda1Prefs.ptt = !onda1Prefs.ptt; onda1Save(); onda1RenderCallToggles();
+    if(onda1Prefs.ptt){
+      if(inCall && !onda1PttHeld) onda1SetMicEnabled(false);
+      toast("Push-to-talk ligado: mic mutado, segura " + onda1PttLabel() + " pra falar 🎙️");
+    }else{
+      onda1PttHeld = false;
+      if(inCall) onda1SetMicEnabled(true);
+      toast("Push-to-talk desligado: microfone normal de novo.");
+    }
+  };
+  if(k) k.onchange = ()=>{
+    onda1Prefs.pttKey = k.value; onda1Save(); onda1RenderCallToggles();
+    toast("Tecla do push-to-talk: " + onda1PttLabel());
+  };
+  onda1RenderCallToggles();
+})();
+
+/* ---- 19: atalhos de teclado (PC) ---- */
+function onda1Typing(e){
+  const t = e.target;
+  return !!(t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable));
+}
+document.addEventListener("keydown", e=>{
+  if((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "m" || e.key === "M")){
+    e.preventDefault();
+    if(onda1Prefs.ptt){ toast("Push-to-talk ligado — segura " + onda1PttLabel() + " pra falar 🎙️"); return; }
+    if(inCall && localStream) $("#ctlMute").click();
+    return;
+  }
+  if(e.ctrlKey || e.metaKey || e.altKey || onda1Typing(e)) return;
+  if(onda1Prefs.ptt && e.code === onda1Prefs.pttKey){
+    if(inCall && localStream){
+      e.preventDefault();
+      if(!e.repeat && !onda1PttHeld){ onda1PttHeld = true; onda1SetMicEnabled(true); }
+    }
+    return;
+  }
+  if((e.key === "m" || e.key === "M") && !e.repeat){
+    if(onda1Prefs.ptt){ if(inCall) toast("Push-to-talk ligado — segura " + onda1PttLabel() + " pra falar 🎙️"); return; }
+    if(inCall && localStream) $("#ctlMute").click();
+  }
+});
+document.addEventListener("keyup", e=>{
+  if(onda1Prefs.ptt && e.code === onda1Prefs.pttKey && onda1PttHeld){
+    onda1PttHeld = false;
+    if(inCall) onda1SetMicEnabled(false);
+  }
+});
+window.addEventListener("blur", ()=>{
+  if(onda1PttHeld){ onda1PttHeld = false; if(inCall) onda1SetMicEnabled(false); }
+});
+
+/* ---- 18: histórico local entrou/saiu (call e grupo) ---- */
+let onda1History = [];
+try{
+  const h = JSON.parse(localStorage.getItem("bnet-history-v1") || "[]");
+  if(Array.isArray(h)) onda1History = h.filter(x=> x && typeof x.text === "string" && x.time).slice(0, 60);
+}catch(e){}
+function onda1RenderHistory(){
+  const box = $("#historyList"); if(!box) return;
+  box.innerHTML = onda1History.length
+    ? onda1History.map(h=> '<div class="hrow"><span>' + esc(h.text) + '</span><span class="ht">' + esc(timeStr(h.time)) + "</span></div>").join("")
+    : '<p class="note" style="margin:0">Nada por aqui ainda — entra numa chamada ou num grupo que eu registro aqui.</p>';
+}
+function onda1AddHistory(text){
+  const now = Date.now();
+  if(onda1History[0] && onda1History[0].text === text && now - onda1History[0].time < 3000) return;
+  onda1History.unshift({ text: String(text).slice(0, 160), time: now });
+  onda1History = onda1History.slice(0, 60);
+  try{ localStorage.setItem("bnet-history-v1", JSON.stringify(onda1History)); }catch(e){}
+  onda1RenderHistory();
+}
+(function onda1BindHistory(){
+  const b = $("#historyClear");
+  if(b) b.onclick = ()=>{
+    onda1History = [];
+    try{ localStorage.removeItem("bnet-history-v1"); }catch(e){}
+    onda1RenderHistory(); toast("Histórico limpo neste aparelho 🧹");
+  };
+  onda1RenderHistory();
+})();
+
+/* vigia de transições: som + histórico + push-to-talk ao entrar.
+   Só observa o estado que já existe; não mexe em presença/popup. */
+let onda1PrevInCall = false, onda1PrevRoomOn = false;
+let onda1PrevMembers = new Map(), onda1PrevGroups = null, onda1LastCallLabel = "";
+function onda1CallLabel(){
+  if(roomKind === "dm") return "ligação com " + (roomGroupName || "amigo");
+  if(roomKind === "grupo") return (roomGroupName || "grupo") + " · Voz " + roomVoiceChan;
+  return "chamada";
+}
+setInterval(()=>{
+  try{
+    const row = $("#callReactions");
+    if(row) row.classList.toggle("on", !!inCall);
+    if(inCall) onda1LastCallLabel = onda1CallLabel();
+    if(inCall && !onda1PrevInCall){
+      onda1CallSound("join");
+      onda1AddHistory("🟢 Você entrou na chamada (" + onda1LastCallLabel + ")");
+      if(onda1Prefs.ptt && !onda1PttHeld){
+        onda1SetMicEnabled(false);
+        toast("Push-to-talk: mic mutado — segura " + onda1PttLabel() + " pra falar 🎙️");
+      }
+    }else if(!inCall && onda1PrevInCall){
+      onda1CallSound("leave");
+      onda1AddHistory("🔴 Você saiu da chamada (" + (onda1LastCallLabel || "chamada") + ")");
+      onda1PttHeld = false;
+    }
+    onda1PrevInCall = !!inCall;
+
+    const roomOn = roomState === "on";
+    if(roomOn && !onda1PrevRoomOn){
+      onda1PrevMembers = new Map([...members.entries()].filter(([, m])=> !m.self)
+        .map(([pid, m])=> [pid, m.profile && m.profile.name || "Alguém"]));
+    }else if(roomOn){
+      const now = new Map([...members.entries()].filter(([, m])=> !m.self)
+        .map(([pid, m])=> [pid, m.profile && m.profile.name || "Alguém"]));
+      now.forEach((name, pid)=>{
+        if(!onda1PrevMembers.has(pid)){
+          onda1CallSound("join");
+          onda1AddHistory("🟢 " + name + " entrou na chamada (" + onda1CallLabel() + ")");
+        }
+      });
+      onda1PrevMembers.forEach((name, pid)=>{
+        if(!now.has(pid)){
+          onda1CallSound("leave");
+          onda1AddHistory("🔴 " + name + " saiu da chamada (" + onda1CallLabel() + ")");
+        }
+      });
+      onda1PrevMembers = now;
+    }else{
+      onda1PrevMembers = new Map();
+    }
+    onda1PrevRoomOn = roomOn;
+
+    if(typeof groupsLoaded !== "undefined" && groupsLoaded && Array.isArray(myGroups)){
+      const nowG = new Map(myGroups.map(g=> [g.id, g.name || "grupo"]));
+      if(onda1PrevGroups){
+        nowG.forEach((name, id)=>{ if(!onda1PrevGroups.has(id)) onda1AddHistory("👥 Você entrou no grupo " + name); });
+        onda1PrevGroups.forEach((name, id)=>{ if(!nowG.has(id)) onda1AddHistory("👋 Você saiu do grupo " + name); });
+      }
+      onda1PrevGroups = nowG;
+    }
+    onda1ZoomWatchScreen();
+  }catch(e){ /* vigia nunca derruba o app */ }
+}, 450);
+
+/* ---- 2: reações rápidas voando na call ---- */
+const ONDA1_REACTIONS = ["😂", "❤️", "🔥", "👏"];
+function onda1FlyReaction(emoji, name){
+  if(!ONDA1_REACTIONS.includes(emoji)) return;
+  let layer = $("#reactionLayer");
+  if(!layer){
+    layer = document.createElement("div"); layer.id = "reactionLayer"; layer.setAttribute("aria-hidden", "true");
+    document.body.appendChild(layer);
+  }
+  while(layer.children.length >= 24) layer.firstChild.remove();
+  const el = document.createElement("div");
+  el.className = "flyreact";
+  el.style.left = (8 + Math.random() * 80) + "vw";
+  const em = document.createElement("span"); em.className = "em"; em.textContent = emoji;
+  el.appendChild(em);
+  if(name){
+    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = name;
+    el.appendChild(nm);
+  }
+  layer.appendChild(el);
+  setTimeout(()=> el.remove(), 2700);
+}
+function handleCallReaction(d){
+  if(!inCall) return;
+  const emoji = cleanStr(d && d.emoji, 4);
+  const m = d && d._from ? members.get(d._from) : null;
+  onda1FlyReaction(emoji, m && m.profile ? m.profile.name : "");
+}
+(function onda1BindReactions(){
+  document.querySelectorAll("#callReactions button[data-react]").forEach(b=>{
+    b.onclick = ()=>{
+      const emoji = b.dataset.react;
+      onda1FlyReaction(emoji, me ? me.name : "Você");
+      if(roomState === "on") broadcast({ type:"call-reaction", emoji });
+    };
+  });
+})();
+
+/* ---- 3: zoom na tela compartilhada ---- */
+let onda1Zoom = 1, onda1PanX = 0, onda1PanY = 0, onda1ZoomScreenKey = "";
+function onda1ApplyZoom(){
+  const v = $("#screenVideo"), wrap = $("#screenWrap"), pct = $("#screenZoomPct");
+  if(!v || !wrap) return;
+  const frame = wrap.querySelector(".frame");
+  const fw = frame ? frame.clientWidth : 0, fh = frame ? frame.clientHeight : 0;
+  const maxX = Math.max(0, (onda1Zoom - 1) * fw / 2), maxY = Math.max(0, (onda1Zoom - 1) * fh / 2);
+  onda1PanX = Math.max(-maxX, Math.min(maxX, onda1PanX));
+  onda1PanY = Math.max(-maxY, Math.min(maxY, onda1PanY));
+  v.style.transform = onda1Zoom > 1
+    ? "translate(" + onda1PanX + "px," + onda1PanY + "px) scale(" + onda1Zoom + ")"
+    : "";
+  wrap.classList.toggle("zoomed", onda1Zoom > 1);
+  if(pct) pct.textContent = Math.round(onda1Zoom * 100) + "%";
+}
+function onda1SetZoom(z){
+  onda1Zoom = Math.max(1, Math.min(4, Math.round(z * 100) / 100));
+  if(onda1Zoom <= 1){ onda1PanX = 0; onda1PanY = 0; }
+  onda1ApplyZoom();
+}
+function onda1ZoomWatchScreen(){
+  const key = (sharingScreen ? "self" : "") + "|" + (activeScreenPid || "");
+  if(key !== onda1ZoomScreenKey){
+    onda1ZoomScreenKey = key;
+    if(onda1Zoom !== 1) onda1SetZoom(1);
+  }
+}
+(function onda1BindZoom(){
+  const v = $("#screenVideo"), wrap = $("#screenWrap");
+  if(!v || !wrap) return;
+  const zin = $("#screenZoomIn"), zout = $("#screenZoomOut"), zreset = $("#screenZoomReset");
+  [zin, zout, zreset].forEach(b=>{
+    if(!b) return;
+    b.addEventListener("pointerdown", e=> e.stopPropagation());
+    b.addEventListener("click", e=> e.stopPropagation());
+  });
+  if(zin) zin.onclick = ()=> onda1SetZoom(onda1Zoom + .5);
+  if(zout) zout.onclick = ()=> onda1SetZoom(onda1Zoom - .5);
+  if(zreset) zreset.onclick = ()=> onda1SetZoom(1);
+  let drag = null;
+  v.addEventListener("pointerdown", e=>{
+    drag = { x:e.clientX, y:e.clientY, panX:onda1PanX, panY:onda1PanY, moved:false, t:Date.now() };
+    if(onda1Zoom > 1){ try{ v.setPointerCapture(e.pointerId); }catch(err){} }
+  });
+  v.addEventListener("pointermove", e=>{
+    if(!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if(Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
+    if(drag.moved && onda1Zoom > 1){
+      onda1PanX = drag.panX + dx; onda1PanY = drag.panY + dy;
+      onda1ApplyZoom();
+    }
+  });
+  v.addEventListener("pointerup", ()=>{
+    if(drag && !drag.moved && Date.now() - drag.t < 450){
+      onda1SetZoom(onda1Zoom > 1 ? 1 : 2);
+    }
+    drag = null;
+  });
+  v.addEventListener("pointercancel", ()=>{ drag = null; });
+  v.addEventListener("wheel", e=>{
+    if(!e.ctrlKey) return;
+    e.preventDefault();
+    onda1SetZoom(onda1Zoom + (e.deltaY < 0 ? .25 : -.25));
+  }, { passive:false });
+  onda1ApplyZoom();
+})();
+
+/* ---- 6: buscar no chat (canal do grupo e DM) ---- */
+function onda1Norm(s){
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+function onda1Highlight(bubble, query){
+  bubble.querySelectorAll("mark.bnet-mark").forEach(mk=>{
+    mk.replaceWith(document.createTextNode(mk.textContent));
+  });
+  bubble.normalize();
+  if(!query) return;
+  const nq = onda1Norm(query);
+  if(!nq) return;
+  const walker = document.createTreeWalker(bubble, NodeFilter.SHOW_TEXT, {
+    acceptNode: node=>{
+      const p = node.parentElement;
+      if(!p || p.closest(".who") || p.closest(".when") || p.closest("mark")) return NodeFilter.FILTER_REJECT;
+      return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    const text = node.nodeValue;
+    let norm = "", map = [];
+    for(let i = 0; i < text.length; i++){
+      const n = onda1Norm(text[i]);
+      for(let j = 0; j < n.length; j++){ norm += n[j]; map.push(i); }
+    }
+    const ranges = [];
+    let at = norm.indexOf(nq);
+    while(at >= 0){
+      ranges.push([map[at], map[at + nq.length - 1] + 1]);
+      at = norm.indexOf(nq, at + nq.length);
+    }
+    if(!ranges.length) return;
+    const frag = document.createDocumentFragment();
+    let pos = 0;
+    ranges.forEach(([a, b])=>{
+      if(a > pos) frag.appendChild(document.createTextNode(text.slice(pos, a)));
+      const mk = document.createElement("mark");
+      mk.className = "bnet-mark"; mk.textContent = text.slice(a, b);
+      frag.appendChild(mk);
+      pos = b;
+    });
+    if(pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+    node.replaceWith(frag);
+  });
+}
+function onda1SetupChatSearch(inputId, boxId, countId, clearId){
+  const input = $("#" + inputId), box = $("#" + boxId), cnt = $("#" + countId), clr = $("#" + clearId);
+  if(!input || !box) return;
+  let applying = false, timer = 0;
+  function apply(){
+    const q = input.value.trim();
+    const nq = onda1Norm(q);
+    const msgs = [...box.querySelectorAll(".msg")];
+    let shown = 0;
+    applying = true;
+    msgs.forEach(m=>{
+      const hit = !nq || onda1Norm(m.textContent).includes(nq);
+      m.classList.toggle("bnet-hide", !hit);
+      if(hit) shown++;
+      const bubble = m.querySelector(".bubble");
+      if(bubble) onda1Highlight(bubble, hit ? q : "");
+    });
+    box.querySelectorAll(".datesep").forEach(d=> d.classList.toggle("bnet-hide", !!nq));
+    if(cnt) cnt.textContent = q ? (shown ? shown + " de " + msgs.length : "nenhuma") : "";
+    if(clr) clr.style.display = q ? "" : "none";
+    setTimeout(()=>{ applying = false; }, 0);
+  }
+  input.addEventListener("input", ()=>{ clearTimeout(timer); timer = setTimeout(apply, 120); });
+  input.addEventListener("keydown", e=>{
+    if(e.key === "Enter"){
+      e.preventDefault(); apply();
+      const first = box.querySelector(".msg:not(.bnet-hide)");
+      if(first) first.scrollIntoView({ behavior:"smooth", block:"center" });
+    }
+    if(e.key === "Escape"){ input.value = ""; apply(); }
+  });
+  if(clr) clr.onclick = ()=>{ input.value = ""; apply(); input.focus(); };
+  if(typeof MutationObserver !== "undefined"){
+    new MutationObserver(()=>{
+      if(applying || !input.value.trim()) return;
+      clearTimeout(timer); timer = setTimeout(apply, 80);
+    }).observe(box, { childList:true });
+  }
+}
+onda1SetupChatSearch("groupSearchInput", "groupMsgs", "groupSearchCount", "groupSearchClear");
+onda1SetupChatSearch("dmSearchInput", "dmMsgs", "dmSearchCount", "dmSearchClear");
 
 /* ================= início ================= */
 buildPickers();
