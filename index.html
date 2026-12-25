@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-25.12">
+<meta name="bnet-version" content="2026-12-25.13">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -302,7 +302,7 @@ h3.cardt{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
 .paintnote{font-size:12px;color:#b5bac1;font-weight:600;margin-top:8px}
 
 /* toasts */
-#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,430px);pointer-events:none}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:100000;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,430px);pointer-events:none}
 /* na chamada o aviso vai pro topo: nunca tampa os controles de baixo */
 body[data-view="call"] #toasts{top:calc(14px + env(safe-area-inset-top,0px));bottom:auto}
 .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:8px;background:#241c52;color:#fff;font-weight:700;font-size:13.5px;line-height:1.4;padding:10px 8px 10px 15px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.35);text-align:left;animation:tin .25s ease;transition:opacity .3s ease;max-width:100%}
@@ -1151,6 +1151,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
   function isNative(){
     try{
       if(/Electron/i.test(navigator.userAgent || "")) return true;
+      if(window.__bnetNativePopup) return true; /* programa de PC (ponte do preload) */
       var cap = window.Capacitor;
       if(cap && ((typeof cap.isNativePlatform === "function" && cap.isNativePlatform()) ||
          (cap.Plugins && (cap.Plugins.BnetScreen || cap.Plugins.LocalNotifications)))) return true;
@@ -2303,7 +2304,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-25.12";
+const BNET_VERSION = "2026-12-25.13";
 const BNET_UPDATED = "25/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -2331,6 +2332,7 @@ try{
   function safeToReload(){
     try{
       if(typeof inCall !== "undefined" && inCall) return false;
+      if(window.__bnetSending > 0) return false; /* mensagem enviando: nao recarrega no meio */
       const a = document.activeElement;
       if(a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA") && a.value && a.value.trim()) return false;
       for(const id of ["#groupChatInput","#dmChatInput"]){
@@ -2371,6 +2373,7 @@ try{
 function bnetIsNativeApp(){
   try{
     if(/Electron/i.test(navigator.userAgent || "")) return true;
+    if(window.__bnetNativePopup) return true; /* programa de PC (ponte do preload) */
     const cap = window.Capacitor;
     if(cap && ((typeof cap.isNativePlatform === "function" && cap.isNativePlatform()) ||
        (cap.Plugins && (cap.Plugins.BnetScreen || cap.Plugins.LocalNotifications)))) return true;
@@ -6133,6 +6136,8 @@ function firestoreErrorMsg(e){
   const code = (e && e.code) || "";
   if(code === "permission-denied" || code === "firestore/permission-denied")
     return "O Firestore negou o acesso. Se as regras já estão publicadas no console, fecha e abre a BNET pra pegar a versão mais nova (confere a versão na edição de perfil); se continuar, manda print pro Miguel.";
+  if(code === "bnet/timeout")
+    return "O envio demorou demais e nao confirmou (conexao travada?). Confere se a mensagem chegou antes de mandar de novo; se nao chegou, fecha e abre a BNET.";
   if(code === "unavailable" || code === "firestore/unavailable" || code === "auth/network-request-failed")
     return "Sem conexão com o Firebase agora. Confere sua internet e tenta de novo.";
   if(code === "failed-precondition" || code === "firestore/failed-precondition")
@@ -6875,17 +6880,26 @@ function clearDmMsgPhoto(){
   const img=$("#dmMsgPreview"); if(img) img.style.display="none";
   const inp=$("#dmPhoto"); if(inp) inp.value="";
 }
+/* Envio nunca falha calado (.13): excecao antes do Firestore, escrita
+   pendurada sem resposta e reload no meio viravam "so nao manda" sem
+   erro nenhum. Agora tudo cai no catch com aviso e o texto volta. */
+window.__bnetSending = 0;
+function bnetWriteTimeout(promise, ms){
+  return Promise.race([promise,
+    new Promise((_, rej)=> setTimeout(()=> rej({ code:"bnet/timeout" }), ms || 15000))]);
+}
 async function sendDmMessage(text, extra, preview){
   if(!currentDmId || !currentDmUid){ toast("Abre uma conversa privada primeiro.", true); return; }
   if(!requireGroupAccount("pra mandar mensagem privada")) return;
   const image = extra ? "" : dmMsgImage; if(!extra) clearDmMsgPhoto();
-  const quote = takeReplyQuote("dm");
-  const msg = Object.assign({ authorUid:fbUser.uid, author:publicProfile(), text:text||"", image:image||"", time:Date.now(), reactions:{}, channel:"chat-de-texto" },
-    extra || {}, quote ? { quote } : {});
+  window.__bnetSending++;
   try{
-    await ensureDmDoc(currentDmUid);
+    const quote = takeReplyQuote("dm");
+    const msg = Object.assign({ authorUid:fbUser.uid, author:publicProfile(), text:text||"", image:image||"", time:Date.now(), reactions:{}, channel:"chat-de-texto" },
+      extra || {}, quote ? { quote } : {});
+    await bnetWriteTimeout(ensureDmDoc(currentDmUid));
     const ref = FB.doc(FB.collection(fbDb, "dms", currentDmId, "messages"));
-    await FB.setDoc(ref, msg);
+    await bnetWriteTimeout(FB.setDoc(ref, msg));
     notifyPushServer("dm-message", { dmId:currentDmId }, preview||text||"📷 Foto");
     if(quote) clearReply("dm");
     await FB.updateDoc(FB.doc(fbDb, "dms", currentDmId), {
@@ -6895,7 +6909,7 @@ async function sendDmMessage(text, extra, preview){
   }catch(e){
     toast("A mensagem não enviou: " + firestoreErrorMsg(e), true);
     if(text) $("#dmChatInput").value = text;
-  }
+  }finally{ window.__bnetSending--; }
 }
 /* ---- ligação privada 1x1 ---- */
 function stopRinging(){
@@ -8229,14 +8243,15 @@ async function sendGroupMessage(text, extra, preview){
   if(!requireGroupAccount("pra mandar mensagem no grupo")) return;
   const image = extra ? "" : groupMsgImage;
   if(!extra) clearGroupMsgPhoto();
-  const quote = takeReplyQuote("group");
-  const msg = Object.assign({
-    authorUid: fbUser.uid, author: publicProfile(), text: text || "",
-    image: image || "", time: Date.now(), reactions: {}, channel: currentTextChannel
-  }, extra || {}, quote ? { quote } : {});
+  window.__bnetSending++;
   try{
+    const quote = takeReplyQuote("group");
+    const msg = Object.assign({
+      authorUid: fbUser.uid, author: publicProfile(), text: text || "",
+      image: image || "", time: Date.now(), reactions: {}, channel: currentTextChannel
+    }, extra || {}, quote ? { quote } : {});
     const ref = FB.doc(FB.collection(fbDb, "groups", g.id, "messages"));
-    await FB.setDoc(ref, msg);
+    await bnetWriteTimeout(FB.setDoc(ref, msg));
     notifyPushServer("group-message", { groupId:g.id }, preview||text||"📷 Foto");
     if(quote) clearReply("group");
     try{
@@ -8249,7 +8264,7 @@ async function sendGroupMessage(text, extra, preview){
   }catch(e){
     toast("A mensagem não enviou: " + firestoreErrorMsg(e), true);
     if(text) $("#groupChatInput").value = text;
-  }
+  }finally{ window.__bnetSending--; }
 }
 function renderGroupMessages(){
   const box = $("#groupMsgs");
