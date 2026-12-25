@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-25.9">
+<meta name="bnet-version" content="2026-12-25.10">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1034,14 +1034,16 @@ mark.bnet-mark{background:#f5c542;color:#1a1633;border-radius:4px;padding:0 2px}
 /* ===== chat simples no celular (25/12): texto com largura total,
    ações da mensagem discretas por cima (toque na mensagem abre),
    emojis/atalhos compactos sem cobrir a conversa ===== */
-.msg{position:relative}
-.msg>div:nth-child(2){flex:1;min-width:0}
+.msg{position:relative;width:100%;max-width:100%;box-sizing:border-box}
+.msg>.av{flex:none}
+.msg>.msgcol,.msg>div:nth-child(2){flex:1 1 auto;min-width:0}
+.msgs{overflow-x:hidden}
 .msg .bubble{overflow-wrap:break-word;word-break:normal}
 .msg .who{display:flex;align-items:baseline;gap:8px;white-space:nowrap;overflow:hidden}
 .msg .who .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .msg .when{flex:none;white-space:nowrap;margin-left:0}
 .msg .pinchip{flex:none;margin-left:0}
-.msgtools{position:absolute;top:-14px;right:2px;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:2px;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(3px);transition:opacity .15s,transform .15s}
+.msgtools{position:absolute !important;top:-14px;right:2px;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:2px;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(3px);transition:opacity .15s,transform .15s}
 .msg:hover .msgtools,.msg:focus-within .msgtools,.msg.tools-open .msgtools{opacity:1;pointer-events:auto;transform:none}
 .msgtools button{border:0;background:transparent}
 @media (hover:none){.msgtools{opacity:0;pointer-events:none}.msg.tools-open .msgtools{opacity:1;pointer-events:auto}}
@@ -2206,7 +2208,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-25.9";
+const BNET_VERSION = "2026-12-25.10";
 const BNET_UPDATED = "25/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -2219,6 +2221,54 @@ try{
   const rb = document.querySelector("#bnetReloadBtn");
   if(rb) rb.onclick = ()=>{ location.replace(location.href.split("?")[0].split("#")[0] + "?v=" + Date.now()); };
 }catch(e){}
+/* Auto-atualização (25/12): o app aberto por horas ficava preso numa
+   versão velha da página (foi o que espremeu o chat no celular).
+   De tempos em tempos e ao voltar pro app, busca só o comecinho do
+   index (Range, ~2 KB) e, se a versão do servidor for mais nova,
+   recarrega sozinho — nunca no meio de uma chamada nem com texto
+   digitado esperando envio. */
+(function(){
+  let lastCheck = 0, checking = false;
+  function verNum(v){
+    const m = /^(\d{4})-(\d{2})-(\d{2})\.(\d+)$/.exec(String(v||"").trim());
+    return m ? (+m[1])*1e8 + (+m[2])*1e6 + (+m[3])*1e4 + (+m[4]) : 0;
+  }
+  function safeToReload(){
+    try{
+      if(typeof inCall !== "undefined" && inCall) return false;
+      const a = document.activeElement;
+      if(a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA") && a.value && a.value.trim()) return false;
+      for(const id of ["#groupChatInput","#dmChatInput"]){
+        const el = document.querySelector(id);
+        if(el && el.value && el.value.trim()) return false;
+      }
+    }catch(e){}
+    return true;
+  }
+  async function checkNewVersion(){
+    const now = Date.now();
+    if(checking || document.hidden || now - lastCheck < 60000) return;
+    lastCheck = now; checking = true;
+    try{
+      const url = location.href.split("?")[0].split("#")[0];
+      const r = await fetch(url, { cache:"no-store", headers:{ "Range":"bytes=0-2000" } });
+      if(!r.ok && r.status !== 206) return;
+      const txt = await r.text();
+      const m = /name="bnet-version" content="([^"]+)"/.exec(txt);
+      if(!m || verNum(m[1]) <= verNum(BNET_VERSION)) return;
+      if(!safeToReload()){ lastCheck = 0; return; } /* tenta de novo no próximo ciclo */
+      try{
+        const tried = JSON.parse(sessionStorage.getItem("bnet-update-tried") || "{}");
+        if(tried.v === m[1] && now - tried.at < 600000) return; /* sem loop */
+        sessionStorage.setItem("bnet-update-tried", JSON.stringify({ v:m[1], at:now }));
+      }catch(e){}
+      location.replace(url + "?v=" + now);
+    }catch(e){} finally { checking = false; }
+  }
+  setTimeout(checkNewVersion, 30000);
+  setInterval(checkNewVersion, 180000);
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) checkNewVersion(); });
+})();
 /* Navegador x app: o programa de PC (Electron) se identifica no
    user-agent; o Android expoe a ponte Capacitor/BnetScreen. Fora
    disso e navegador comum (inclusive navegador dentro de outro app),
@@ -6706,7 +6756,7 @@ function renderDmMessages(){
     const mine = fbUser && m.authorUid===fbUser.uid;
     return dateSepHTML(m.time, i ? dmMessages[i-1].time : 0) +
       '<div class="msg'+(mine?" mine":"")+'" data-mid="'+esc(m.id)+'">' + avatarHTML(m.author,"sm") +
-      '<div><div class="bubble"><span class="who"><span class="nm">' + esc(mine ? "Você" : m.author.name) + '</span>' +
+      '<div class="msgcol"><div class="bubble"><span class="who"><span class="nm">' + esc(mine ? "Você" : m.author.name) + '</span>' +
       '<span class="when">' + new Date(m.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + "</span>" +
       (m.pinned ? '<span class="pinchip">📌 fixada</span>' : "") + "</span>" +
       quoteHTML(m) + esc(m.text) +
@@ -8136,7 +8186,7 @@ function renderGroupMessages(){
     const canDelete = mine || admin;
     return dateSepHTML(m.time, i ? chanMsgs[i-1].time : 0) +
       '<div class="msg'+(mine?" mine":"")+'" data-mid="'+esc(m.id)+'">' + avatarHTML(m.author,"sm") +
-      '<div><div class="bubble"><span class="who"><span class="nm">' + esc(mine ? "Você" : m.author.name) + '</span>' +
+      '<div class="msgcol"><div class="bubble"><span class="who"><span class="nm">' + esc(mine ? "Você" : m.author.name) + '</span>' +
       '<span class="when">' + new Date(m.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + "</span>" +
       (m.pinned ? '<span class="pinchip">📌 fixada</span>' : "") + "</span>" +
       quoteHTML(m) + esc(m.text) +
