@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-24.10">
+<meta name="bnet-version" content="2026-12-24.16">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -257,35 +257,33 @@ h3.cardt{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
 
 /* ===== popup flutuante da chamada: arrasta pra onde quiser, clica e abre o painel ===== */
 .callfloat{position:fixed;right:14px;top:calc(64px + env(safe-area-inset-top,0px));z-index:55;
-  display:flex;align-items:center;gap:8px;width:262px;max-width:calc(100vw - 20px);padding:9px 10px;
+  display:flex;flex-direction:column;gap:7px;width:min(252px,72vw);padding:9px;
   background:#1e1f22;color:#f2f3f5;border:1px solid rgba(255,255,255,.14);border-radius:16px;
   box-shadow:0 14px 36px rgba(0,0,0,.5);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .callfloat[hidden]{display:none}
 .callfloat.dragging{cursor:grabbing;box-shadow:0 20px 44px rgba(0,0,0,.6)}
 .callfloat.snapping{transition:left .18s ease,top .18s ease}
-.callfloat .cf-main{flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:transparent;color:inherit;text-align:left;padding:0;border:0;cursor:pointer}
-.cf-avs{display:flex;flex:none;padding-left:8px}
-.cf-avs .cf-av{margin-left:-8px;border-radius:50%}
-.cf-avs .av{width:36px;height:36px;font-size:16px;border:2px solid #1e1f22}
-.cf-avs .cf-more{width:36px;height:36px;margin-left:-8px;border-radius:50%;border:2px solid #1e1f22;background:#383a40;color:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
-.cf-av.speaking .av{box-shadow:0 0 0 2.5px #23a55a,0 0 0 4.5px rgba(35,165,90,.4)}
-.cf-texts{min-width:0}
+.cf-head{display:flex;align-items:center;gap:6px;min-width:0}
+.cf-texts{flex:1;min-width:0}
 .cf-title{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cf-sub{font-size:12px;color:#b5bac1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-sub{font-size:11.5px;color:#b5bac1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cf-sub .cf-muted{color:#ff8a80}
-.cf-acts{display:flex;gap:5px;flex:none}
+/* grade quadrada adaptativa: 1=1x1, 2=2x1, 3-4=2x2, 5-6=3x2 (max 6) */
+.cf-grid{display:grid;gap:3px;width:100%;aspect-ratio:1/1;background:#111214;border-radius:12px;overflow:hidden;padding:0;border:0;cursor:pointer}
+.cf-cell{position:relative;overflow:hidden;background:#2b2d31;border-radius:8px;min-width:0;min-height:0}
+.cf-cell video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.cf-cell .cf-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.cf-cell .cf-fallback .av{width:44%;height:auto;aspect-ratio:1/1;font-size:26px}
+.cf-cell .cf-name{position:absolute;left:4px;bottom:4px;max-width:calc(100% - 8px);background:rgba(0,0,0,.62);color:#fff;
+  font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-cell.speaking{box-shadow:inset 0 0 0 3px #23a55a}
+.cf-acts{display:flex;gap:5px;justify-content:center}
 .cf-act{width:38px;height:38px;border-radius:50%;border:0;background:#383a40;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .cf-act svg.ic{width:18px;height:18px}
 .cf-act:hover{filter:brightness(1.2)}
 .cf-act.off{background:#fff;color:#1e1f22}
 .cf-act.hang{background:var(--bad)}
-.cf-act.min{background:#2b2d31;color:#fff;width:34px;font-size:19px;font-weight:800;line-height:1}
-.cf-expand{display:none}
-.callfloat.compact{width:auto;border-radius:99px;padding:7px 9px}
-.callfloat.compact .cf-texts,.callfloat.compact .cf-acts{display:none}
-.callfloat.compact .cf-expand{display:flex;position:absolute;top:-7px;right:-5px;width:22px;height:22px;border-radius:50%;
-  border:2px solid #1e1f22;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:800;padding:0;cursor:pointer}
+.cf-act.min{background:#2b2d31;color:#fff;width:30px;height:30px;font-size:17px;font-weight:800;line-height:1;flex:none}
 @media (min-width:861px){ .callfloat{top:18px} }
 
 /* minigame de pintar em grupo */
@@ -1702,14 +1700,14 @@ service cloud.firestore {
 
 <!-- popup flutuante da chamada (arrastável; clicar abre o painel da chamada) -->
 <div id="callFloat" class="callfloat" hidden role="group" aria-label="Chamada em andamento">
-  <button class="cf-main" id="callFloatMain" type="button" aria-label="Abrir o painel da chamada">
-    <span class="cf-avs" id="callFloatAvs"></span>
+  <div class="cf-head">
     <span class="cf-texts"><span class="cf-title" id="callFloatTitle">Chamada</span><br><span class="cf-sub" id="callFloatSub"></span></span>
-  </button>
+    <button class="cf-act min" id="callFloatClose" type="button" aria-label="Fechar o popup (continua na chamada)" title="Fechar o popup — você continua na chamada">×</button>
+  </div>
+  <button class="cf-grid" id="callFloatMain" type="button" aria-label="Abrir o painel da chamada"><span id="callFloatGrid" style="display:contents"></span></button>
   <div class="cf-acts">
     <button class="cf-act" id="callFloatMute" type="button" aria-label="Mutar ou desmutar"></button>
     <button class="cf-act hang" id="callFloatHang" type="button" aria-label="Sair da chamada"></button>
-    <button class="cf-act min" id="callFloatClose" type="button" aria-label="Fechar o popup (continua na chamada)" title="Fechar o popup — você continua na chamada">×</button>
   </div>
 </div>
 
@@ -1780,7 +1778,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.15";
+const BNET_VERSION = "2026-12-24.16";
 const BNET_UPDATED = "24/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -7367,6 +7365,197 @@ updateCallUI = function(){ _origUpdateCallUI(); refreshUserBar(); refreshCallFlo
    do resto do app: arrasta pra onde quiser (encaixa na borda ao soltar),
    o × encolhe pra uma bolinha, e clicar abre o painel da chamada
    (participantes, mute, câmera, tela, sair). */
+
+/* ===== popup EXTERNO (sai da janela do app) =====
+   PC (Electron): janela always-on-top via ponte __bnetNativePopup.
+   Android: overlay por cima dos outros apps (permissao especial).
+   Navegador Chrome/Edge: Document Picture-in-Picture.
+   Sem nenhum: popup interno quadrado (fallback).
+   Grade quadrada adaptativa ate 6: 1=1x1, 2=2x1, 3-4=2x2, 5-6=3x2.
+   Video se camera ligada, senao avatar/nome, contorno verde falando.
+   Pro nativo vai um quadro composto (canvas) 5x/s; pro PiP vai DOM
+   com os videos de verdade. */
+let cfExternal = ""; /* "" | "native" | "pip" */
+let cfPipWin = null, cfFrameTimer = null, cfGridSig = "";
+const cfVideoEls = new Map(), cfPhotoEls = new Map();
+function cfCols(n){ return n<=1?1:n<=4?2:3; }
+function cfParticipants(){
+  const list=[...members.entries()];
+  const arr=(list.length?list:[[myPeerId||"self",{profile:me,self:true}]]).slice(0,6);
+  return arr.map(([pid,m])=>{
+    const st=m.self?myMediaState():sanitizeMediaState(m.state);
+    const key=m.self?"self":pid;
+    const an=speakAnalysers.get(key);
+    return {pid,name:m.self?"Você":(m.profile.name||"Amigo"),profile:m.profile,self:!!m.self,
+      cam:!!st.cam,mic:st.mic!==false,speaking:!!(an&&an.on)};
+  });
+}
+function cfStreamFor(part){
+  if(part.self) return (localStream&&camOn)?localStream:null;
+  const r=remoteStreams.get(part.pid); if(!r) return null;
+  const vt=r.getVideoTracks()[0];
+  return (vt&&!vt.muted&&part.cam)?r:null;
+}
+function cfVideoEl(part){
+  let v=cfVideoEls.get(part.pid);
+  if(!v){ v=document.createElement("video"); v.muted=true; v.playsInline=true; v.autoplay=true; cfVideoEls.set(part.pid,v); }
+  const stream=cfStreamFor(part);
+  if(stream){ if(v.srcObject!==stream)v.srcObject=stream; const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>{}); }
+  else if(v.srcObject) v.srcObject=null;
+  return stream?v:null;
+}
+function renderCfGridInto(gridEl, doc){
+  const parts=cfParticipants(), n=parts.length, cols=cfCols(n), rows=Math.ceil(n/cols);
+  const sig=parts.map(x=>x.pid+":"+(x.cam?1:0)+":"+(x.mic?1:0)+":"+x.name).join("|");
+  gridEl.style.gridTemplateColumns="repeat("+cols+",1fr)";
+  gridEl.style.gridTemplateRows="repeat("+rows+",1fr)";
+  if(sig!==gridEl._cfSig){
+    gridEl._cfSig=sig; gridEl.innerHTML="";
+    parts.forEach(part=>{
+      const cell=doc.createElement("span"); cell.className="cf-cell"; cell.dataset.cfmember=part.pid;
+      const fb=doc.createElement("span"); fb.className="cf-fallback"; fb.innerHTML=avatarHTML(part.profile);
+      const nm=doc.createElement("span"); nm.className="cf-name"; nm.textContent=part.name+(part.mic?"":" 🔇");
+      cell.appendChild(fb); cell.appendChild(nm); gridEl.appendChild(cell);
+    });
+    for(let i=n;i<cols*rows;i++){ const e=doc.createElement("span"); e.className="cf-cell"; gridEl.appendChild(e); }
+  }
+  [...gridEl.querySelectorAll(".cf-cell[data-cfmember]")].forEach((cell,i)=>{
+    const part=parts[i]; if(!part)return;
+    cell.classList.toggle("speaking",part.speaking);
+    let v=cell.querySelector("video");
+    const stream=cfStreamFor(part);
+    if(stream){
+      if(!v){ v=doc.createElement("video"); v.muted=true; v.playsInline=true; v.autoplay=true; cell.insertBefore(v,cell.firstChild); }
+      if(v.srcObject!==stream)v.srcObject=stream;
+      v.style.display=""; const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>{});
+    }else if(v){ v.style.display="none"; if(v.srcObject)v.srcObject=null; }
+  });
+}
+function cfCompositeFrame(){
+  const parts=cfParticipants(), n=parts.length, cols=cfCols(n), rows=Math.ceil(n/cols);
+  const S=360, cv=cfCompositeFrame._cv||(cfCompositeFrame._cv=document.createElement("canvas"));
+  cv.width=S; cv.height=S;
+  const c=cv.getContext("2d"); c.fillStyle="#111214"; c.fillRect(0,0,S,S);
+  const cw=S/cols, ch=S/rows, gap=3;
+  parts.forEach((part,i)=>{
+    const x=(i%cols)*cw+gap/2, y=Math.floor(i/cols)*ch+gap/2, w=cw-gap, h=ch-gap;
+    c.save(); c.beginPath(); c.roundRect(x,y,w,h,10); c.clip();
+    const v=cfVideoEl(part);
+    if(v&&v.videoWidth){
+      const scale=Math.max(w/v.videoWidth,h/v.videoHeight), dw=v.videoWidth*scale, dh=v.videoHeight*scale;
+      c.drawImage(v,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+    }else{
+      c.fillStyle="#2b2d31"; c.fillRect(x,y,w,h);
+      const photo=safeImg(part.profile.photo);
+      let drew=false;
+      if(photo){
+        let img=cfPhotoEls.get(part.pid);
+        if(!img){ img=new Image(); img.src=photo; cfPhotoEls.set(part.pid,img); }
+        if(img.complete&&img.naturalWidth){
+          const r=Math.min(w,h)*0.30, cx=x+w/2, cy=y+h/2;
+          c.save(); c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.clip();
+          const sc=Math.max((r*2)/img.naturalWidth,(r*2)/img.naturalHeight);
+          c.drawImage(img,cx-img.naturalWidth*sc/2,cy-img.naturalHeight*sc/2,img.naturalWidth*sc,img.naturalHeight*sc);
+          c.restore(); drew=true;
+        }
+      }
+      if(!drew){
+        const r=Math.min(w,h)*0.30, cx=x+w/2, cy=y+h/2;
+        c.fillStyle=/^#[0-9a-fA-F]{6}$/.test(part.profile.color||"")?part.profile.color:"#5865f2";
+        c.beginPath(); c.arc(cx,cy,r,0,Math.PI*2); c.fill();
+        c.fillStyle="#fff"; c.font="700 "+Math.round(r*0.95)+"px system-ui,sans-serif";
+        c.textAlign="center"; c.textBaseline="middle";
+        c.fillText(part.profile.avatar||(part.name||"?").slice(0,1).toUpperCase(),cx,cy+1);
+      }
+    }
+    const label=part.name+(part.mic?"":" 🔇");
+    c.font="700 13px system-ui,sans-serif"; c.textAlign="left"; c.textBaseline="middle";
+    const tw=Math.min(w-10,c.measureText(label).width+14);
+    c.fillStyle="rgba(0,0,0,.62)"; c.beginPath(); c.roundRect(x+5,y+h-24,tw,19,9); c.fill();
+    c.fillStyle="#fff"; c.fillText(label,x+12,y+h-14,tw-12);
+    c.restore();
+    if(part.speaking){ c.strokeStyle="#23a55a"; c.lineWidth=5; c.beginPath(); c.roundRect(x+2,y+2,w-4,h-4,10); c.stroke(); }
+  });
+  try{ return cv.toDataURL("image/jpeg",0.72); }catch(e){ return ""; }
+}
+function cfMuted(){ return !!(localStream&&localStream.getAudioTracks()[0]&&!localStream.getAudioTracks()[0].enabled); }
+function cfTitle(){ return roomKind==="dm"?("📞 "+(roomGroupName||"Ligação")):("🔊 Voz "+roomVoiceChan+" · "+(roomGroupName||"Canal de voz")); }
+function cfPushExternal(){
+  if(cfExternal==="native"&&window.__bnetNativePopup){
+    try{ window.__bnetNativePopup.update({frame:cfCompositeFrame(),muted:cfMuted(),title:cfTitle()}); }catch(e){}
+  }else if(cfExternal==="pip"&&cfPipWin&&!cfPipWin.closed){
+    const g=cfPipWin.document.querySelector("#cfPipGrid");
+    if(g) renderCfGridInto(g,cfPipWin.document);
+    const mb=cfPipWin.document.querySelector("#cfPipMute");
+    if(mb) mb.textContent=cfMuted()?"🔇":"🎤";
+    const t=cfPipWin.document.querySelector("#cfPipTitle");
+    if(t) t.textContent=cfTitle();
+  }
+}
+function cfStartFrameLoop(){ cfStopFrameLoop(); cfPushExternal(); cfFrameTimer=setInterval(cfPushExternal,200); }
+function cfStopFrameLoop(){ if(cfFrameTimer){ clearInterval(cfFrameTimer); cfFrameTimer=null; } }
+function cfHandleAction(action){
+  if(action==="open"){ showView("call"); }
+  else if(action==="mute"){ if(inCall&&localStream)$("#ctlMute").click(); refreshCallFloat(); }
+  else if(action==="hang"){ $("#ctlHang").click(); }
+  else if(action==="close"||action==="closed"){ cfExternal=""; cfStopFrameLoop(); cfPipWin=null; cfSpawned=false; refreshCallFloat(); }
+}
+async function cfOpenExternal(){
+  /* 1) ponte nativa: PC Electron / Android overlay */
+  if(window.__bnetNativePopup&&typeof window.__bnetNativePopup.show==="function"){
+    try{
+      window.__bnetNativePopup.onAction(cfHandleAction);
+      const res=await window.__bnetNativePopup.show({frame:cfCompositeFrame(),muted:cfMuted(),title:cfTitle()});
+      if(res&&res.ok){ cfExternal="native"; cfStartFrameLoop(); return true; }
+      if(res&&res.needsPermission){
+        toast("Pra popup ficar por cima dos outros apps, libera \"exibir sobre outros apps\" pra BNET na tela que abriu, depois toca no Popup de novo. Por enquanto ele fica aqui dentro. 🪟");
+        return false;
+      }
+    }catch(e){}
+    return false;
+  }
+  /* 2) navegador: Document Picture-in-Picture (Chrome/Edge) */
+  if(window.documentPictureInPicture&&typeof window.documentPictureInPicture.requestWindow==="function"){
+    try{
+      const pip=await window.documentPictureInPicture.requestWindow({width:300,height:368});
+      cfPipWin=pip;
+      const d=pip.document;
+      d.title="BNET — chamada";
+      const st=d.createElement("style");
+      st.textContent="body{margin:0;background:#1e1f22;color:#f2f3f5;font-family:system-ui,sans-serif;padding:9px;box-sizing:border-box}"
+        +"#cfPipTitle{font-weight:800;font-size:13px;margin:0 2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+        +".cf-grid{display:grid;gap:3px;width:100%;aspect-ratio:1/1;background:#111214;border-radius:12px;overflow:hidden}"
+        +".cf-cell{position:relative;overflow:hidden;background:#2b2d31;border-radius:8px;min-width:0;min-height:0}"
+        +".cf-cell video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}"
+        +".cf-cell .cf-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}"
+        +".cf-cell .av{width:44%;aspect-ratio:1/1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;overflow:hidden}"
+        +".cf-cell .av img{width:100%;height:100%;object-fit:cover}"
+        +".cf-cell .cf-name{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.62);color:#fff;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:99px}"
+        +".cf-cell.speaking{box-shadow:inset 0 0 0 3px #23a55a}"
+        +".row{display:flex;gap:6px;justify-content:center;margin-top:8px}"
+        +"button{width:40px;height:40px;border-radius:50%;border:0;background:#383a40;color:#fff;font-size:17px;cursor:pointer}"
+        +"button.hang{background:#e03131}";
+      d.head.appendChild(st);
+      d.body.innerHTML='<div id="cfPipTitle"></div><div class="cf-grid" id="cfPipGrid"></div>'
+        +'<div class="row"><button id="cfPipMute" title="Mutar/desmutar">🎤</button>'
+        +'<button class="hang" id="cfPipHang" title="Sair da chamada">📞</button>'
+        +'<button id="cfPipClose" title="Fechar popup (continua na chamada)">×</button></div>';
+      d.querySelector("#cfPipGrid").onclick=()=>cfHandleAction("open");
+      d.querySelector("#cfPipMute").onclick=()=>cfHandleAction("mute");
+      d.querySelector("#cfPipHang").onclick=()=>cfHandleAction("hang");
+      d.querySelector("#cfPipClose").onclick=()=>{ try{pip.close();}catch(e){} };
+      pip.addEventListener("pagehide",()=>{ if(cfExternal==="pip")cfHandleAction("closed"); });
+      cfExternal="pip"; cfStartFrameLoop(); return true;
+    }catch(e){ cfPipWin=null; return false; }
+  }
+  return false;
+}
+function cfCloseExternal(){
+  if(cfExternal==="native"&&window.__bnetNativePopup){ try{ window.__bnetNativePopup.hide(); }catch(e){} }
+  if(cfExternal==="pip"&&cfPipWin){ try{ cfPipWin.close(); }catch(e){} }
+  cfExternal=""; cfPipWin=null; cfStopFrameLoop();
+}
+
 function callFloatVisible(){
   /* Popup LOCAL: so aparece pra quem clicou no botaozinho de janela no
      menu da chamada (ctlPopup), no PC e no mobile. Nao sincroniza pra
@@ -7375,13 +7564,17 @@ function callFloatVisible(){
     && (roomKind === "grupo" || roomKind === "dm")
     && (inCall || roomState === "wait");
 }
-function spawnCallFloat(){
+async function spawnCallFloat(){
   cfSpawned = true;
+  const ext = await cfOpenExternal();
   refreshCallFloat();
-  toast("Popup da chamada na tela 🪟 Arrasta pra onde quiser, clica nele pra abrir o menu da chamada, × fecha sem sair.");
+  toast(ext
+    ? "Popup fora da janela 🪟 Fica por cima dos outros apps — arrasta pra onde quiser, clica pra voltar pra BNET, × fecha sem sair da chamada."
+    : "Popup da chamada na tela 🪟 Arrasta pra onde quiser, clica nele pra abrir o menu da chamada, × fecha sem sair.");
 }
 function closeCallFloat(){
   cfSpawned = false;
+  cfCloseExternal();
   refreshCallFloat();
 }
 function refreshCallFloat(){
@@ -7396,15 +7589,17 @@ function refreshCallFloat(){
     popBtn.setAttribute("aria-pressed", cfSpawned ? "true" : "false");
     popBtn.title = cfSpawned ? "Popup da chamada aberto — toca pra fechar" : "Mostrar o popup da chamada na tela (só pra você)";
   }
-  if(!inCall && roomState !== "wait") cfSpawned = false; /* acabou a chamada: proxima spawna de novo */
+  if(!inCall && roomState !== "wait"){ cfSpawned = false; cfCloseExternal(); } /* acabou a chamada */
   if(!callFloatVisible()){ box.hidden = true; return; }
-  box.hidden = false;
+  box.hidden = !!cfExternal; /* externo aberto: interno some pra nao duplicar */
   const list = [...members.entries()];
-  const shown = list.slice(0, 3);
-  $("#callFloatAvs").innerHTML =
-    (shown.length ? shown.map(([pid,m])=> '<span class="cf-av" data-cfmember="'+esc(pid)+'">'+avatarHTML(m.profile)+"</span>").join("")
-                  : '<span class="cf-av">'+avatarHTML(me)+"</span>")
-    + (list.length > 3 ? '<span class="cf-more">+'+(list.length-3)+"</span>" : "");
+  const gridBtn = $("#callFloatMain"), gridEl = $("#callFloatGrid");
+  if(gridBtn && gridEl){
+    const parts = cfParticipants(), cols = cfCols(parts.length), rows = Math.ceil(parts.length/cols);
+    gridBtn.style.gridTemplateColumns = "repeat("+cols+",1fr)";
+    gridBtn.style.gridTemplateRows = "repeat("+rows+",1fr)";
+    renderCfGridInto(gridEl, document);
+  }
   $("#callFloatTitle").textContent = roomKind === "dm"
     ? "📞 " + (roomGroupName || "Ligação")
     : "🔊 Voz " + roomVoiceChan + " · " + (roomGroupName || "Canal de voz");
@@ -7415,7 +7610,6 @@ function refreshCallFloat(){
     : (n > 1 ? n + " na chamada" : "só você por enquanto")
       + (muted ? ' · <span class="cf-muted">você está mutado</span>' : "")
       + (sharingScreen ? " · compartilhando tela" : "")
-      + " · toca pra abrir o menu"
       + " · v" + BNET_VERSION;
   const muteBtn = $("#callFloatMute");
   muteBtn.innerHTML = muted ? IC.micOff : IC.mic;
@@ -7486,10 +7680,8 @@ function clampCallFloat(){
   const minBtn = $("#callMinimize");
   if(minBtn) minBtn.onclick = ()=>{
     /* minimiza: spawna o popup e volta pra onde a pessoa estava */
-    cfSpawned = true;
     showView(lastNonCallView && lastNonCallView !== "call" ? lastNonCallView : (roomKind === "grupo" ? "grupo" : "feed"));
-    refreshCallFloat();
-    toast("Chamada minimizada — ela continua no popup. Clica nele pra abrir o menu. 🔊");
+    spawnCallFloat();
   };
 })();
 
