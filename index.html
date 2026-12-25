@@ -2176,7 +2176,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-25.6";
+const BNET_VERSION = "2026-12-25.7";
 const BNET_UPDATED = "25/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -2796,14 +2796,14 @@ function notifyUser(title, body, tag, onClick, kind){
 function pageInBackground(){ return document.hidden || !document.hasFocus(); }
 
 /* ================= push com app fechado (onda 4, item 20) =================
-   LIGADO em 25/12/2026: chave VAPID colada, Worker bnet-push no ar
+   LIGADO em 25/12/2026: chave VAPID colada, Worker bnet-push2 no ar
    (Cloudflare, secret da conta de serviço guardado lá) e APK Android
    com FCM (google-services.json). Token fica em users/{uid}.pushTokens
    (array no doc do dono) e também em users/{uid}/pushTokens/{hash};
    o Worker lê os dois. Quem dispara é o Worker: mensagem de grupo/DM
    e início de ligação chamam notifyPushServer (fire-and-forget). */
 const BNET_PUSH_VAPID_KEY = "BHFQK0t04m0hjXASPjGw_ylCnxHpYvxekKd2OUMQKQH2FggtYByV59j9CNXhAF5WnmZisbYC6tcBV4wCSW6TA8g";
-const BNET_PUSH_WORKER_URL = "https://bnet-push.miguelbastosdeaguiar30.workers.dev";
+const BNET_PUSH_WORKER_URL = "https://bnet-push2.miguelbastosdeaguiar30.workers.dev";
 let pushMessaging = null, pushTokenAtual = "";
 function pushIntent(){ try{ return localStorage.getItem("bnet-push-enabled")==="1"; }catch(e){ return false; } }
 function setPushIntent(on){ try{ localStorage.setItem("bnet-push-enabled", on?"1":"0"); }catch(e){} }
