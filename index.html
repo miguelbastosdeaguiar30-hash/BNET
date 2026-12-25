@@ -2176,7 +2176,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-25.3";
+const BNET_VERSION = "2026-12-25.4";
 const BNET_UPDATED = "25/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -2203,6 +2203,13 @@ function bnetIsNativeApp(){
   return false;
 }
 function bnetIsBrowser(){ return !bnetIsNativeApp(); }
+function bnetIsAndroidApp(){
+  try{
+    if(window.__bnetIsAndroidApp) return true;
+    const cap = window.Capacitor;
+    return !!(cap && cap.Plugins && cap.Plugins.BnetScreen);
+  }catch(e){ return false; }
+}
 /* A tela Xeque-mate (bloqueio do navegador) roda num script logo
    apos o overlay, no inicio do body — aqui nao precisa de nada. */
 let restoreMutedAfterRejoin = false;
@@ -6202,9 +6209,31 @@ $("#googleBtn").onclick = async ()=>{
   const btn = $("#googleBtn");
   btn.disabled = true;
   try{
-    const provider = new FB.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt:"select_account" });
-    await FB.signInWithPopup(fbAuth, provider);
+    if(bnetIsAndroidApp()){
+      /* Android: login NATIVO (seletor de conta do sistema). O fluxo
+         web (popup/redirect) quebra no WebView com "missing initial
+         state" — nunca tentar popup aqui. */
+      if(typeof window.__bnetGoogleSignIn !== "function"){
+        showAuthError("Atualiza o app da BNET pra entrar com o Google — ou entra com e-mail e senha aqui em cima.");
+        return;
+      }
+      const res = await window.__bnetGoogleSignIn();
+      if(!res || !res.ok || !res.idToken){
+        const code = res ? Number(res.code) : 0;
+        if(code === 12501) showAuthError("Login com Google cancelado. Tenta de novo ou entra com e-mail e senha.");
+        else if(code === 10) showAuthError("O login com Google ainda não foi liberado neste aparelho. Entra com e-mail e senha por enquanto.");
+        else if(code === -100) showAuthError("Atualiza o app da BNET pra entrar com o Google — ou entra com e-mail e senha aqui em cima.");
+        else showAuthError("Não consegui entrar com o Google agora. Tenta de novo ou entra com e-mail e senha.");
+        return;
+      }
+      const credential = FB.GoogleAuthProvider.credential(res.idToken);
+      await FB.signInWithCredential(fbAuth, credential);
+    }else{
+      /* PC (Electron): popup continua como sempre foi. */
+      const provider = new FB.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt:"select_account" });
+      await FB.signInWithPopup(fbAuth, provider);
+    }
   }catch(e){
     showAuthError(authErrorMsg(e));
   }finally{
