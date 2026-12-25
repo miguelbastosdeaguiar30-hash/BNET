@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-24.19">
+<meta name="bnet-version" content="2026-12-24.20">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1150,6 +1150,17 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <div class="field"><label for="setMic">🎙️ Microfone</label><select id="setMic"></select></div>
             <div class="field" style="grid-column:1/-1"><label for="setOut">🔊 Saída de áudio (onde você ouve)</label><select id="setOut"></select></div>
           </div>
+          <div class="onda1row" style="margin-top:12px">
+            <button class="tglbtn on" id="noiseToggleSet" type="button" aria-pressed="true">🎙️ Supressão de ruído: ligada</button>
+            <label class="note" for="screenQualitySet" style="font-weight:800">🖥️ Qualidade da tela compartilhada</label>
+            <select id="screenQualitySet" aria-label="Qualidade da tela compartilhada">
+              <option value="720p30">720p · 30fps (leve)</option>
+              <option value="1080p30">1080p · 30fps</option>
+              <option value="1080p60">1080p · 60fps (pesado)</option>
+              <option value="original">Original (sem limite)</option>
+            </select>
+          </div>
+          <p class="note" id="noiseStatus" style="margin:8px 0 0">Supressão ligada: corta ruído de fundo, eco e ajusta o volume do mic. Desligada: sua voz vai crua (bom pra música/instrumento, ruim com ventilador). Vale na hora, mesmo no meio da chamada, sem sair dela. No app Android a tela tem teto de ~15–20fps pela ponte de captura, mesmo escolhendo 60.</p>
           <video class="devpreview" id="devPreview" autoplay playsinline muted></video>
           <div class="micmeter" aria-hidden="true"><i id="micLevel"></i></div>
           <p class="note" id="devNote" style="margin:8px 0 0">Toca em “Testar aparelhos” pra ver sua câmera, o nível do microfone e os nomes certos dos aparelhos.</p>
@@ -1167,7 +1178,11 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <button class="btn ghost small" id="notifTestBtn" type="button">Mandar uma de teste</button>
           </div>
           <div class="togglerow" id="notifToggles"></div>
-          <p class="note" style="margin:10px 0 0">Com o app/site aberto (mesmo em segundo plano) funciona. Com tudo fechado, notificação push exigiria servidor de push — a BNET ainda não tem isso, então não prometo milagre. No app Android, se o sistema não deixar, precisa recompilar o APK com permissão de notificação.</p>
+          <div class="onda1row" style="margin-top:12px">
+            <button class="tglbtn" id="pushToggle" type="button" aria-pressed="false">📲 Push com app fechado: desligado</button>
+          </div>
+          <p class="note" id="pushStatus" style="margin:8px 0 0">Push com tudo fechado ainda está em preparação: o cliente já está pronto, mas faltam a chave VAPID do Firebase, o arquivo do app Android e quem envia (servidor). Liga aqui pra deixar sua intenção salva — quando o Miguel concluir a configuração, passa a funcionar sem atualizar a BNET.</p>
+          <p class="note" style="margin:10px 0 0">Com o app/site aberto (mesmo em segundo plano) as notificações acima já funcionam. Com tudo fechado, só o push (acima) alcança — e ele só funciona depois da configuração do Firebase/servidor, sem milagre.</p>
         </div>
         <div class="settings-sec" id="onda1Settings">
           <h3>🎨 Tema do app</h3>
@@ -1455,6 +1470,9 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <div class="field"><label for="callMic">🎙️ Microfone</label><select id="callMic"></select></div>
             <div class="field" style="grid-column:1/-1"><label for="callOut">🔊 Saída de áudio</label><select id="callOut"></select></div>
           </div>
+          <div class="onda1row" style="margin-top:10px">
+            <button class="tglbtn on" id="noiseToggleCall" type="button" aria-pressed="true">🎙️ Supressão de ruído: ligada</button>
+          </div>
           <p class="note" style="color:rgba(255,255,255,.75);margin:10px 0 0">Troca na hora, sem sair da chamada. A escolha fica salva neste aparelho.</p>
         </div>
         <div id="diagPanel" class="diagpanel" style="display:none" role="status" aria-label="Diagnóstico do áudio da chamada">
@@ -1480,6 +1498,12 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
         </div>
         <div class="controls" id="shareAudioRow" style="display:flex;justify-content:center;margin-top:8px">
           <button class="btn ghost small" id="shareAudioToggle" type="button" aria-pressed="true" title="Transmitir o som do sistema junto com a tela compartilhada"></button>
+          <select id="screenQualityCall" aria-label="Qualidade da tela compartilhada" title="Qualidade da tela compartilhada">
+            <option value="720p30">Tela 720p30</option>
+            <option value="1080p30">Tela 1080p30</option>
+            <option value="1080p60">Tela 1080p60</option>
+            <option value="original">Tela original</option>
+          </select>
           <button class="btn small" id="gamesOpen" type="button" aria-label="Minigames pra passar o tempo na chamada" title="Minigames pra passar o tempo na chamada">🎮 Minigames</button>
           <button class="btn ghost small" id="secretMusicBtn" type="button" style="display:none" title="Música secreta (só o dono do grupo vê)">🎵</button>
         </div>
@@ -2112,7 +2136,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.19";
+const BNET_VERSION = "2026-12-24.20";
 const BNET_UPDATED = "24/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -2190,7 +2214,7 @@ let groupMsgImage = "", confirmCb = null, presenceTimer = null, deafened = false
    celular numa saída que só existe no celular -- o contorno verde
    acendia (a voz chegava) mas não saía som nenhum. Na conta
    (users/{uid}.devicePrefs) ficam só as notificações. */
-let devicePrefs = { micId:"", camId:"", outId:"", notif:{ enabled:true, sound:true, messages:true, calls:true, groups:true } };
+let devicePrefs = { micId:"", camId:"", outId:"", noiseCancel:true, screenQuality:"1080p30", notif:{ enabled:true, sound:true, messages:true, calls:true, groups:true } };
 let deviceList = { audioinput:[], videoinput:[], audiooutput:[] };
 let localPrefsUid = "";
 function localDeviceKey(uid){ return "bnet-devices:" + (uid || "este-aparelho"); }
@@ -2200,18 +2224,22 @@ function readLocalDeviceIds(uid){
     if(!raw) return null;
     const d = JSON.parse(raw);
     if(!d || typeof d !== "object") return null;
-    return { micId:cleanStr(d.micId,200), camId:cleanStr(d.camId,200), outId:cleanStr(d.outId,200) };
+    return { micId:cleanStr(d.micId,200), camId:cleanStr(d.camId,200), outId:cleanStr(d.outId,200),
+      noiseCancel:d.noiseCancel!==false,
+      screenQuality:["720p30","1080p30","1080p60","original"].includes(d.screenQuality) ? d.screenQuality : "1080p30" };
   }catch(e){ return null; }
 }
 function loadLocalDeviceIds(uid){
-  const ids = readLocalDeviceIds(uid) || (uid ? readLocalDeviceIds("") : null) || { micId:"", camId:"", outId:"" };
+  const ids = readLocalDeviceIds(uid) || (uid ? readLocalDeviceIds("") : null) || { micId:"", camId:"", outId:"", noiseCancel:true, screenQuality:"1080p30" };
   devicePrefs.micId = ids.micId; devicePrefs.camId = ids.camId; devicePrefs.outId = ids.outId;
+  devicePrefs.noiseCancel = ids.noiseCancel!==false;
+  devicePrefs.screenQuality = ids.screenQuality || "1080p30";
   audioOutId = devicePrefs.outId || "";
 }
 function saveLocalDeviceIds(){
   try{
     localStorage.setItem(localDeviceKey(localPrefsUid),
-      JSON.stringify({ micId:devicePrefs.micId, camId:devicePrefs.camId, outId:devicePrefs.outId }));
+      JSON.stringify({ micId:devicePrefs.micId, camId:devicePrefs.camId, outId:devicePrefs.outId, noiseCancel:devicePrefs.noiseCancel, screenQuality:devicePrefs.screenQuality }));
   }catch(e){ /* sem localStorage: a escolha vale nesta sessão */ }
 }
 loadLocalDeviceIds("");
@@ -2246,7 +2274,7 @@ function applyDevicePrefs(d){
   if(typeof fbUser !== "undefined" && fbUser && fbUser.uid) localPrefsUid = fbUser.uid;
   loadLocalDeviceIds(localPrefsUid);
   refreshDeviceList().then(()=>{ remoteAudioEls.forEach(el=> applySinkTo(el, true)); const sv=$("#screenVideo"); if(sv) applySinkTo(sv, true); });
-  refreshDeviceSelects(); renderNotifSettings();
+  refreshDeviceSelects(); renderNotifSettings(); renderMediaPrefs();
   if(cloud.micId || cloud.camId || cloud.outId) saveDevicePrefs();
 }
 function saveDevicePrefs(){
@@ -2263,9 +2291,110 @@ function saveDevicePrefs(){
   }, 400);
 }
 function audioConstraints(){
-  const a = { echoCancellation:true, noiseSuppression:true, autoGainControl:true };
+  const on = devicePrefs.noiseCancel!==false;
+  const a = { echoCancellation:on, noiseSuppression:on, autoGainControl:on };
   if(devicePrefs.micId) a.deviceId = { ideal:devicePrefs.micId };
   return a;
+}
+/* ---- supressão de ruído + qualidade da tela (onda 4) ----
+   Escolhas DESTE aparelho (localStorage, junto dos ids). Ruído ligado =
+   eco+ruído+ganho do navegador; desligado = mic cru. Trocar no meio da
+   chamada tenta applyConstraints e, se o navegador ignorar, captura uma
+   trilha nova e troca nos senders (replaceTrack) preservando mudo/PTT,
+   sem derrubar a chamada. Sem gate WebAudio: o vigia de áudio e os
+   caminhos de troca/religar assumem a trilha crua no localStream, e um
+   gate no meio arriscava a voz sumir (bug que já mordeu antes). */
+function renderMediaPrefs(){
+  const on = devicePrefs.noiseCancel!==false;
+  ["#noiseToggleSet","#noiseToggleCall"].forEach(sel=>{
+    const b=$(sel); if(!b) return;
+    b.textContent = on ? "🎙️ Supressão de ruído: ligada" : "🎙️ Supressão de ruído: desligada (mic cru)";
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  ["#screenQualitySet","#screenQualityCall"].forEach(sel=>{
+    const el=$(sel); if(el && el.value!==devicePrefs.screenQuality) el.value=devicePrefs.screenQuality;
+  });
+}
+async function applyNoiseCancel(){
+  renderMediaPrefs();
+  const t = (typeof micTrack==="function") ? micTrack() : null;
+  if(localStream && t && t.readyState==="live"){
+    const on = devicePrefs.noiseCancel!==false;
+    let applied = false;
+    try{
+      await t.applyConstraints({ echoCancellation:on, noiseSuppression:on, autoGainControl:on });
+      const ms = t.getSettings ? t.getSettings() : {};
+      applied = !!ms.noiseSuppression===on && !!ms.echoCancellation===on;
+    }catch(e){ applied=false; }
+    if(!applied){
+      try{
+        const s = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints(), video:false });
+        const nt = s.getAudioTracks()[0];
+        if(nt){
+          nt.enabled = t.enabled; /* preserva mudo e push-to-talk */
+          localStream.removeTrack(t); localStream.addTrack(nt);
+          watchMicTrack(nt); dropAnalyser("self");
+          await replaceAudioTrackEverywhere(nt);
+          t.stop();
+        }
+      }catch(e){ console.warn("Supressão de ruído", e); }
+    }
+    broadcastMediaState(); updateCallUI();
+  }
+  if(settingsStream) startDeviceTest(true);
+}
+function toggleNoiseCancel(){
+  devicePrefs.noiseCancel = !(devicePrefs.noiseCancel!==false);
+  saveLocalDeviceIds();
+  toast(devicePrefs.noiseCancel
+    ? "Supressão de ruído ligada 🎙️ Fundo e eco cortados."
+    : "Supressão desligada: microfone cru 🎙️ (bom pra música, o fundo vai junto)");
+  applyNoiseCancel();
+}
+function screenQualitySpec(){
+  switch(devicePrefs.screenQuality){
+    case "720p30": return { width:1280, height:720, fps:30, label:"720p30" };
+    case "1080p60": return { width:1920, height:1080, fps:60, label:"1080p60" };
+    case "original": return { width:0, height:0, fps:60, label:"original" };
+    default: return { width:1920, height:1080, fps:30, label:"1080p30" };
+  }
+}
+function screenVideoConstraints(){
+  const q = screenQualitySpec();
+  if(!q.width) return { frameRate:{ ideal:60, max:60 } };
+  return { width:{ ideal:q.width, max:q.width }, height:{ ideal:q.height, max:q.height },
+           frameRate:{ ideal:q.fps, max:q.fps } };
+}
+async function setScreenQuality(v){
+  if(!["720p30","1080p30","1080p60","original"].includes(v)) return;
+  devicePrefs.screenQuality = v; saveLocalDeviceIds(); renderMediaPrefs();
+  const label = screenQualitySpec().label;
+  if(sharingScreen && screenStream){
+    let live = false;
+    const vt = screenStream.getVideoTracks()[0];
+    if(vt && vt.applyConstraints){
+      try{ await vt.applyConstraints(screenVideoConstraints()); live=true; }catch(e){}
+      try{ vt.contentHint = devicePrefs.screenQuality==="1080p60" ? "motion" : "detail"; }catch(e){}
+    }
+    /* app Android: fps/qualidade JPEG mudam ao vivo; resolução, na próxima */
+    try{
+      if(typeof window.__bnetSetScreenQuality==="function"){
+        const q=screenQualitySpec();
+        const r=await window.__bnetSetScreenQuality({ maxWidth:q.width?Math.min(q.width,1080):1080, fps:q.fps });
+        if(r && r.ok) live=true;
+      }
+    }catch(e){}
+    toast(live ? "Qualidade da tela: " + label + " 🖥️ (aplicado agora; resolução pode só valer ao compartilhar de novo)"
+               : "Qualidade da tela: " + label + " 🖥️ Vale na próxima vez que compartilhar.");
+  }else{
+    toast("Qualidade da tela: " + label + " 🖥️ Vale quando compartilhar.");
+  }
+}
+function bindMediaPrefs(){
+  ["#noiseToggleSet","#noiseToggleCall"].forEach(sel=>{ const b=$(sel); if(b) b.onclick=toggleNoiseCancel; });
+  ["#screenQualitySet","#screenQualityCall"].forEach(sel=>{ const el=$(sel); if(el) el.onchange=()=>setScreenQuality(el.value); });
+  renderMediaPrefs();
 }
 function videoConstraints(){
   const v = { width:{ ideal:1280 }, height:{ ideal:720 } };
@@ -2403,7 +2532,7 @@ function reacquireMic(mode){
        vários Androids. */
     let ladder = mode === "silencio"
       ? [{ echoCancellation:true, noiseSuppression:false, autoGainControl:false }, true, audioConstraints()]
-      : [audioConstraints(), { echoCancellation:true }, true];
+      : [audioConstraints(), { echoCancellation:devicePrefs.noiseCancel!==false }, true];
     if(mode === "silencio" && micHealCount > 1)
       ladder = ladder.slice(micHealCount - 1).concat(ladder.slice(0, micHealCount - 1));
     if(old){ localStream.removeTrack(old); try{ old.stop(); }catch(e){} }
@@ -2560,9 +2689,11 @@ function wavHeader(samples, sr){
   return b;
 }
 function bindDeviceSelects(){
+  bindMediaPrefs();
   [["#setCam","#callCam",switchCam],["#setMic","#callMic",switchMic],["#setOut","#callOut",switchOutput]].forEach(([a,b,fn])=>{
     [a,b].forEach(sel=>{ const el=$(sel); if(el) el.onchange = ()=> fn(el.value); });
   });
+  const pt=$("#pushToggle"); if(pt) pt.onclick = togglePush;
   const t=$("#devTestBtn"); if(t) t.onclick = ()=> startDeviceTest(false);
   const st=$("#devStopBtn"); if(st) st.onclick = stopDeviceTest;
   const snd=$("#devSoundBtn"); if(snd) snd.onclick = testOutputSound;
@@ -2576,6 +2707,7 @@ function capacitorNotifPlugin(){
     return (p && typeof p.schedule === "function") ? p : null; }catch(e){ return null; }
 }
 function renderNotifSettings(){
+  renderPushSettings();
   const st = $("#notifStatus"), btn = $("#notifPermBtn"), box = $("#notifToggles");
   if(box){
     const items = [["enabled","Notificações"],["messages","Conversas privadas"],["calls","Ligações"],["groups","Grupos e menções"],["sound","Som"]];
@@ -2625,6 +2757,122 @@ function notifyUser(title, body, tag, onClick, kind){
   }catch(e){ console.warn("Notification", e); }
 }
 function pageInBackground(){ return document.hidden || !document.hasFocus(); }
+
+/* ================= push com app fechado (onda 4, item 20) =================
+   Cliente PRONTO, mas push de verdade precisa de três peças fora daqui:
+   1) chave VAPID (Firebase Console > Configurações do projeto > Cloud
+      Messaging > Certificados push da Web) -> colar em BNET_PUSH_VAPID_KEY;
+   2) quem envia: o Worker em push-worker.js publicado (Cloudflare, grátis,
+      sem Blaze) com o secret da conta de serviço -> URL em
+      BNET_PUSH_WORKER_URL. Sem remetente, ninguém dispara o push;
+   3) Android: google-services.json do console + plugin FCM num APK novo.
+   Enquanto faltar peça, o toggle salva a intenção e explica o que falta,
+   sem fingir que funciona. Token web fica em users/{uid}.pushTokens
+   (array; documento do próprio dono, regra atual já permite). */
+const BNET_PUSH_VAPID_KEY = "";   /* <- chave pública VAPID do Firebase */
+const BNET_PUSH_WORKER_URL = "";  /* <- URL do Worker que envia (push-worker.js) */
+let pushMessaging = null, pushTokenAtual = "";
+function pushIntent(){ try{ return localStorage.getItem("bnet-push-enabled")==="1"; }catch(e){ return false; } }
+function setPushIntent(on){ try{ localStorage.setItem("bnet-push-enabled", on?"1":"0"); }catch(e){} }
+function pushTokenSaved(){ try{ return localStorage.getItem("bnet-push-token-ok")==="1"; }catch(e){ return false; } }
+function renderPushSettings(){
+  const b=$("#pushToggle"), st=$("#pushStatus"); if(!b) return;
+  const on=pushIntent();
+  b.textContent = on ? "📲 Push com app fechado: ligado" : "📲 Push com app fechado: desligado";
+  b.classList.toggle("on", on);
+  b.setAttribute("aria-pressed", on?"true":"false");
+  if(!st) return;
+  if(!on){
+    st.textContent = "Desligado. Ligando, este aparelho fica pronto pra receber aviso de mensagem e ligação mesmo com a BNET fechada — assim que a configuração do Firebase/servidor estiver concluída.";
+  }else if(bnetIsNativeApp() && /Android/i.test(navigator.userAgent||"")){
+    st.textContent = "Intenção salva ✅ No app Android ainda falta o Miguel baixar o google-services.json do Firebase e sair um APK novo com FCM — até lá, push com app fechado não chega no celular (com app aberto/minimizado, as notificações normais funcionam).";
+  }else if(!BNET_PUSH_VAPID_KEY){
+    st.textContent = "Intenção salva ✅ Falta a chave VAPID: Firebase Console → projeto bnet-bfcff → ⚙️ Configurações do projeto → aba Cloud Messaging → Certificados push da Web → Gerar par de chaves → manda a chave pública pro Muse colar aqui. Sem ela o navegador não registra o aparelho.";
+  }else if(!pushTokenSaved()){
+    st.textContent = "Chave VAPID presente, mas este aparelho ainda não registrou o token. Desliga e liga de novo aceitando a permissão de notificação (precisa estar logado).";
+  }else if(!BNET_PUSH_WORKER_URL){
+    st.textContent = "Aparelho registrado ✅ Falta quem envia: publicar o push-worker.js (Cloudflare) com a chave de conta de serviço do Firebase e colar a URL aqui. Sem remetente, o push não dispara.";
+  }else{
+    st.textContent = "Push ativo neste aparelho ✅ Mensagem e ligação avisam mesmo com a BNET fechada.";
+  }
+}
+async function registerWebPushToken(){
+  /* Só chamado com intenção explícita (toggle) ou restauração pós-login
+     de quem já ligou e já deu permissão. Nunca pede permissão sozinho. */
+  if(!BNET_PUSH_VAPID_KEY || !fbUser || !FB) return false;
+  if(!("serviceWorker" in navigator) || !notifSupported()) return false;
+  if(Notification.permission!=="granted") return false;
+  try{
+    const base="https://www.gstatic.com/firebasejs/10.12.2/";
+    const [appM,msgM]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-messaging.js")]);
+    if(!(await msgM.isSupported().catch(()=>false))) return false;
+    const app=appM.getApps().length?appM.getApp():appM.initializeApp(firebaseConfig);
+    pushMessaging=msgM.getMessaging(app);
+    const reg=await navigator.serviceWorker.register(new URL("firebase-messaging-sw.js", location.href).href);
+    const token=await msgM.getToken(pushMessaging,{ vapidKey:BNET_PUSH_VAPID_KEY, serviceWorkerRegistration:reg });
+    if(!token) return false;
+    pushTokenAtual=token;
+    await FB.setDoc(FB.doc(fbDb,"users",fbUser.uid),
+      { pushTokens:FB.arrayUnion(token) },{ merge:true });
+    try{ localStorage.setItem("bnet-push-token-ok","1"); }catch(e){}
+    msgM.onMessage(pushMessaging,payload=>{
+      const n=(payload&&payload.notification)||{};
+      if(pageInBackground()) notifyUser(n.title||"BNET", n.body||"Nova mensagem","bnet-push",null,"messages");
+    });
+    return true;
+  }catch(e){ console.warn("Push web",e); return false; }
+}
+async function togglePush(){
+  if(pushIntent()){
+    setPushIntent(false);
+    try{ localStorage.removeItem("bnet-push-token-ok"); }catch(e){}
+    if(pushTokenAtual && fbUser && FB){
+      FB.setDoc(FB.doc(fbDb,"users",fbUser.uid),
+        { pushTokens:FB.arrayRemove(pushTokenAtual) },{ merge:true }).catch(()=>{});
+      pushTokenAtual="";
+    }
+    renderPushSettings();
+    toast("Push com app fechado desligado neste aparelho.");
+    return;
+  }
+  setPushIntent(true);
+  renderPushSettings();
+  if(bnetIsNativeApp() && /Android/i.test(navigator.userAgent||"")){
+    toast("Intenção salva 📲 No Android falta o google-services.json + APK novo com FCM — o passo a passo tá nas configurações.", true);
+    return;
+  }
+  if(!fbUser){ toast("Entra na sua conta primeiro: o push é registrado na conta 📲", true); return; }
+  if(!BNET_PUSH_VAPID_KEY){
+    toast("Intenção salva 📲 Falta a chave VAPID do Firebase — passo a passo aqui nas configurações de notificações.", true);
+    return;
+  }
+  if(notifSupported() && Notification.permission==="default"){
+    try{ await Notification.requestPermission(); }catch(e){}
+  }
+  const ok=await registerWebPushToken();
+  renderPushSettings();
+  toast(ok ? (BNET_PUSH_WORKER_URL ? "Push ativo neste aparelho 📲✅" : "Aparelho registrado 📲 Falta publicar quem envia (Worker) pra disparar.")
+           : "Não consegui registrar o push aqui (permissão negada ou navegador sem suporte).", !ok);
+}
+function restorePushIfEnabled(){
+  renderPushSettings();
+  if(pushIntent() && BNET_PUSH_VAPID_KEY && notifSupported() && Notification.permission==="granted")
+    registerWebPushToken().then(()=>renderPushSettings());
+}
+/* Avisa o remetente (Worker) pra disparar push pros outros. Sem URL
+   configurada, não faz nada. Nunca bloqueia o envio da mensagem. */
+function notifyPushServer(kind, ids, preview){
+  if(!BNET_PUSH_WORKER_URL || !fbUser) return;
+  try{
+    fbUser.getIdToken().then(idToken=>fetch(BNET_PUSH_WORKER_URL,{
+      method:"POST",
+      headers:{ "Authorization":"Bearer "+idToken, "Content-Type":"application/json" },
+      body:JSON.stringify(Object.assign({ kind, preview:String(preview||"").slice(0,120) }, ids||{})),
+      keepalive:true
+    })).catch(()=>{});
+  }catch(e){}
+}
+
 
 
 function toast(msg, err, kind){
@@ -5254,7 +5502,7 @@ async function shareScreen(){
   }
   let stream;
   try{
-    stream = await navigator.mediaDevices.getDisplayMedia({ video:{ frameRate:{ ideal:30, max:30 } }, audio: shareWithAudio });
+    stream = await navigator.mediaDevices.getDisplayMedia({ video:screenVideoConstraints(), audio: shareWithAudio });
   }catch(e){
     if(e && e.name === "NotAllowedError"){
       toast("Compartilhamento cancelado ou negado. No celular isso é comum — tenta pelo PC ou pelo app Android, ou compartilha a câmera no vídeo.", true);
@@ -5270,7 +5518,7 @@ async function shareScreen(){
   if(shareWithAudio && !stream.getAudioTracks().length)
     toast("Tela compartilhada sem som: o navegador/aparelho não entregou o áudio (no PC, marca a caixinha de áudio no seletor).", true);
   const vt = stream.getVideoTracks()[0];
-  if(vt){ try{ vt.contentHint = "detail"; }catch(e){} vt.onended = ()=> stopScreenShare(false); }
+  if(vt){ try{ vt.contentHint = devicePrefs.screenQuality==="1080p60" ? "motion" : "detail"; }catch(e){} vt.onended = ()=> stopScreenShare(false); }
   showView("call");
   renderRemoteScreen();
   updateCallUI();
@@ -5638,6 +5886,7 @@ async function onFbUser(user){
       applyDevicePrefs(data.devicePrefs);
       enterWithProfile(sanitizeProfile(data), false);
       startCloudListeners();
+      restorePushIfEnabled();
       ensureFriendCode(data.friendCode || "");
       ensureVoicePresenceSub(); syncVoicePresence(true);
       toast("Bem-vindo de volta, " + me.name + "! 👋");
@@ -5647,6 +5896,7 @@ async function onFbUser(user){
         await saveProfileCloud(profile);
         enterWithProfile(profile, true);
         startCloudListeners();
+        restorePushIfEnabled();
         ensureFriendCode("");
         toast("Conta criada, " + profile.name + "! Seu perfil já está salvo. 🎉");
       }catch(e){
@@ -6301,6 +6551,7 @@ async function sendDmMessage(text, extra, preview){
       lastMessage:{ id:ref.id, text:(preview||text||"📷 Foto").slice(0,200), authorUid:fbUser.uid, authorName:me.name, time:msg.time },
       updatedAt:msg.time }).catch(e=> console.warn("lastMessage DM", e));
     dmReads[currentDmId] = msg.time;
+    notifyPushServer("dm-message", { dmId:currentDmId }, preview||text||"📷 Foto");
   }catch(e){
     toast("A mensagem não enviou: " + firestoreErrorMsg(e), true);
     if(text) $("#dmChatInput").value = text;
@@ -6382,6 +6633,7 @@ async function startDmCall(otherUid, video){
     await ensureDmDoc(otherUid);
     const call = { id:uid(), callerUid:fbUser.uid, status:"ringing", video:!!video, token:uid()+uid(), startedAt:Date.now(), updatedAt:Date.now() };
     await FB.updateDoc(FB.doc(fbDb, "dms", dmId), { call, updatedAt:Date.now() });
+    notifyPushServer("call", { dmId }, "");
     dmCall = { dmId, otherUid, video:!!video, callId:call.id, role:"caller", status:"ringing", token:call.token, timer:null };
     lastEntry = { kind:"dm-call", otherUid, video:!!video };
     becomeDmHost(p, video);
@@ -6870,7 +7122,7 @@ async function startVoiceRec(kind){
     return;
   }
   let stream;
-  try{ stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } }); }
+  try{ stream = await navigator.mediaDevices.getUserMedia({ audio:audioConstraints() }); }
   catch(e){ toast("Sem permissão do microfone — libera o mic pra gravar o recado.", true); return; }
   const mime = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4", "audio/webm"]
     .find(m=>{ try{ return MediaRecorder.isTypeSupported(m); }catch(e){ return false; } });
@@ -7653,6 +7905,7 @@ async function sendGroupMessage(text, extra, preview){
       });
     }catch(e){ console.warn("lastMessage do grupo", e); }
     groupReads[g.id] = msg.time;
+    notifyPushServer("group-message", { groupId:g.id }, preview||text||"📷 Foto");
   }catch(e){
     toast("A mensagem não enviou: " + firestoreErrorMsg(e), true);
     if(text) $("#groupChatInput").value = text;
