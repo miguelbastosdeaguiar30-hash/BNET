@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-25.11">
+<meta name="bnet-version" content="2026-12-25.12">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -914,7 +914,7 @@ body[data-view="dm"] .bottomnav{display:none!important}
    App PC (Electron) e Android (Capacitor) nao veem nada. */
 #bnetXequeMate{position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99999;
-  width:min(680px,calc(100vw - 16px));max-height:min(64dvh,560px);
+  width:min(680px,calc(100vw - 16px));max-height:min(46dvh,460px);
   overflow-y:auto;box-sizing:border-box;background:#c40014;color:#fff;
   border:3px solid rgba(0,0,0,.55);border-radius:20px;
   box-shadow:0 18px 50px rgba(0,0,0,.55);padding:14px 16px 16px;
@@ -956,6 +956,23 @@ body[data-view="dm"] .bottomnav{display:none!important}
 @media (max-width:480px){
   #bnetXequeMate img{width:82px}
   #bnetXequeMate .xeque-btn{flex:1 1 100%;justify-content:center}
+}
+/* Correcao .12: na .11 o banner (e a pilula) flutuavam POR CIMA da
+   caixa de mensagem e do botao enviar — tocar em enviar acertava o
+   banner e "o site nao mandava mensagem". Agora o script mede o
+   banner/pilula, guarda a altura em --bnet-xeque-reserve e o app
+   encolhe essa altura: banner convence embaixo, chat inteiro acima. */
+html.bnet-xeque-on .app{height:calc(100dvh - var(--bnet-xeque-reserve,0px))}
+html.bnet-xeque-on #view-grupo,html.bnet-xeque-on #view-call{height:calc(100dvh - 24px - var(--bnet-xeque-reserve,0px))}
+html.bnet-xeque-on .chatbox{height:calc(100dvh - 215px - var(--bnet-xeque-reserve,0px))}
+html.bnet-xeque-on #groupChatBox{height:auto}
+html.bnet-xeque-on .bottomnav{bottom:var(--bnet-xeque-reserve,0px)}
+html.bnet-xeque-on .overlay{padding-bottom:calc(16px + var(--bnet-xeque-reserve,0px))}
+html.bnet-xeque-on .modal{max-height:calc(100dvh - 32px - var(--bnet-xeque-reserve,0px))}
+@media (max-width:860px), (max-height:500px) and (max-width:1100px){
+  html.bnet-xeque-on .main{height:calc(100dvh - var(--bnet-xeque-reserve,0px))}
+  html.bnet-xeque-on #view-grupo,html.bnet-xeque-on #view-call{height:calc(100dvh - var(--bnet-xeque-reserve,0px))}
+  html.bnet-xeque-on .chatbox{height:calc(100dvh - var(--bnet-xeque-reserve,0px))}
 }
 /* ===== Onda 1 (2026-12-24.17): temas, streamer, reações, zoom,
    busca no chat e histórico — tudo local neste aparelho ===== */
@@ -1145,11 +1162,30 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
   if(!ov || !pill || isNative()) return;
   var dismissed = false;
   try{ dismissed = sessionStorage.getItem("bnet-xeque-fechado") === "1"; }catch(e){}
+  function reserve(){
+    /* reserva a altura do banner/pilula pro app encolher e a caixa
+       de mensagem nunca ficar embaixo deles (bug da .11) */
+    var root = document.documentElement;
+    try{
+      if(isNative() || (ov.hidden && pill.hidden)){
+        root.classList.remove("bnet-xeque-on");
+        root.style.removeProperty("--bnet-xeque-reserve");
+        return;
+      }
+      var el = ov.hidden ? pill : ov;
+      var h = el.getBoundingClientRect().height;
+      root.style.setProperty("--bnet-xeque-reserve", Math.ceil(h + 20) + "px");
+      root.classList.add("bnet-xeque-on");
+    }catch(e){}
+  }
   function show(){
-    if(isNative()){ ov.hidden = true; pill.hidden = true; return; }
+    if(isNative()){ ov.hidden = true; pill.hidden = true; reserve(); return; }
     ov.hidden = dismissed;
     pill.hidden = !dismissed;
+    reserve();
+    requestAnimationFrame(reserve);
   }
+  window.addEventListener("resize", reserve);
   show();
   document.getElementById("xequeClose").addEventListener("click", function(){
     dismissed = true;
@@ -1163,7 +1199,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
   });
   var tries = 0;
   var iv = setInterval(function(){
-    if(isNative()){ clearInterval(iv); ov.hidden = true; pill.hidden = true; }
+    if(isNative()){ clearInterval(iv); ov.hidden = true; pill.hidden = true; reserve(); }
     else if(++tries >= 20){ clearInterval(iv); }
   }, 250);
   /* Botao PC: aponta direto pro instalador da release mais recente
@@ -2267,7 +2303,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-25.11";
+const BNET_VERSION = "2026-12-25.12";
 const BNET_UPDATED = "25/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
