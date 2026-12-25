@@ -1181,8 +1181,8 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <div class="onda1row" style="margin-top:12px">
             <button class="tglbtn" id="pushToggle" type="button" aria-pressed="false">📲 Push com app fechado: desligado</button>
           </div>
-          <p class="note" id="pushStatus" style="margin:8px 0 0">Push com tudo fechado ainda está em preparação: o cliente já está pronto, mas faltam a chave VAPID do Firebase, o arquivo do app Android e quem envia (servidor). Liga aqui pra deixar sua intenção salva — quando o Miguel concluir a configuração, passa a funcionar sem atualizar a BNET.</p>
-          <p class="note" style="margin:10px 0 0">Com o app/site aberto (mesmo em segundo plano) as notificações acima já funcionam. Com tudo fechado, só o push (acima) alcança — e ele só funciona depois da configuração do Firebase/servidor, sem milagre.</p>
+          <p class="note" id="pushStatus" style="margin:8px 0 0">Liga aqui e aceita a permissão: este aparelho passa a receber aviso de mensagem e ligação mesmo com a BNET fechada. No Android precisa do APK novo (1.4+); no navegador/PC, funciona neste aparelho.</p>
+          <p class="note" style="margin:10px 0 0">Com o app/site aberto (mesmo em segundo plano) as notificações acima já funcionam. Com tudo fechado, quem alcança é o push (acima). Não perturbe 🔴 silencia também o push.</p>
         </div>
         <div class="settings-sec" id="onda1Settings">
           <h3>🎨 Tema do app</h3>
@@ -2136,8 +2136,8 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-24.20";
-const BNET_UPDATED = "24/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
+const BNET_VERSION = "2026-12-25.1";
+const BNET_UPDATED = "25/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
    versão antiga. Pra reativar: trocar pra true e tirar o display:none
@@ -2759,18 +2759,14 @@ function notifyUser(title, body, tag, onClick, kind){
 function pageInBackground(){ return document.hidden || !document.hasFocus(); }
 
 /* ================= push com app fechado (onda 4, item 20) =================
-   Cliente PRONTO, mas push de verdade precisa de três peças fora daqui:
-   1) chave VAPID (Firebase Console > Configurações do projeto > Cloud
-      Messaging > Certificados push da Web) -> colar em BNET_PUSH_VAPID_KEY;
-   2) quem envia: o Worker em push-worker.js publicado (Cloudflare, grátis,
-      sem Blaze) com o secret da conta de serviço -> URL em
-      BNET_PUSH_WORKER_URL. Sem remetente, ninguém dispara o push;
-   3) Android: google-services.json do console + plugin FCM num APK novo.
-   Enquanto faltar peça, o toggle salva a intenção e explica o que falta,
-   sem fingir que funciona. Token web fica em users/{uid}.pushTokens
-   (array; documento do próprio dono, regra atual já permite). */
-const BNET_PUSH_VAPID_KEY = "";   /* <- chave pública VAPID do Firebase */
-const BNET_PUSH_WORKER_URL = "";  /* <- URL do Worker que envia (push-worker.js) */
+   LIGADO em 25/12/2026: chave VAPID colada, Worker bnet-push no ar
+   (Cloudflare, secret da conta de serviço guardado lá) e APK Android
+   com FCM (google-services.json). Token fica em users/{uid}.pushTokens
+   (array no doc do dono) e também em users/{uid}/pushTokens/{hash};
+   o Worker lê os dois. Quem dispara é o Worker: mensagem de grupo/DM
+   e início de ligação chamam notifyPushServer (fire-and-forget). */
+const BNET_PUSH_VAPID_KEY = "BHFQK0t04m0hjXASPjGw_ylCnxHpYvxekKd2OUMQKQH2FggtYByV59j9CNXhAF5WnmZisbYC6tcBV4wCSW6TA8g";
+const BNET_PUSH_WORKER_URL = "https://bnet-push.miguelbastosdeaguiar30.workers.dev";
 let pushMessaging = null, pushTokenAtual = "";
 function pushIntent(){ try{ return localStorage.getItem("bnet-push-enabled")==="1"; }catch(e){ return false; } }
 function setPushIntent(on){ try{ localStorage.setItem("bnet-push-enabled", on?"1":"0"); }catch(e){} }
@@ -2785,7 +2781,10 @@ function renderPushSettings(){
   if(!on){
     st.textContent = "Desligado. Ligando, este aparelho fica pronto pra receber aviso de mensagem e ligação mesmo com a BNET fechada — assim que a configuração do Firebase/servidor estiver concluída.";
   }else if(bnetIsNativeApp() && /Android/i.test(navigator.userAgent||"")){
-    st.textContent = "Intenção salva ✅ No app Android ainda falta o Miguel baixar o google-services.json do Firebase e sair um APK novo com FCM — até lá, push com app fechado não chega no celular (com app aberto/minimizado, as notificações normais funcionam).";
+    st.textContent = nativePushPlugin()
+      ? (pushTokenSaved() ? "Push ativo neste celular ✅ Mensagem e ligação avisam mesmo com a BNET fechada."
+                          : "Ligado, mas este celular ainda não registrou o token. Desliga e liga de novo aceitando a permissão de notificação (precisa estar logado).")
+      : "Este APK é antigo e não tem push. Instala o APK novo (1.4+) por cima do atual e liga aqui de novo.";
   }else if(!BNET_PUSH_VAPID_KEY){
     st.textContent = "Intenção salva ✅ Falta a chave VAPID: Firebase Console → projeto bnet-bfcff → ⚙️ Configurações do projeto → aba Cloud Messaging → Certificados push da Web → Gerar par de chaves → manda a chave pública pro Muse colar aqui. Sem ela o navegador não registra o aparelho.";
   }else if(!pushTokenSaved()){
@@ -2811,16 +2810,66 @@ async function registerWebPushToken(){
     const reg=await navigator.serviceWorker.register(new URL("firebase-messaging-sw.js", location.href).href);
     const token=await msgM.getToken(pushMessaging,{ vapidKey:BNET_PUSH_VAPID_KEY, serviceWorkerRegistration:reg });
     if(!token) return false;
-    pushTokenAtual=token;
-    await FB.setDoc(FB.doc(fbDb,"users",fbUser.uid),
-      { pushTokens:FB.arrayUnion(token) },{ merge:true });
-    try{ localStorage.setItem("bnet-push-token-ok","1"); }catch(e){}
+    await savePushToken(token, "web");
     msgM.onMessage(pushMessaging,payload=>{
       const n=(payload&&payload.notification)||{};
       if(pageInBackground()) notifyUser(n.title||"BNET", n.body||"Nova mensagem","bnet-push",null,"messages");
     });
     return true;
   }catch(e){ console.warn("Push web",e); return false; }
+}
+function nativePushPlugin(){
+  try{ const p = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications;
+       return (p && typeof p.register === "function") ? p : null; }catch(e){ return null; }
+}
+function pushTokenDocId(token){
+  let h = 5381; for(let i=0;i<token.length;i++) h = ((h<<5)+h+token.charCodeAt(i))>>>0;
+  return "t" + h.toString(36) + token.length.toString(36);
+}
+async function savePushToken(token, platform){
+  if(!token || !fbUser || !FB) return false;
+  pushTokenAtual = token;
+  /* array no doc do dono (regra atual já permite) */
+  await FB.setDoc(FB.doc(fbDb,"users",fbUser.uid),
+    { pushTokens:FB.arrayUnion(token) },{ merge:true });
+  /* subcoleção users/{uid}/pushTokens (caminho principal do Worker);
+     se a regra ainda não foi publicada, o array acima já resolve */
+  try{
+    await FB.setDoc(FB.doc(fbDb,"users",fbUser.uid,"pushTokens",pushTokenDocId(token)),
+      { token, platform:platform||"", updatedAt:Date.now() },{ merge:true });
+  }catch(e){ console.warn("pushTokens subcoleção", e); }
+  try{ localStorage.setItem("bnet-push-token-ok","1"); }catch(e){}
+  return true;
+}
+let nativePushListenerReady = false;
+function registerNativePushToken(){
+  const p = nativePushPlugin();
+  if(!p || !fbUser || !FB) return Promise.resolve(false);
+  return new Promise(resolve=>{
+    let done = false;
+    const finish = ok=>{ if(!done){ done = true; resolve(ok); } };
+    setTimeout(()=>finish(false), 20000);
+    (async ()=>{
+      try{
+        if(!nativePushListenerReady){
+          nativePushListenerReady = true;
+          await p.addListener("registration", async t=>{
+            const ok = await savePushToken(t && t.value, "android").catch(()=>false);
+            renderPushSettings(); finish(ok);
+          });
+          await p.addListener("registrationError", e=>{ console.warn("Push Android", e); finish(false); });
+          await p.addListener("pushNotificationReceived", n=>{
+            if(pageInBackground()) notifyUser((n&&n.title)||"BNET", (n&&n.body)||"Nova mensagem","bnet-push",null,"messages");
+          });
+        }
+        try{ await p.createChannel({ id:"bnet", name:"BNET", description:"Mensagens e ligações da BNET", importance:5, visibility:1 }); }catch(e){}
+        let perm = await p.checkPermissions().catch(()=>null);
+        if(!perm || perm.receive !== "granted") perm = await p.requestPermissions().catch(()=>null);
+        if(perm && perm.receive !== "granted"){ finish(false); return; }
+        await p.register();
+      }catch(e){ console.warn("Push Android", e); finish(false); }
+    })();
+  });
 }
 async function togglePush(){
   if(pushIntent()){
@@ -2829,6 +2878,7 @@ async function togglePush(){
     if(pushTokenAtual && fbUser && FB){
       FB.setDoc(FB.doc(fbDb,"users",fbUser.uid),
         { pushTokens:FB.arrayRemove(pushTokenAtual) },{ merge:true }).catch(()=>{});
+      FB.deleteDoc(FB.doc(fbDb,"users",fbUser.uid,"pushTokens",pushTokenDocId(pushTokenAtual))).catch(()=>{});
       pushTokenAtual="";
     }
     renderPushSettings();
@@ -2838,7 +2888,14 @@ async function togglePush(){
   setPushIntent(true);
   renderPushSettings();
   if(bnetIsNativeApp() && /Android/i.test(navigator.userAgent||"")){
-    toast("Intenção salva 📲 No Android falta o google-services.json + APK novo com FCM — o passo a passo tá nas configurações.", true);
+    if(!fbUser){ toast("Entra na sua conta primeiro: o push é registrado na conta 📲", true); return; }
+    if(!nativePushPlugin()){
+      toast("Este APK é antigo e não tem push 📲 Instala o APK novo (1.4+) por cima e liga aqui de novo.", true);
+      renderPushSettings(); return;
+    }
+    const okN = await registerNativePushToken();
+    renderPushSettings();
+    toast(okN ? "Push ativo neste celular 📲✅" : "Não consegui registrar o push aqui (permissão de notificação negada?).", !okN);
     return;
   }
   if(!fbUser){ toast("Entra na sua conta primeiro: o push é registrado na conta 📲", true); return; }
@@ -2856,7 +2913,12 @@ async function togglePush(){
 }
 function restorePushIfEnabled(){
   renderPushSettings();
-  if(pushIntent() && BNET_PUSH_VAPID_KEY && notifSupported() && Notification.permission==="granted")
+  if(!pushIntent() || !fbUser) return;
+  if(bnetIsNativeApp() && /Android/i.test(navigator.userAgent||"")){
+    if(nativePushPlugin()) registerNativePushToken().then(()=>renderPushSettings());
+    return;
+  }
+  if(BNET_PUSH_VAPID_KEY && notifSupported() && Notification.permission==="granted")
     registerWebPushToken().then(()=>renderPushSettings());
 }
 /* Avisa o remetente (Worker) pra disparar push pros outros. Sem URL
@@ -8168,6 +8230,11 @@ function enterGroupRoom(g, action, chan){
   /* mic/câmera ligando EM PARALELO com a conexão — nada de esperar
      a câmera pra só depois começar a entrar no canal */
   prewarmMedia(action === "video");
+  /* primeiro a entrar no canal = início da call: avisa o grupo (push) */
+  try{
+    const jaTem = voicePresenceList(g.id, chan).filter(e=>!fbUser || e.uid!==fbUser.uid);
+    if(!jaTem.length) notifyPushServer("call", { groupId:g.id }, "");
+  }catch(e){}
   tryJoinGroupRoom();
 }
 function doGroupRoomAction(action){
