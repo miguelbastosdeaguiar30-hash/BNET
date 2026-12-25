@@ -2176,7 +2176,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-25.5";
+const BNET_VERSION = "2026-12-25.6";
 const BNET_UPDATED = "25/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -2822,6 +2822,8 @@ function renderPushSettings(){
       ? (pushTokenSaved() ? "Push ativo neste celular ✅ Mensagem e ligação avisam mesmo com a BNET fechada."
                           : "Ligado, mas este celular ainda não registrou o token. Desliga e liga de novo aceitando a permissão de notificação (precisa estar logado).")
       : "Este APK é antigo e não tem push. Instala o APK novo (1.4+) por cima do atual e liga aqui de novo.";
+  }else if(/Electron/i.test(navigator.userAgent||"")){
+    st.textContent = "No programa do PC o push com tudo fechado não registra (limite do Electron, sem serviço de push do Google). Com o programa aberto ou minimizado, as notificações acima avisam. Push fechado de verdade é no app do celular 📲";
   }else if(!BNET_PUSH_VAPID_KEY){
     st.textContent = "Intenção salva ✅ Falta a chave VAPID: Firebase Console → projeto bnet-bfcff → ⚙️ Configurações do projeto → aba Cloud Messaging → Certificados push da Web → Gerar par de chaves → manda a chave pública pro Muse colar aqui. Sem ela o navegador não registra o aparelho.";
   }else if(!pushTokenSaved()){
@@ -2831,6 +2833,10 @@ function renderPushSettings(){
   }else{
     st.textContent = "Push ativo neste aparelho ✅ Mensagem e ligação avisam mesmo com a BNET fechada.";
   }
+  try{ const ld = JSON.parse(localStorage.getItem("bnet-push-last")||"null");
+    if(ld && ld.at) st.textContent += " Último disparo deste aparelho: " +
+      new Date(ld.at).toLocaleTimeString("pt-BR") + " → " + (ld.info||"?") + ".";
+  }catch(e){}
   if(on && pushTokenSaved()){
     try{ const d = JSON.parse(localStorage.getItem("bnet-push-diag")||"null");
       if(d && d.at) st.textContent += " Token registrado " +
@@ -2981,7 +2987,17 @@ function notifyPushServer(kind, ids, preview){
       headers:{ "Authorization":"Bearer "+idToken, "Content-Type":"application/json" },
       body:JSON.stringify(Object.assign({ kind, preview:String(preview||"").slice(0,120), senderToken:pushTokenAtual||"" }, ids||{})),
       keepalive:true
-    })).catch(()=>{});
+    })).then(async r=>{
+      let info = "HTTP " + r.status;
+      try{ const j = await r.json();
+        info = j && j.ok ? ("servidor aceitou, enviou pra " + (j.sent||0) + " aparelho(s)")
+                         : ("servidor recusou: " + ((j&&j.error)||r.status));
+      }catch(e){}
+      try{ localStorage.setItem("bnet-push-last", JSON.stringify({ at:Date.now(), info })); }catch(e){}
+      renderPushSettings();
+    }).catch(e=>{
+      try{ localStorage.setItem("bnet-push-last", JSON.stringify({ at:Date.now(), info:"não alcançou o servidor (" + ((e&&e.message)||"rede") + ")" })); }catch(_){}
+    });
   }catch(e){}
 }
 
