@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-26.1">
+<meta name="bnet-version" content="2026-12-26.2">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -186,6 +186,10 @@ h3.cardt{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
 .stage-head h2{margin:0;font-size:21px}
 .stage-head .sub{opacity:.75;font-weight:700;font-size:13.5px;width:100%}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;padding:16px}
+/* "Mostrar vídeo do Muse?" desligado: vídeo some da tela, mas o player
+   continua renderizado (2px, invisível) pra música seguir tocando. */
+#botMusic{position:relative}
+#botMusic.no-video #botMusicPlayer{position:absolute!important;width:2px!important;height:2px!important;aspect-ratio:auto!important;opacity:.01;pointer-events:none;overflow:hidden}
 .tile{background:#241c52;border-radius:18px;aspect-ratio:4/3;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tile .fallback{text-align:center;padding:16px}
@@ -1363,6 +1367,11 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <div class="onda1row"><button class="tglbtn" id="streamerToggle" type="button" aria-pressed="false">Modo streamer: desligado</button></div>
         </div>
         <div class="settings-sec">
+          <h3>🎵 Música do bot Muse</h3>
+          <p class="note" style="margin:0">Quando o bot toca música na call, o vídeo do YouTube aparece na tela da chamada. Desligando, você ouve só a música, sem o vídeo ocupando a tela. Vale só neste aparelho.</p>
+          <div class="onda1row"><button class="tglbtn on" id="museVideoToggle" type="button" aria-pressed="true">Mostrar vídeo do Muse?: ligado</button></div>
+        </div>
+        <div class="settings-sec">
           <h3>⌨️ Atalhos e sons da chamada</h3>
           <p class="note" style="margin:0">No PC: <b>M</b> (fora de campo de texto) ou <b>Ctrl+M</b> muta/desmuta o microfone. Push-to-talk: com ele ligado, o mic fica mutado e só abre enquanto você segura a tecla escolhida.</p>
           <div class="onda1row">
@@ -2310,7 +2319,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-26.1";
+const BNET_VERSION = "2026-12-26.2";
 const BNET_UPDATED = "26/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -3937,6 +3946,32 @@ function roomDisplay(){ return roomKind==="grupo" ? roomGroupName + " · 🔊 Vo
    player OFICIAL do YouTube, sincronizado pelo startedAt — o bot não
    transmite áudio (a rede dele não deixa WebRTC sair). */
 let botMusicKey = "", botMusicPlayer = null, botMusicReady = false, botMusicApiLoading = false, botMusicDriftTimer = null;
+/* "Mostrar vídeo do Muse?" (configurações): padrão ligado; desligado
+   esconde só o vídeo neste aparelho, a música continua sincronizada. */
+let showMuseVideo = true;
+try{ showMuseVideo = localStorage.getItem("bnet-show-muse-video") !== "0"; }catch(e){}
+function applyMuseVideoPref(){
+  const box = $("#botMusic");
+  if(box) box.classList.toggle("no-video", !showMuseVideo);
+  const b = $("#museVideoToggle");
+  if(b){
+    b.classList.toggle("on", showMuseVideo);
+    b.setAttribute("aria-pressed", showMuseVideo ? "true" : "false");
+    b.textContent = "Mostrar vídeo do Muse?: " + (showMuseVideo ? "ligado" : "desligado");
+  }
+}
+(function bindMuseVideoToggle(){
+  const b = $("#museVideoToggle"); if(!b) return;
+  b.onclick = ()=>{
+    showMuseVideo = !showMuseVideo;
+    try{ localStorage.setItem("bnet-show-muse-video", showMuseVideo ? "1" : "0"); }catch(e){}
+    applyMuseVideoPref();
+    toast(showMuseVideo
+      ? "Vídeo do Muse ligado: o player aparece na tela da call 🎵"
+      : "Vídeo do Muse desligado: só a música, sem vídeo na tela 🎵");
+  };
+  applyMuseVideoPref();
+})();
 function botMusicEntry(){
   if(roomState !== "on" || roomKind !== "grupo" || !roomGroupId) return null;
   const now = Date.now();
@@ -3958,6 +3993,7 @@ function syncBotMusic(){
   const m = entry.music;
   const key = m.videoId + "@" + m.startedAt;
   box.style.display = "block";
+  applyMuseVideoPref();
   $("#botMusicTitle").textContent = "🎵 " + (m.title || "Música do bot") +
     (m.requesterName ? " — pedido por " + m.requesterName : "");
   if(key === botMusicKey){
