@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-27.1">
+<meta name="bnet-version" content="2026-12-27.2">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1176,6 +1176,25 @@ mark.bnet-mark{background:#f5c542;color:#1a1633;border-radius:4px;padding:0 2px}
 #channelFormOv .iconpick button{width:42px;height:42px;font-size:21px;border-radius:11px;
   border:2px solid var(--line);background:var(--surface2);cursor:pointer}
 #channelFormOv .iconpick button.on{border-color:var(--accent);background:var(--hover)}
+/* ===== 27/12: tópicos (categorias) de canais ===== */
+.chanlabel .topicicon{flex:none;font-size:13px;line-height:1}
+.chanlabel .topicname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kindpick{display:flex;gap:8px}
+.kindpick button{flex:1;padding:12px;border-radius:13px;border:2px solid var(--line);
+  background:var(--surface2);color:inherit;font:inherit;font-weight:900;cursor:pointer;min-height:48px}
+.kindpick button.on{border-color:var(--accent);background:var(--hover)}
+.kindpick button:disabled{opacity:.45;cursor:default}
+.topicmenu-list{display:flex;flex-direction:column;gap:8px;margin:6px 0 2px}
+.topicmenu-list .btn{justify-content:flex-start;text-align:left}
+.topicchanlist{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;
+  display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}
+.topicchanrow{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:11px;background:var(--surface2)}
+.topicchanrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+.topicchanrow .kd{font-size:11px;color:var(--muted);font-weight:800;flex:none}
+#topicFormOv .iconpick{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#topicFormOv .iconpick button{width:42px;height:42px;font-size:21px;border-radius:11px;
+  border:2px solid var(--line);background:var(--surface2);cursor:pointer}
+#topicFormOv .iconpick button.on{border-color:var(--accent);background:var(--hover)}
 
 .voicechan .musicind{flex:none;font-size:15px;line-height:1;padding:3px 5px;border-radius:99px;background:rgba(35,165,90,.18);animation:bnetMusicPulse 1.6s ease-in-out infinite}
 .voicechan .musicind.muted{background:rgba(255,255,255,.08);opacity:.65;animation:none}
@@ -1526,6 +1545,31 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <p class="note" id="pushStatus" style="margin:8px 0 0">Liga aqui e aceita a permissão: este aparelho passa a receber aviso de mensagem e ligação mesmo com a BNET fechada. No Android precisa do APK novo (1.4+); no programa de PC, funciona neste aparelho.</p>
           <p class="note" style="margin:10px 0 0">Com o app/site aberto (mesmo em segundo plano) as notificações acima já funcionam. Com tudo fechado, quem alcança é o push (acima). Não perturbe 🔴 silencia também o push.</p>
         </div>
+        <div class="settings-sec">
+          <h3>📞 Toque da ligação privada</h3>
+          <p class="note" style="margin:0">A musiquinha da ligação privada: a chamada toca por 10 segundos no total — uma música de 2 segundos toca 5 vezes em loop (junto da vibração 1s vibra / 1s espera) até atender, recusar ou dar os 10s. Uma pra quando ligam pra você, outra pra quando você liga. Escolhe um arquivo de áudio neste aparelho (mp3/ogg de ~2s, até ~1,5 MB); sem arquivo, toca um bip provisório.</p>
+          <div class="onda1row" style="margin-top:12px">
+            <span class="note" style="font-weight:900">Quando ligam pra mim:</span>
+            <button class="btn ghost small" id="ringInPick" type="button">🎵 Escolher música</button>
+            <button class="btn ghost small" id="ringInPreview" type="button">▶ Ouvir</button>
+            <button class="btn ghost small" id="ringInClear" type="button">Tirar</button>
+            <span class="note" id="ringInStatus"></span>
+            <input type="file" id="ringInFile" class="hiddenfile" accept="audio/*">
+          </div>
+          <div class="onda1row" style="margin-top:8px">
+            <span class="note" style="font-weight:900">Quando eu ligo:</span>
+            <button class="btn ghost small" id="ringOutPick" type="button">🎵 Escolher música</button>
+            <button class="btn ghost small" id="ringOutPreview" type="button">▶ Ouvir</button>
+            <button class="btn ghost small" id="ringOutClear" type="button">Tirar</button>
+            <span class="note" id="ringOutStatus"></span>
+            <input type="file" id="ringOutFile" class="hiddenfile" accept="audio/*">
+          </div>
+          <div class="onda1row" style="margin-top:8px">
+            <label class="note" for="ringVol" style="font-weight:900">Volume do toque</label>
+            <input type="range" id="ringVol" min="0" max="100" step="5" value="70" aria-label="Volume do toque da ligação">
+            <span class="note" id="ringVolVal">70%</span>
+          </div>
+        </div>
         <div class="settings-sec" id="onda1Settings">
           <h3>🎨 Tema do app</h3>
           <p class="note" style="margin:0">A cor da BNET neste aparelho — cada um escolhe a sua, fica salva aqui.</p>
@@ -1569,7 +1613,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <li><b>Feed:</b> posts da galera, sem nada no meio. Com conta, o feed fica salvo no Firebase e todo mundo logado vê; como visitante, os posts ficam só neste aparelho.</li>
             <li><b>Amigos:</b> conversas privadas e amigos ficam na aba Amigos — chat e ligação só entre vocês dois. Adiciona pelo @usuario ou pelo código de amigo (fica nas configurações de cada um). As conversas privadas já são as amizades.</li>
             <li><b>Grupos:</b> ficam nos ícones da barrinha esquerda, sempre visíveis. O ＋ cria um grupo ou entra com código em “🔑 Já tem um grupo?”. Cada grupo tem canais de texto (#chat-de-texto, #novidades, #memes) e 5 canais de voz (🔊 Voz 1 a 5).</li>
-            <li><b>Canais personalizáveis:</b> dono/mod toca no ＋ ao lado de “Canais de texto” ou “Canais de voz”, escolhe nome e ícone (emoji) e cria. O ✏️ no canal renomeia, troca o ícone ou apaga. Os canais padrão continuam.</li>
+            <li><b>Canais e tópicos:</b> os canais moram em tópicos (categorias) do grupo — “Canais de texto” e “Canais de voz” são os tópicos padrão. Dono/mod toca no ＋ pequeno no canto de um tópico pra criar canal (escolhe se é de texto ou de voz, o nome, o ícone e em qual tópico ele aparece), editar os canais daquele tópico, editar o tópico ou criar um tópico novo. Apagar um tópico não apaga os canais: eles voltam pros tópicos padrão.</li>
             <li><b>Call:</b> chat de voz mora dentro de um grupo — clica num canal 🔊 Voz pra entrar direto, sem código e sem aceitar ligação. Quem do grupo clicar no canal entra direto também.</li>
             <li><b>🎵 Música na call:</b> cola um link do YouTube no chat do grupo e toca em “Tocar na call” (ou “Entrar na Voz e tocar”). Toca sincronizado só naquele canal, pelo player oficial do YouTube, sem precisar do bot. Todo mundo pode pôr música na fila; só adm/mod pula ou para. O 🔊 no topo da call abre a caixinha de som: lá dentro ficam a música (Ouvindo/Pular/Parar) e o diagnóstico do áudio. O 🔊 na lista de canais muta a música só pra você.</li>
             <li><b>🍿 Modo cinema:</b> cola o link no chat do grupo e toca em “🍿 Cinema”, ou usa o campo no 🎉 FUN da call. Embaixo do nome de quem abriu, dentro do quadradinho dela, aparece “ver resenha” — quem clica assiste junto, sincronizado. Quem abriu e adm/mod podem parar; sair do cinema volta pra grade.</li>
@@ -1578,6 +1622,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <li><b>Figurinhas:</b> cria de uma imagem do aparelho; fica salva neste aparelho pra reusar. Toca numa figurinha pra enviar, ✕ apaga da coleção.</li>
             <li><b>Popup:</b> o popup da call sai da janela do app (Android: overlay por cima dos outros apps; PC: janela do programa; navegador Chrome/Edge: PiP). Fechar o popup não sai da call.</li>
             <li><b>⚽ Time:</b> em Editar perfil, “Que time você torce?” tem os 156 clubes das Séries A, B, C e D do Brasileirão com o escudo real — busca pelo nome. O escudinho aparece do lado do seu nome no chat, nos membros e na call.</li>
+            <li><b>📞 Toque e vibração:</b> ligação privada toca por 10 segundos no total (música de 2s, 5 vezes) vibrando 1 segundo, esperando 1 segundo, até atender/recusar ou dar os 10s — parou de vibrar, acabou a chamada. Canal de voz de grupo não vibra. A musiquinha do toque (quando ligam pra você e quando você liga) fica nas configurações, em “Toque da ligação privada”, com volume.</li>
             <li><b>Conta:</b> com conta, perfil, feed e grupos ficam salvos no Firebase. O código de backup continua funcionando como reserva — guarda ele em lugar seguro.</li>
           </ul>
         </div>
@@ -1947,10 +1992,39 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
 
 <nav class="bottomnav" id="bottomNav" style="display:none"></nav>
 
-<!-- criar/editar canal personalizado (texto ou voz) com ícone -->
+<!-- menu do maisinho (＋) no canto do tópico: criar/editar canais e tópicos -->
+<div class="overlay" id="topicMenuOv" role="dialog" aria-modal="true" aria-label="Criar e editar canais e tópicos">
+  <div class="modal">
+    <h2 id="topicMenuTitle">Tópico</h2>
+    <div class="topicmenu-list">
+      <button class="btn ghost" id="topicMenuNewChan" type="button">＋ Novo canal neste tópico</button>
+      <button class="btn ghost" id="topicMenuEditChans" type="button">🛠️ Editar canais deste tópico</button>
+      <button class="btn ghost" id="topicMenuEditTopic" type="button">✏️ Editar este tópico</button>
+      <button class="btn ghost" id="topicMenuNewTopic" type="button">🗂️ Novo tópico</button>
+    </div>
+    <div class="topicchanlist" id="topicMenuChanList" hidden></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="topicMenuClose" type="button">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- criar/editar canal personalizado (texto ou voz) com ícone e tópico -->
 <div class="overlay" id="channelFormOv" role="dialog" aria-modal="true" aria-label="Canal personalizado">
   <div class="modal">
     <h2 id="channelFormTitle">Novo canal</h2>
+    <div class="field" id="channelKindField">
+      <label>Tipo de canal</label>
+      <div class="kindpick" role="group" aria-label="Tipo de canal">
+        <button type="button" data-chankind="text">💬 Texto</button>
+        <button type="button" data-chankind="voice">🔊 Voz</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="channelTopicSelect">Tópico onde ele aparece</label>
+      <select id="channelTopicSelect"></select>
+    </div>
+    <p class="note" id="channelFormNote" hidden style="margin:0 0 10px"></p>
     <div class="field">
       <label for="channelNameInput">Nome do canal</label>
       <input type="text" id="channelNameInput" maxlength="32" placeholder="ex.: resenha" autocomplete="off">
@@ -1964,6 +2038,28 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
       <button class="btn danger" id="channelDeleteBtn" type="button" style="display:none;margin-right:auto">Apagar canal</button>
       <button class="btn ghost" id="channelCancelBtn" type="button">Cancelar</button>
       <button class="btn" id="channelSaveBtn" type="button">Criar canal</button>
+    </div>
+  </div>
+</div>
+
+<!-- criar/editar tópico (categoria onde os canais moram) -->
+<div class="overlay" id="topicFormOv" role="dialog" aria-modal="true" aria-label="Tópico de canais">
+  <div class="modal">
+    <h2 id="topicFormTitle">Novo tópico</h2>
+    <div class="field">
+      <label for="topicNameInput">Nome do tópico</label>
+      <input type="text" id="topicNameInput" maxlength="32" placeholder="ex.: Jogos" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Ícone do tópico</label>
+      <div class="iconpick" id="topicIconPick"></div>
+      <input type="text" id="topicIconInput" maxlength="4" placeholder="ou cola um emoji aqui" autocomplete="off" aria-label="Emoji do tópico">
+    </div>
+    <p class="note" id="topicFormNote" hidden style="margin:0 0 10px"></p>
+    <div class="modal-actions">
+      <button class="btn danger" id="topicDeleteBtn" type="button" style="display:none;margin-right:auto">Apagar tópico</button>
+      <button class="btn ghost" id="topicCancelBtn" type="button">Cancelar</button>
+      <button class="btn" id="topicSaveBtn" type="button">Criar tópico</button>
     </div>
   </div>
 </div>
@@ -2248,7 +2344,7 @@ service cloud.firestore {
           &amp;&amp; request.auth.uid in resource.data.memberUids
           &amp;&amp; request.resource.data.diff(resource.data)
                .affectedKeys().hasOnly([&#x27;name&#x27;, &#x27;description&#x27;, &#x27;emoji&#x27;,
-                 &#x27;color&#x27;, &#x27;photo&#x27;, &#x27;banner&#x27;, &#x27;customChannels&#x27;, &#x27;updatedAt&#x27;])) ||
+                 &#x27;color&#x27;, &#x27;photo&#x27;, &#x27;banner&#x27;, &#x27;customChannels&#x27;, &#x27;customTopics&#x27;, &#x27;channelTopics&#x27;, &#x27;updatedAt&#x27;])) ||
         // membro atualiza a última mensagem ao enviar
         (request.auth.uid in resource.data.memberUids
           &amp;&amp; request.resource.data.diff(resource.data)
@@ -2574,8 +2670,18 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-27.1";
-const BNET_UPDATED = "27/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
+const BNET_VERSION = "2026-12-27.2";
+const BNET_UPDATED = "27/12/2026";
+/* Toque da ligação privada: a música é do Miguel (ele vai fazer:
+   MP3 de 2 segundos, que toca 5 vezes = chamada de 10 segundos).
+   Quando ele mandar o arquivo, embutir aqui como data URI
+   (data:audio/mpeg;base64,...) pra tocar pra todo mundo; enquanto
+   estiver vazio, vale a música escolhida nas configurações deste
+   aparelho ou o bip provisório mínimo. A tela de ligar também é
+   desenho dele — até ele mandar, fica a tela mínima atual. */
+const BNET_CALL_RING_MS = 10000; /* chamada privada toca 10s no total */
+const BNET_RING_IN_EMBEDDED = "";  /* quando ligam pra você */
+const BNET_RING_OUT_EMBEDDED = ""; /* quando você liga (chamando…) */ /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
    versão antiga. Pra reativar: trocar pra true e tirar o display:none
@@ -2699,7 +2805,7 @@ let groupMsgImage = "", confirmCb = null, presenceTimer = null, deafened = false
    celular numa saída que só existe no celular -- o contorno verde
    acendia (a voz chegava) mas não saía som nenhum. Na conta
    (users/{uid}.devicePrefs) ficam só as notificações. */
-let devicePrefs = { micId:"", camId:"", outId:"", noiseCancel:true, screenQuality:"1080p30", notif:{ enabled:true, sound:true, messages:true, calls:true, groups:true } };
+let devicePrefs = { micId:"", camId:"", outId:"", noiseCancel:true, screenQuality:"1080p30", ringVol:70, notif:{ enabled:true, sound:true, messages:true, calls:true, groups:true } };
 let deviceList = { audioinput:[], videoinput:[], audiooutput:[] };
 let localPrefsUid = "";
 function localDeviceKey(uid){ return "bnet-devices:" + (uid || "este-aparelho"); }
@@ -2711,20 +2817,22 @@ function readLocalDeviceIds(uid){
     if(!d || typeof d !== "object") return null;
     return { micId:cleanStr(d.micId,200), camId:cleanStr(d.camId,200), outId:cleanStr(d.outId,200),
       noiseCancel:d.noiseCancel!==false,
-      screenQuality:["720p30","1080p30","1080p60","original"].includes(d.screenQuality) ? d.screenQuality : "1080p30" };
+      screenQuality:["720p30","1080p30","1080p60","original"].includes(d.screenQuality) ? d.screenQuality : "1080p30",
+      ringVol:Math.max(0, Math.min(100, Number(d.ringVol) || 70)) };
   }catch(e){ return null; }
 }
 function loadLocalDeviceIds(uid){
-  const ids = readLocalDeviceIds(uid) || (uid ? readLocalDeviceIds("") : null) || { micId:"", camId:"", outId:"", noiseCancel:true, screenQuality:"1080p30" };
+  const ids = readLocalDeviceIds(uid) || (uid ? readLocalDeviceIds("") : null) || { micId:"", camId:"", outId:"", noiseCancel:true, screenQuality:"1080p30", ringVol:70 };
   devicePrefs.micId = ids.micId; devicePrefs.camId = ids.camId; devicePrefs.outId = ids.outId;
   devicePrefs.noiseCancel = ids.noiseCancel!==false;
   devicePrefs.screenQuality = ids.screenQuality || "1080p30";
+  devicePrefs.ringVol = Math.max(0, Math.min(100, Number(ids.ringVol) || 70));
   audioOutId = devicePrefs.outId || "";
 }
 function saveLocalDeviceIds(){
   try{
     localStorage.setItem(localDeviceKey(localPrefsUid),
-      JSON.stringify({ micId:devicePrefs.micId, camId:devicePrefs.camId, outId:devicePrefs.outId, noiseCancel:devicePrefs.noiseCancel, screenQuality:devicePrefs.screenQuality }));
+      JSON.stringify({ micId:devicePrefs.micId, camId:devicePrefs.camId, outId:devicePrefs.outId, noiseCancel:devicePrefs.noiseCancel, screenQuality:devicePrefs.screenQuality, ringVol:devicePrefs.ringVol }));
   }catch(e){ /* sem localStorage: a escolha vale nesta sessão */ }
 }
 loadLocalDeviceIds("");
@@ -3193,6 +3301,7 @@ function capacitorNotifPlugin(){
 }
 function renderNotifSettings(){
   renderPushSettings();
+  try{ renderRingSettings(); }catch(e){}
   const st = $("#notifStatus"), btn = $("#notifPermBtn"), box = $("#notifToggles");
   if(box){
     const items = [["enabled","Notificações"],["messages","Conversas privadas"],["calls","Ligações"],["groups","Grupos e menções"],["sound","Som"]];
@@ -3483,13 +3592,13 @@ function toast(msg, err, kind){
   box.appendChild(t);
   setTimeout(dismiss, err ? 4500 : 3400);
 }
-function beep(freq, dur){
+function beep(freq, dur, vol){
   try{
     audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state === "suspended") audioCtx.resume().catch(()=>{});
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.frequency.value = freq||880; o.type="sine";
-    g.gain.setValueAtTime(.12, audioCtx.currentTime);
+    g.gain.setValueAtTime(typeof vol === "number" ? vol : .12, audioCtx.currentTime);
     g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + (dur||.25));
     o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + (dur||.25));
   }catch(e){}
@@ -3577,13 +3686,47 @@ const TEXT_CHANNELS = [
   { id:"memes", desc:"só memes e imagens engraçadas" }
 ];
 const VOICE_CHANNELS = [1,2,3,4,5]; // 🔊 Voz 1 … 🔊 Voz 5, cada um com sua sala
-/* Canais personalizáveis (27/12): moram no documento do grupo em
-   customChannels [{id,kind,name,icon,voiceId}] — uma escrita por
-   criar/renomear/apagar, nenhuma leitura/listener novo (o snapshot
-   do grupo já chega). Texto: id próprio; voz: número >= 6, pra
+/* Canais personalizáveis + tópicos (27/12): moram no documento do
+   grupo — customChannels [{id,kind,name,icon,voiceId,topicId}],
+   customTopics [{id,name,icon}] e channelTopics {chave:topicId}
+   (onde cada canal PADRÃO aparece). Uma escrita por criar/editar/
+   apagar, nenhuma leitura/listener novo (o snapshot do grupo já
+   chega — quota ok). Texto: id próprio; voz: número >= 6, pra
    presença/token/sala continuarem numéricos como sempre. Quem cria,
-   renomeia e apaga: dono/mod. Padrões continuam intocados. */
+   edita e apaga: dono/mod. "Canais de texto"/"Canais de voz" são
+   os tópicos padrão (dá pra renomear/trocar ícone, não apagar);
+   canal sem tópico válido cai no tópico padrão do tipo dele. */
 const CHANNEL_ICONS = ["💬","🔊","🎮","🍿","🎵","🤣","📣","🔥","❤️","⭐","🐆","🎨","⚽","🍕","🚀","👑"];
+const DEFAULT_TOPICS = [
+  { id:"topico-texto", name:"Canais de texto", icon:"💬", builtin:true },
+  { id:"topico-voz", name:"Canais de voz", icon:"🔊", builtin:true }
+];
+const TOPIC_ID_RE = /^(topico-texto|topico-voz|t-[a-z0-9][a-z0-9-]{2,39})$/;
+function defaultTopicId(kind){ return kind === "voice" ? "topico-voz" : "topico-texto"; }
+function sanitizeCustomTopics(arr){
+  if(!Array.isArray(arr)) return [];
+  const out = [], seen = new Set();
+  for(const t of arr.slice(0,20)){
+    if(!t || typeof t !== "object") continue;
+    const id = cleanStr(t.id, 48).toLowerCase();
+    const name = cleanStr(t.name, 32);
+    if(!TOPIC_ID_RE.test(id) || !name || seen.has(id)) continue;
+    seen.add(id);
+    out.push({ id, name, icon: cleanStr(t.icon, 4) || "🗂️" });
+    if(out.length >= 14) break;
+  }
+  return out;
+}
+function sanitizeChannelTopics(obj){
+  const out = {};
+  if(!obj || typeof obj !== "object" || Array.isArray(obj)) return out;
+  for(const [k,v] of Object.entries(obj).slice(0,40)){
+    if(!/^(text:[a-z0-9][a-z0-9-]{2,39}|voice:[1-9][0-9]?)$/.test(k)) continue;
+    const topicId = cleanStr(v, 48).toLowerCase();
+    if(TOPIC_ID_RE.test(topicId)) out[k] = topicId;
+  }
+  return out;
+}
 function sanitizeCustomChannels(arr){
   if(!Array.isArray(arr)) return [];
   const out = [], seenText = new Set(), seenVoice = new Set();
@@ -3593,29 +3736,58 @@ function sanitizeCustomChannels(arr){
     const name = cleanStr(c.name, 32);
     if(!kind || !name) continue;
     const icon = cleanStr(c.icon, 4) || (kind === "voice" ? "🔊" : "💬");
+    const topicId = TOPIC_ID_RE.test(cleanStr(c.topicId, 48).toLowerCase())
+      ? cleanStr(c.topicId, 48).toLowerCase() : "";
     if(kind === "text"){
       const id = cleanStr(c.id, 40).toLowerCase();
       if(!/^[a-z0-9][a-z0-9-]{2,39}$/.test(id) || TEXT_CHANNELS.some(t=>t.id===id) || seenText.has(id)) continue;
-      seenText.add(id); out.push({ id, kind, name, icon });
+      seenText.add(id); out.push({ id, kind, name, icon, topicId });
     }else{
       const voiceId = Number(c.voiceId) || 0;
       if(voiceId < 6 || voiceId > 99 || seenVoice.has(voiceId)) continue;
-      seenVoice.add(voiceId); out.push({ id:"voz-" + voiceId, kind, name, icon, voiceId });
+      seenVoice.add(voiceId); out.push({ id:"voz-" + voiceId, kind, name, icon, voiceId, topicId });
     }
     if(out.length >= 24) break;
   }
   return out;
 }
 function customChannelsOf(g){ return g && Array.isArray(g.customChannels) ? g.customChannels : []; }
+function customTopicsOf(g){ return g && Array.isArray(g.customTopics) ? g.customTopics : []; }
+function channelTopicsOf(g){
+  return (g && g.channelTopics && typeof g.channelTopics === "object" && !Array.isArray(g.channelTopics))
+    ? g.channelTopics : {};
+}
+function topicsOf(g){
+  const custom = customTopicsOf(g);
+  const defaults = DEFAULT_TOPICS.map(d=>{
+    const over = custom.find(t=>t.id === d.id);
+    return over ? { id:d.id, name:over.name, icon:over.icon, builtin:true } : d;
+  });
+  return defaults.concat(custom.filter(t=>!DEFAULT_TOPICS.some(d=>d.id === t.id))
+    .map(t=>({ id:t.id, name:t.name, icon:t.icon, builtin:false })));
+}
+function resolveTopicId(g, kind, topicId){
+  return topicsOf(g).some(t=>t.id === topicId) ? topicId : defaultTopicId(kind);
+}
 function textChannelsOf(g){
-  return TEXT_CHANNELS.map(c=>({ id:c.id, name:c.id, icon:"#", custom:false }))
+  const map = channelTopicsOf(g);
+  return TEXT_CHANNELS.map(c=>({ id:c.id, kind:"text", name:c.id, icon:"#", custom:false,
+      topicId:resolveTopicId(g, "text", map["text:" + c.id]) }))
     .concat(customChannelsOf(g).filter(c=>c.kind==="text")
-      .map(c=>({ id:c.id, name:c.name, icon:c.icon, custom:true })));
+      .map(c=>({ id:c.id, kind:"text", name:c.name, icon:c.icon, custom:true,
+        topicId:resolveTopicId(g, "text", c.topicId) })));
 }
 function voiceChannelsOf(g){
-  return VOICE_CHANNELS.map(n=>({ n, name:"Voz " + n, icon:"🔊", custom:false }))
+  const map = channelTopicsOf(g);
+  return VOICE_CHANNELS.map(n=>({ id:"voz-" + n, n, kind:"voice", name:"Voz " + n, icon:"🔊", custom:false,
+      topicId:resolveTopicId(g, "voice", map["voice:" + n]) }))
     .concat(customChannelsOf(g).filter(c=>c.kind==="voice")
-      .map(c=>({ n:c.voiceId, name:c.name, icon:c.icon, custom:true })));
+      .map(c=>({ id:c.id, n:c.voiceId, kind:"voice", name:c.name, icon:c.icon, custom:true,
+        topicId:resolveTopicId(g, "voice", c.topicId) })));
+}
+function channelsOfTopic(g, topicId){
+  return textChannelsOf(g).filter(c=>c.topicId === topicId)
+    .concat(voiceChannelsOf(g).filter(c=>c.topicId === topicId));
 }
 function voiceChannelLabel(g, n){
   const c = voiceChannelsOf(g).find(x=>x.n === Number(n));
@@ -3970,21 +4142,12 @@ function renderSideChannels(){
   if(g){
     const inVoice = roomState==="on" && roomKind==="grupo" && roomGroupId===g.id;
     const mutedSelf = !!(localStream && localStream.getAudioTracks()[0] && !localStream.getAudioTracks()[0].enabled);
-    box.innerHTML =
-      '<button class="chanhead'+(g.banner ? " hasbanner" : "")+'" type="button" id="chanHead" title="Configurações do grupo"' +
-        (g.banner ? ' style="background-image:linear-gradient(rgba(20,20,28,.72),rgba(20,20,28,.72)),url(\''+g.banner+'\')"' : "") + '><span class="nm">'+esc(g.name)+
-        '<small>'+g.memberUids.length+(g.memberUids.length===1?" membro":" membros")+'</small></span><span class="chev">⌄</span></button>' +
-      '<div class="chanlabel">Canais de texto' +
-        (canModerateGroup(g) ? '<button class="chanadd" type="button" data-chanadd="text" aria-label="Criar canal de texto" title="Criar canal de texto">＋</button>' : "") + '</div>' +
-      textChannelsOf(g).map(c=>
-        '<button class="navbtn'+(currentView==="grupo" && currentGroupId===g.id && currentTextChannel===c.id ? " on":"")+'" type="button" data-textchan="'+esc(c.id)+'" title="'+esc(c.name)+'">' +
-        (c.custom ? '<span class="chanicon" aria-hidden="true">'+esc(c.icon)+'</span>' : IC.hash) +
-        '<span>'+esc(c.name)+'</span>' +
-        (c.custom && canModerateGroup(g) ? '<span class="chanedit" data-chanedit="text:'+esc(c.id)+'" role="button" tabindex="0" aria-label="Editar canal '+esc(c.name)+'" title="Editar canal">✏️</span>' : "") +
-        '</button>').join("") +
-      '<div class="chanlabel">Canais de voz' +
-        (canModerateGroup(g) ? '<button class="chanadd" type="button" data-chanadd="voice" aria-label="Criar canal de voz" title="Criar canal de voz">＋</button>' : "") + '</div>' +
-      voiceChannelsOf(g).map(vc=>{ const n = vc.n;
+    const canMod = canModerateGroup(g);
+    const textBtn = c=>
+      '<button class="navbtn'+(currentView==="grupo" && currentGroupId===g.id && currentTextChannel===c.id ? " on":"")+'" type="button" data-textchan="'+esc(c.id)+'" title="'+esc(c.name)+'">' +
+      (c.custom ? '<span class="chanicon" aria-hidden="true">'+esc(c.icon)+'</span>' : IC.hash) +
+      '<span>'+esc(c.name)+'</span></button>';
+    const voiceBtn = vc=>{ const n = vc.n;
         const here = inVoice && roomVoiceChan===n;
         const mus = channelMusicEntry(g.id, n);
         const musInd = mus
@@ -3996,7 +4159,6 @@ function renderSideChannels(){
         return '<div class="voicewrap"><button class="voicechan'+(here ? " on":"")+'" type="button" data-voicechan="'+n+'" aria-label="Entrar no canal '+esc(vc.name)+' do grupo">' +
           (vc.custom ? '<span class="chanicon" aria-hidden="true">'+esc(vc.icon)+'</span>' : IC.speaker) +
           '<span class="nm">'+esc(vc.name)+'</span>' + musInd +
-          (vc.custom && canModerateGroup(g) ? '<span class="chanedit" data-chanedit="voice:'+n+'" role="button" tabindex="0" aria-label="Editar canal '+esc(vc.name)+'" title="Editar canal">✏️</span>' : "") +
           '<span class="vacts"><span data-voicevideo="'+n+'" title="Vídeo neste canal">'+IC.video+'</span>' +
           '<span data-voicescreen="'+n+'" title="Compartilhar tela neste canal">'+IC.screen+'</span></span></button>' +
           (here
@@ -4020,18 +4182,25 @@ function renderSideChannels(){
                   }).join("") + "</div>"
                 : "")) +
           "</div>";
-      }).join("");
+    };
+    /* tópicos (categorias): cada seção é um tópico do grupo, com o
+       maisinho (＋) pequeno no canto — por ele dono/mod cria/edita
+       canais e tópicos. Canal sem tópico válido cai no padrão. */
+    box.innerHTML =
+      '<button class="chanhead'+(g.banner ? " hasbanner" : "")+'" type="button" id="chanHead" title="Configurações do grupo"' +
+        (g.banner ? ' style="background-image:linear-gradient(rgba(20,20,28,.72),rgba(20,20,28,.72)),url(\''+g.banner+'\')"' : "") + '><span class="nm">'+esc(g.name)+
+        '<small>'+g.memberUids.length+(g.memberUids.length===1?" membro":" membros")+'</small></span><span class="chev">⌄</span></button>' +
+      topicsOf(g).map(t=>
+        '<div class="chanlabel"><span class="topicicon" aria-hidden="true">'+esc(t.icon)+'</span>' +
+        '<span class="topicname">'+esc(t.name)+'</span>' +
+        (canMod ? '<button class="chanadd" type="button" data-topicmenu="'+esc(t.id)+'" aria-label="Criar e editar canais e tópicos em '+esc(t.name)+'" title="Criar/editar canais e tópicos">＋</button>' : "") + '</div>' +
+        channelsOfTopic(g, t.id).map(c=> c.kind === "voice" ? voiceBtn(c) : textBtn(c)).join("")
+      ).join("");
     $("#chanHead").onclick = ()=> openGroupSettings(g.id);
-    box.querySelectorAll("[data-chanadd]").forEach(b=> b.onclick = e=>{
-      e.stopPropagation(); openChannelForm(g.id, b.dataset.chanadd, null);
+    box.querySelectorAll("[data-topicmenu]").forEach(b=> b.onclick = e=>{
+      e.stopPropagation(); openTopicMenu(g.id, b.dataset.topicmenu);
     });
-    box.querySelectorAll("[data-chanedit]").forEach(b=> b.onclick = e=>{
-      e.stopPropagation();
-      const sep = b.dataset.chanedit.indexOf(":");
-      openChannelForm(g.id, b.dataset.chanedit.slice(0, sep), b.dataset.chanedit.slice(sep + 1));
-    });
-    box.querySelectorAll("[data-textchan]").forEach(b=> b.onclick = e=>{
-      if(e.target.closest("[data-chanedit]")) return;
+    box.querySelectorAll("[data-textchan]").forEach(b=> b.onclick = ()=>{
       openGroupChannel(g.id, b.dataset.textchan);
     });
     box.querySelectorAll("[data-kickuid]").forEach(b=> b.onclick = e=>{
@@ -4039,7 +4208,6 @@ function renderSideChannels(){
       kickFromVoice(g.id, b.dataset.kickuid, b.dataset.kickname, Number(b.dataset.kickchan) || 1);
     });
     box.querySelectorAll("[data-voicechan]").forEach(b=> b.onclick = e=>{
-      if(e.target.closest("[data-chanedit]")) return;
       const mm = e.target.closest("[data-musicmute]");
       if(mm){
         e.stopPropagation();
@@ -4103,7 +4271,8 @@ function closeCallChildren(){
   if(typeof fitTiles === "function") fitTiles();
 }
 function closeGroupChildren(){
-  if(typeof closeChannelForm === "function") closeChannelForm();
+  if(typeof closeTopicMenu === "function") closeTopicMenu();
+  else if(typeof closeChannelForm === "function") closeChannelForm();
   ["#groupSettingsOv","#groupAddOv"].forEach(sel=>{
     const el = $(sel); if(el) el.classList.remove("on");
   });
@@ -5352,6 +5521,7 @@ function joinRoom(code){
 }
 function leaveRoom(kicked){
   pendingLinkItem = null;
+  if(typeof stopOutgoingRing === "function") stopOutgoingRing();
   if(typeof closeCallChildren === "function") closeCallChildren();
   micErrorMsg = "";
   const wasDm = roomKind==="dm", dmId = roomGroupId, dmUid = dmCall ? dmCall.otherUid : currentDmUid;
@@ -8136,17 +8306,140 @@ async function sendDmMessage(text, extra, preview){
   }finally{ window.__bnetSending--; }
 }
 /* ---- ligação privada 1x1 ---- */
+/* Toque (27/12): estrutura pronta pra música do Miguel — arquivo
+   escolhido nas configurações deste aparelho (localStorage) ou
+   embutido em BNET_RING_IN/OUT_EMBEDDED quando ele mandar. Sem
+   arquivo, bip provisório mínimo. Toca em loop e para junto com
+   a chamada (atendeu/recusou/acabou). Vibração da recebida, padrão
+   dele: 1s vibra, 1s espera, repete — só ligação privada, canal
+   de voz de grupo nunca vibra. */
+let ringVibrateTimer = null, ringAudioIn = null, ringAudioOut = null, ringPreviewTimer = null, ringExpireTimer = null;
+function ringFileKey(which){ return which === "in" ? "bnet-ring-in" : "bnet-ring-out"; }
+function ringSrc(which){
+  try{
+    const local = localStorage.getItem(ringFileKey(which));
+    if(local) return local;
+  }catch(e){}
+  return which === "in" ? BNET_RING_IN_EMBEDDED : BNET_RING_OUT_EMBEDDED;
+}
+function ringVolume(){ return Math.max(0, Math.min(100, Number(devicePrefs.ringVol) || 70)) / 100; }
+function playRingAudio(which){
+  stopRingAudio(which);
+  if(!devicePrefs.notif.sound) return false;
+  const src = ringSrc(which);
+  if(!src) return false;
+  try{
+    const a = new Audio(src);
+    a.loop = true; a.volume = ringVolume();
+    if(which === "in") ringAudioIn = a; else ringAudioOut = a;
+    a.play().catch(()=>{});
+    return true;
+  }catch(e){ return false; }
+}
+function stopRingAudio(which){
+  const stop = a=>{ if(a){ try{ a.pause(); a.removeAttribute("src"); a.load(); }catch(e){} } };
+  if(which === "in" || !which){ stop(ringAudioIn); ringAudioIn = null; }
+  if(which === "out" || !which){ stop(ringAudioOut); ringAudioOut = null; }
+  clearTimeout(ringPreviewTimer); ringPreviewTimer = null;
+}
+function startIncomingRing(){
+  stopRingSoundOnly();
+  if(!playRingAudio("in") && devicePrefs.notif.sound){
+    const v = .22 * ringVolume();
+    beep(880,.25,v);
+    ringTimer = setInterval(()=>{ beep(880,.25,v); setTimeout(()=>beep(1175,.25,v),300); }, 1800);
+  }
+  clearInterval(ringVibrateTimer);
+  const buzz = ()=>{ try{ if(navigator.vibrate) navigator.vibrate(1000); }catch(e){} };
+  buzz();
+  ringVibrateTimer = setInterval(buzz, 2000); /* 1s vibra + 1s espera */
+}
+function startOutgoingRing(){
+  stopOutgoingRing();
+  if(!playRingAudio("out") && devicePrefs.notif.sound){
+    const v = .22 * ringVolume();
+    beep(660,.18,v);
+    ringTimer = setInterval(()=> beep(660,.18,v), 3000);
+  }
+}
+function stopOutgoingRing(){
+  stopRingAudio("out");
+  if(!incomingCall) stopRingSoundOnly();
+}
 function stopRinging(){
   clearInterval(ringTimer); ringTimer = null;
+  clearInterval(ringVibrateTimer); ringVibrateTimer = null;
+  clearTimeout(ringExpireTimer); ringExpireTimer = null;
+  stopRingAudio("in");
   const ov = $("#incomingOv"); if(ov) ov.classList.remove("on");
   try{ if(navigator.vibrate) navigator.vibrate(0); }catch(e){}
 }
+function renderRingSettings(){
+  const vol = $("#ringVol"), val = $("#ringVolVal");
+  if(vol){ vol.value = String(Math.max(0, Math.min(100, Number(devicePrefs.ringVol) || 70))); }
+  if(val) val.textContent = vol ? vol.value + "%" : "";
+  [["in","#ringInStatus"],["out","#ringOutStatus"]].forEach(([which, sel])=>{
+    const el = $(sel); if(!el) return;
+    let local = false;
+    try{ local = !!localStorage.getItem(ringFileKey(which)); }catch(e){}
+    const embedded = which === "in" ? BNET_RING_IN_EMBEDDED : BNET_RING_OUT_EMBEDDED;
+    el.textContent = local ? "música deste aparelho ✅"
+      : embedded ? "música da BNET ✅" : "bip provisório (sem música ainda)";
+  });
+}
+(function bindRingSettings(){
+  const pick = (which, inputSel)=>{ const i = $(inputSel); if(i) i.click(); };
+  const onFile = (which, inputSel)=> async e=>{
+    const f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if(!f) return;
+    if(f.size > 1800000){ toast("Arquivo grande demais pro toque 😬 Usa um mp3/ogg curtinho, até ~1,5 MB.", true); return; }
+    try{
+      const dataUrl = await new Promise((res, rej)=>{
+        const r = new FileReader();
+        r.onload = ()=> res(String(r.result || ""));
+        r.onerror = rej;
+        r.readAsDataURL(f);
+      });
+      localStorage.setItem(ringFileKey(which), dataUrl);
+      renderRingSettings();
+      toast("Toque salvo neste aparelho 🎵 Toca em ▶ Ouvir pra conferir.");
+    }catch(err){ toast("Não consegui salvar a música aqui (espaço do aparelho?) 😬", true); }
+  };
+  const preview = which=>{
+    stopRingAudio(which);
+    if(playRingAudio(which)){
+      ringPreviewTimer = setTimeout(()=> stopRingAudio(which), BNET_CALL_RING_MS);
+      toast("Tocando a prévia 🎵 (10s, igual a chamada)");
+    }else toast("Sem música escolhida ainda — por enquanto é o bip provisório.", true);
+  };
+  const bind = (which, pickSel, fileSel, prevSel, clearSel)=>{
+    const p = $(pickSel); if(p) p.onclick = ()=> pick(which, fileSel);
+    const f = $(fileSel); if(f) f.onchange = onFile(which, fileSel);
+    const pv = $(prevSel); if(pv) pv.onclick = ()=> preview(which);
+    const cl = $(clearSel); if(cl) cl.onclick = ()=>{
+      try{ localStorage.removeItem(ringFileKey(which)); }catch(e){}
+      stopRingAudio(which); renderRingSettings();
+      toast("Música tirada — volta o bip provisório.");
+    };
+  };
+  bind("in", "#ringInPick", "#ringInFile", "#ringInPreview", "#ringInClear");
+  bind("out", "#ringOutPick", "#ringOutFile", "#ringOutPreview", "#ringOutClear");
+  const vol = $("#ringVol");
+  if(vol) vol.oninput = ()=>{
+    devicePrefs.ringVol = Math.max(0, Math.min(100, Number(vol.value) || 0));
+    const val = $("#ringVolVal"); if(val) val.textContent = vol.value + "%";
+    if(ringAudioIn) ringAudioIn.volume = ringVolume();
+    if(ringAudioOut) ringAudioOut.volume = ringVolume();
+    saveLocalDeviceIds();
+  };
+})();
 function handleDmCallState(dm){
   const call = dm.call;
   if(!fbUser) return;
   const otherUid = dmOtherUid(dm);
   /* recebendo */
-  if(call && call.status==="ringing" && call.callerUid !== fbUser.uid && Date.now()-call.startedAt < 60000){
+  if(call && call.status==="ringing" && call.callerUid !== fbUser.uid && Date.now()-call.startedAt < BNET_CALL_RING_MS){
     if(!incomingCall || incomingCall.call.id !== call.id){
       incomingCall = { dmId:dm.id, otherUid, call };
       const p = profileForUid(otherUid, dm);
@@ -8157,9 +8450,17 @@ function handleDmCallState(dm){
       $("#incomingOv").classList.add("on");
       notifyUser("📞 " + p.name + " está te ligando na BNET", call.video ? "Ligação com vídeo — toca pra atender" : "Ligação de voz — toca pra atender",
         "call-"+dm.id, ()=>{}, "calls");
-      stopRingSoundOnly();
-      if(devicePrefs.notif.sound){ beep(880,.25); ringTimer = setInterval(()=>{ beep(880,.25); setTimeout(()=>beep(1175,.25),300); }, 1800); }
-      try{ if(navigator.vibrate) navigator.vibrate([300,150,300]); }catch(e){}
+      startIncomingRing();
+      /* 10s no total: não atendeu, chamada perdida — toque e
+         vibração param juntos (parou de vibrar, acabou a chamada) */
+      clearTimeout(ringExpireTimer);
+      ringExpireTimer = setTimeout(()=>{
+        if(incomingCall && incomingCall.call.id === call.id){
+          incomingCall = null; stopRinging();
+          updateDmCall(dm.id, Object.assign({}, call, { status:"missed", updatedAt:Date.now() }));
+          toast("📞 Ligação perdida de " + p.name + " (tocou 10s).", true);
+        }
+      }, Math.max(0, BNET_CALL_RING_MS - (Date.now() - call.startedAt)));
     }
     return;
   }
@@ -8171,10 +8472,12 @@ function handleDmCallState(dm){
     const p = profileForUid(otherUid, dm);
     if(call.status === "accepted" && dmCall.status !== "accepted"){
       dmCall.status = "accepted";
+      stopOutgoingRing();
       setRoomWaitMsg(p.name + " aceitou! Conectando a ligação…");
       toast(p.name + " aceitou! Conectando… 📞");
     }else if(["declined","missed","cancelled"].includes(call.status)){
       const msg = call.status==="declined" ? p.name + " recusou a ligação." : p.name + " não atendeu.";
+      stopOutgoingRing();
       dmCall = null;
       toast(msg, true);
       leaveRoom();
@@ -8213,18 +8516,21 @@ async function startDmCall(otherUid, video){
     await FB.updateDoc(FB.doc(fbDb, "dms", dmId), { call, updatedAt:Date.now() });
     notifyPushServer("call", { dmId }, "");
     dmCall = { dmId, otherUid, video:!!video, callId:call.id, role:"caller", status:"ringing", token:call.token, timer:null };
+    startOutgoingRing();
     lastEntry = { kind:"dm-call", otherUid, video:!!video };
     becomeDmHost(p, video);
     dmCall.timer = setTimeout(async ()=>{
       if(dmCall && dmCall.callId===call.id && dmCall.status==="ringing"){
+        stopOutgoingRing();
         toast(p.name + " não atendeu. Tenta de novo daqui a pouco 📞", true);
         const c = Object.assign({}, call, { status:"missed", updatedAt:Date.now() });
         dmCall = null;
         updateDmCall(dmId, c);
         leaveRoom();
       }
-    }, 45000);
+    }, BNET_CALL_RING_MS);
   }catch(e){
+    stopOutgoingRing();
     setRoomState("err", "Não consegui chamar " + p.name + ": " + firestoreErrorMsg(e));
     lastEntry = { kind:"dm-call", otherUid, video:!!video };
     renderCallStatus();
@@ -8881,6 +9187,8 @@ function sanitizeGroup(id, d){
     memberUids: Array.isArray(d.memberUids) ? d.memberUids.map(u=>cleanStr(u,64)).filter(Boolean).slice(0,100) : [],
     inviteCode: cleanStr(d.inviteCode, 12).toUpperCase(),
     customChannels: sanitizeCustomChannels(d.customChannels),
+    customTopics: sanitizeCustomTopics(d.customTopics),
+    channelTopics: sanitizeChannelTopics(d.channelTopics),
     createdAt: Number(d.createdAt) || 0,
     lastMessage: lm ? {
       id: cleanStr(lm.id, 64), text: cleanStr(lm.text, 200),
@@ -9296,31 +9604,141 @@ function openGroupSettings(id){
   document.body.classList.remove("drawer-open");
 }
 function closeGroupSettings(){ $("#groupAddOv").classList.remove("on"); $("#groupSettingsOv").classList.remove("on"); }
-/* ---------- canais personalizáveis: criar / renomear / apagar ----------
-   Dono/mod. Uma escrita no documento do grupo por ação; a lista
-   nova chega pelo snapshot que já existe (quota: nada novo). */
-let channelForm = null; /* { gid, kind, editId } */
+/* ---------- canais + tópicos: criar / editar / apagar ----------
+   Dono/mod. Tudo nasce do maisinho (＋) no canto do tópico:
+   menu do tópico -> novo canal / editar canais / editar tópico /
+   novo tópico. Y > X: fechar o menu fecha os forms abertos dele;
+   Esc fecha a camada de cima primeiro. Uma escrita no documento
+   do grupo por ação; a lista nova chega pelo snapshot que já
+   existe (quota: nada novo). */
+let topicMenu = null;   /* { gid, topicId } */
+let channelForm = null; /* { gid, kind, editId, topicId, builtinKey } */
+let topicForm = null;   /* { gid, editId } editId null = novo */
 function closeChannelForm(){
   channelForm = null;
   const ov = $("#channelFormOv"); if(ov) ov.classList.remove("on");
 }
-function openChannelForm(gid, kind, editId){
+function closeTopicForm(){
+  topicForm = null;
+  const ov = $("#topicFormOv"); if(ov) ov.classList.remove("on");
+}
+function closeTopicMenu(){
+  closeChannelForm(); closeTopicForm();
+  topicMenu = null;
+  const ov = $("#topicMenuOv"); if(ov) ov.classList.remove("on");
+}
+function openTopicMenu(gid, topicId){
+  const g = myGroups.find(x=>x.id===gid);
+  if(!g || !canModerateGroup(g)){ toast("Só dono/mod cria e edita canais e tópicos 😬", true); return; }
+  const t = topicsOf(g).find(x=>x.id===topicId) || topicsOf(g)[0];
+  topicMenu = { gid, topicId:t.id };
+  const list = $("#topicMenuChanList"); if(list) list.hidden = true;
+  renderTopicMenu();
+  $("#topicMenuOv").classList.add("on");
+}
+function renderTopicMenu(){
+  if(!topicMenu) return;
+  const g = myGroups.find(x=>x.id===topicMenu.gid);
+  if(!g){ closeTopicMenu(); return; }
+  const t = topicsOf(g).find(x=>x.id===topicMenu.topicId) || topicsOf(g)[0];
+  topicMenu.topicId = t.id;
+  $("#topicMenuTitle").textContent = t.icon + " " + t.name;
+  const list = $("#topicMenuChanList");
+  if(list && !list.hidden) renderTopicMenuChanList();
+}
+function renderTopicMenuChanList(){
+  const list = $("#topicMenuChanList");
+  if(!list || !topicMenu) return;
+  const g = myGroups.find(x=>x.id===topicMenu.gid);
+  if(!g) return;
+  const chans = channelsOfTopic(g, topicMenu.topicId);
+  list.innerHTML = chans.length
+    ? chans.map(c=>
+        '<div class="topicchanrow"><span class="chanicon" aria-hidden="true">' +
+        esc(c.custom ? c.icon : (c.kind === "voice" ? "🔊" : "#")) + '</span>' +
+        '<span class="nm">' + esc(c.name) + '</span>' +
+        '<span class="kd">' + (c.kind === "voice" ? "voz" : "texto") + (c.custom ? "" : " · padrão") + '</span>' +
+        '<button class="btn ghost small" type="button" data-topiceditchan="' + c.kind + ":" +
+        esc(c.kind === "voice" ? String(c.n) : c.id) + '">Editar</button></div>').join("")
+    : '<p class="note" style="margin:0">Nenhum canal neste tópico ainda.</p>';
+  list.querySelectorAll("[data-topiceditchan]").forEach(b=> b.onclick = ()=>{
+    const sep = b.dataset.topiceditchan.indexOf(":");
+    const kind = b.dataset.topiceditchan.slice(0, sep);
+    const key = b.dataset.topiceditchan.slice(sep + 1);
+    const g2 = myGroups.find(x=>x.id===topicMenu.gid);
+    const entry = g2 && channelsOfTopic(g2, topicMenu.topicId)
+      .find(c=> c.kind === kind && (kind === "voice" ? c.n === Number(key) : c.id === key));
+    if(!entry) return;
+    if(entry.custom) openChannelForm(topicMenu.gid, kind, key, topicMenu.topicId, null);
+    else openChannelForm(topicMenu.gid, kind, null, topicMenu.topicId, kind + ":" + key);
+  });
+}
+async function saveGroupLayout(g, patch){
+  await FB.updateDoc(FB.doc(fbDb, "groups", g.id),
+    Object.assign({}, patch, { updatedAt:Date.now() }));
+  Object.assign(g, patch); /* otimista; o snapshot confirma */
+  try{ renderSideChannels(); }catch(e){}
+  try{ if(currentGroupId === g.id) renderGroupDetail(); }catch(e){}
+  try{ renderTopicMenu(); }catch(e){}
+}
+function fillChannelTopicSelect(g, selected){
+  const sel = $("#channelTopicSelect");
+  if(!sel) return;
+  sel.innerHTML = topicsOf(g).map(t=>
+    '<option value="' + esc(t.id) + '">' + esc(t.icon + " " + t.name) + "</option>").join("");
+  sel.value = resolveTopicId(g, channelForm ? channelForm.kind : "text", selected);
+}
+function setChannelKind(kind){
+  if(!channelForm) return;
+  const prev = channelForm.kind;
+  channelForm.kind = kind === "voice" ? "voice" : "text";
+  document.querySelectorAll("[data-chankind]").forEach(b=>
+    b.classList.toggle("on", b.dataset.chankind === channelForm.kind));
+  const iconInput = $("#channelIconInput");
+  if(iconInput && prev !== channelForm.kind){
+    if(channelForm.kind === "voice" && iconInput.value.trim() === "💬") iconInput.value = "🔊";
+    if(channelForm.kind === "text" && iconInput.value.trim() === "🔊") iconInput.value = "💬";
+    renderChannelIconPick();
+  }
+}
+function openChannelForm(gid, kind, editId, topicId, builtinKey){
   const g = myGroups.find(x=>x.id===gid);
   if(!g || !canModerateGroup(g)){ toast("Só dono/mod cria e edita canais 😬", true); return; }
   const existing = editId
     ? customChannelsOf(g).find(c=> kind === "voice" ? c.voiceId === Number(editId) : c.id === editId)
     : null;
   if(editId && !existing) return;
-  channelForm = { gid, kind, editId: existing ? existing.id : null };
-  $("#channelFormTitle").textContent = existing
-    ? "Editar canal" : kind === "voice" ? "Novo canal de voz" : "Novo canal de texto";
-  $("#channelNameInput").value = existing ? existing.name : "";
-  $("#channelIconInput").value = existing ? existing.icon : (kind === "voice" ? "🔊" : "💬");
-  $("#channelSaveBtn").textContent = existing ? "Salvar" : "Criar canal";
+  const builtin = builtinKey
+    ? (kind === "voice" ? voiceChannelsOf(g).find(c=>c.n === Number(builtinKey.split(":")[1]))
+                        : textChannelsOf(g).find(c=>c.id === builtinKey.split(":")[1]))
+    : null;
+  if(builtinKey && !builtin) return;
+  const curKind = existing ? existing.kind : kind;
+  channelForm = { gid, kind:curKind, editId: existing ? existing.id : null,
+    topicId: topicId || (existing ? existing.topicId : (builtin ? builtin.topicId : "")),
+    builtinKey: builtin ? builtinKey : null };
+  $("#channelFormTitle").textContent = existing || builtin
+    ? "Editar canal" : "Novo canal";
+  $("#channelNameInput").value = existing ? existing.name : (builtin ? builtin.name : "");
+  $("#channelNameInput").disabled = !!builtin;
+  $("#channelIconInput").value = existing ? existing.icon
+    : builtin ? (builtin.kind === "voice" ? "🔊" : "#")
+    : (curKind === "voice" ? "🔊" : "💬");
+  $("#channelIconInput").disabled = !!builtin;
+  document.querySelectorAll("[data-chankind]").forEach(b=> b.disabled = !!builtin);
+  const note = $("#channelFormNote");
+  if(note){
+    note.hidden = !builtin;
+    note.textContent = builtin
+      ? "Canal padrão da BNET: nome, ícone e tipo são fixos — dá pra mudar só o tópico onde ele aparece." : "";
+  }
+  $("#channelSaveBtn").textContent = existing || builtin ? "Salvar" : "Criar canal";
   $("#channelDeleteBtn").style.display = existing ? "" : "none";
+  fillChannelTopicSelect(g, channelForm.topicId);
+  setChannelKind(curKind);
   renderChannelIconPick();
   $("#channelFormOv").classList.add("on");
-  setTimeout(()=>{ const i = $("#channelNameInput"); if(i) i.focus(); }, 60);
+  setTimeout(()=>{ const i = $("#channelNameInput"); if(i && !i.disabled) i.focus(); }, 60);
 }
 function renderChannelIconPick(){
   const pick = $("#channelIconPick"); if(!pick) return;
@@ -9329,21 +9747,73 @@ function renderChannelIconPick(){
     '<button type="button" data-chanicon="' + e + '" class="' + (e === cur ? "on" : "") +
     '" aria-label="Ícone ' + e + '">' + e + "</button>").join("");
   pick.querySelectorAll("[data-chanicon]").forEach(b=> b.onclick = ()=>{
+    if(channelForm && channelForm.builtinKey) return;
     $("#channelIconInput").value = b.dataset.chanicon;
     renderChannelIconPick();
   });
 }
-async function saveCustomChannels(g, list){
-  await FB.updateDoc(FB.doc(fbDb, "groups", g.id),
-    { customChannels:list, updatedAt:Date.now() });
-  g.customChannels = list; /* otimista; o snapshot confirma */
-  try{ renderSideChannels(); }catch(e){}
-  try{ if(currentGroupId === g.id) renderGroupDetail(); }catch(e){}
+function openTopicForm(gid, editId){
+  const g = myGroups.find(x=>x.id===gid);
+  if(!g || !canModerateGroup(g)){ toast("Só dono/mod cria e edita tópicos 😬", true); return; }
+  const existing = editId ? topicsOf(g).find(t=>t.id===editId) : null;
+  if(editId && !existing) return;
+  topicForm = { gid, editId: existing ? existing.id : null };
+  $("#topicFormTitle").textContent = existing ? "Editar tópico" : "Novo tópico";
+  $("#topicNameInput").value = existing ? existing.name : "";
+  $("#topicIconInput").value = existing ? existing.icon : "🗂️";
+  const note = $("#topicFormNote");
+  if(note){
+    note.hidden = !(existing && existing.builtin);
+    note.textContent = existing && existing.builtin
+      ? "Tópico padrão da BNET: dá pra renomear e trocar o ícone, mas ele não pode ser apagado." : "";
+  }
+  $("#topicSaveBtn").textContent = existing ? "Salvar" : "Criar tópico";
+  $("#topicDeleteBtn").style.display = existing && !existing.builtin ? "" : "none";
+  renderTopicIconPick();
+  $("#topicFormOv").classList.add("on");
+  setTimeout(()=>{ const i = $("#topicNameInput"); if(i) i.focus(); }, 60);
 }
-(function bindChannelForm(){
+function renderTopicIconPick(){
+  const pick = $("#topicIconPick"); if(!pick) return;
+  const cur = ($("#topicIconInput").value || "").trim();
+  pick.innerHTML = CHANNEL_ICONS.concat(["🗂️"]).map(e=>
+    '<button type="button" data-topicicon="' + e + '" class="' + (e === cur ? "on" : "") +
+    '" aria-label="Ícone ' + e + '">' + e + "</button>").join("");
+  pick.querySelectorAll("[data-topicicon]").forEach(b=> b.onclick = ()=>{
+    $("#topicIconInput").value = b.dataset.topicicon;
+    renderTopicIconPick();
+  });
+}
+(function bindTopicAndChannelForms(){
+  /* menu do maisinho */
+  const menuClose = $("#topicMenuClose"); if(menuClose) menuClose.onclick = closeTopicMenu;
+  const menuOv = $("#topicMenuOv");
+  if(menuOv) menuOv.addEventListener("click", e=>{ if(e.target.id === "topicMenuOv") closeTopicMenu(); });
+  const newChan = $("#topicMenuNewChan");
+  if(newChan) newChan.onclick = ()=>{
+    if(!topicMenu) return;
+    const g = myGroups.find(x=>x.id===topicMenu.gid);
+    const kind = topicMenu.topicId === "topico-voz" ? "voice" : "text";
+    openChannelForm(topicMenu.gid, kind, null, topicMenu.topicId, null);
+  };
+  const editChans = $("#topicMenuEditChans");
+  if(editChans) editChans.onclick = ()=>{
+    const list = $("#topicMenuChanList");
+    if(!list) return;
+    list.hidden = !list.hidden;
+    if(!list.hidden) renderTopicMenuChanList();
+  };
+  const editTopic = $("#topicMenuEditTopic");
+  if(editTopic) editTopic.onclick = ()=>{ if(topicMenu) openTopicForm(topicMenu.gid, topicMenu.topicId); };
+  const newTopic = $("#topicMenuNewTopic");
+  if(newTopic) newTopic.onclick = ()=>{ if(topicMenu) openTopicForm(topicMenu.gid, null); };
+
+  /* form do canal */
   const cancel = $("#channelCancelBtn"); if(cancel) cancel.onclick = closeChannelForm;
   const ov = $("#channelFormOv");
   if(ov) ov.addEventListener("click", e=>{ if(e.target.id === "channelFormOv") closeChannelForm(); });
+  document.querySelectorAll("[data-chankind]").forEach(b=>
+    b.onclick = ()=> setChannelKind(b.dataset.chankind));
   const iconInput = $("#channelIconInput");
   if(iconInput) iconInput.oninput = renderChannelIconPick;
   const nameInput = $("#channelNameInput");
@@ -9353,33 +9823,51 @@ async function saveCustomChannels(g, list){
     if(!channelForm) return;
     const g = myGroups.find(x=>x.id===channelForm.gid);
     if(!g || !canModerateGroup(g)){ closeChannelForm(); return; }
-    const name = cleanStr($("#channelNameInput").value, 32);
-    if(!name){ toast("Coloca um nome pro canal 😬", true); $("#channelNameInput").focus(); return; }
-    const icon = cleanStr($("#channelIconInput").value, 4) ||
-      (channelForm.kind === "voice" ? "🔊" : "💬");
-    const list = customChannelsOf(g).slice();
-    if(channelForm.editId){
-      const i = list.findIndex(c=>c.id === channelForm.editId);
-      if(i < 0){ closeChannelForm(); return; }
-      list[i] = Object.assign({}, list[i], { name, icon });
-    }else{
-      if(list.filter(c=>c.kind === channelForm.kind).length >= 12){
-        toast("Esse grupo já tem 12 canais personalizados desse tipo 😬", true); return;
-      }
-      if(channelForm.kind === "voice"){
-        const used = new Set(list.filter(c=>c.kind==="voice").map(c=>c.voiceId));
-        let voiceId = 6; while(used.has(voiceId)) voiceId++;
-        list.push({ id:"voz-" + voiceId, kind:"voice", name, icon, voiceId });
-      }else{
-        list.push({ id:"c-" + uid().toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,10),
-          kind:"text", name, icon });
-      }
-    }
+    const kind = channelForm.kind;
+    const topicId = resolveTopicId(g, kind, $("#channelTopicSelect").value);
+    const topicName = (topicsOf(g).find(t=>t.id===topicId) || {}).name || "";
     save.disabled = true;
     try{
-      await saveCustomChannels(g, sanitizeCustomChannels(list));
-      toast(channelForm.editId ? "Canal atualizado! " + icon + " " + name
-        : "Canal criado! " + icon + " " + name);
+      if(channelForm.builtinKey){
+        const map = Object.assign({}, channelTopicsOf(g));
+        if(topicId === defaultTopicId(kind)) delete map[channelForm.builtinKey];
+        else map[channelForm.builtinKey] = topicId;
+        await saveGroupLayout(g, { channelTopics:sanitizeChannelTopics(map) });
+        toast("Canal movido pra " + topicName + "!");
+        closeChannelForm();
+        return;
+      }
+      const name = cleanStr($("#channelNameInput").value, 32);
+      if(!name){ toast("Coloca um nome pro canal 😬", true); $("#channelNameInput").focus(); return; }
+      const icon = cleanStr($("#channelIconInput").value, 4) ||
+        (kind === "voice" ? "🔊" : "💬");
+      const list = customChannelsOf(g).slice();
+      const i = channelForm.editId ? list.findIndex(c=>c.id === channelForm.editId) : -1;
+      if(channelForm.editId && i < 0){ closeChannelForm(); return; }
+      const others = list.filter((c,idx)=> idx !== i);
+      if(others.filter(c=>c.kind === kind).length >= 12){
+        toast("Esse grupo já tem 12 canais personalizados desse tipo 😬", true); return;
+      }
+      let entry;
+      if(i >= 0 && list[i].kind === kind){
+        entry = Object.assign({}, list[i], { name, icon, topicId });
+      }else if(kind === "voice"){
+        const used = new Set(others.filter(c=>c.kind==="voice").map(c=>c.voiceId));
+        let voiceId = 6; while(used.has(voiceId)) voiceId++;
+        entry = { id:"voz-" + voiceId, kind:"voice", name, icon, voiceId, topicId };
+      }else{
+        entry = { id:"c-" + uid().toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,10),
+          kind:"text", name, icon, topicId };
+      }
+      if(i >= 0) list[i] = entry; else list.push(entry);
+      await saveGroupLayout(g, { customChannels:sanitizeCustomChannels(list) });
+      if(i >= 0 && entry.kind === "voice" && currentGroupId === g.id &&
+         currentTextChannel === channelForm.editId){
+        currentTextChannel = "chat-de-texto";
+        renderGroupDetail(); renderGroupMessages();
+      }
+      toast((i >= 0 ? "Canal atualizado! " : "Canal criado! ") + icon + " " + name +
+        " em " + topicName);
       closeChannelForm();
     }catch(e){
       toast("Não consegui salvar o canal: " + firestoreErrorMsg(e) +
@@ -9398,8 +9886,8 @@ async function saveCustomChannels(g, list){
         : "O canal some da lista. As mensagens dele ficam guardadas, mas sem canal pra abrir.",
       "Apagar canal", async ()=>{
         try{
-          await saveCustomChannels(g,
-            customChannelsOf(g).filter(c=>c.id !== target.id));
+          await saveGroupLayout(g, { customChannels:
+            customChannelsOf(g).filter(c=>c.id !== target.id) });
           if(target.kind === "text" && currentGroupId === g.id && currentTextChannel === target.id){
             currentTextChannel = "chat-de-texto";
             renderGroupDetail(); renderGroupMessages();
@@ -9407,6 +9895,83 @@ async function saveCustomChannels(g, list){
           toast("Canal apagado.");
           closeChannelForm();
         }catch(e){ toast("Não consegui apagar o canal: " + firestoreErrorMsg(e), true); }
+      });
+  };
+
+  /* form do tópico */
+  const tCancel = $("#topicCancelBtn"); if(tCancel) tCancel.onclick = closeTopicForm;
+  const tOv = $("#topicFormOv");
+  if(tOv) tOv.addEventListener("click", e=>{ if(e.target.id === "topicFormOv") closeTopicForm(); });
+  const tIconInput = $("#topicIconInput");
+  if(tIconInput) tIconInput.oninput = renderTopicIconPick;
+  const tNameInput = $("#topicNameInput");
+  if(tNameInput) tNameInput.onkeydown = e=>{ if(e.key === "Enter"){ e.preventDefault(); $("#topicSaveBtn").click(); } };
+  const tSave = $("#topicSaveBtn");
+  if(tSave) tSave.onclick = async ()=>{
+    if(!topicForm) return;
+    const g = myGroups.find(x=>x.id===topicForm.gid);
+    if(!g || !canModerateGroup(g)){ closeTopicForm(); return; }
+    const name = cleanStr($("#topicNameInput").value, 32);
+    if(!name){ toast("Coloca um nome pro tópico 😬", true); $("#topicNameInput").focus(); return; }
+    const icon = cleanStr($("#topicIconInput").value, 4) || "🗂️";
+    const list = customTopicsOf(g).slice();
+    let savedId = topicForm.editId;
+    if(topicForm.editId){
+      const i = list.findIndex(t=>t.id === topicForm.editId);
+      if(i >= 0) list[i] = { id:topicForm.editId, name, icon };
+      else list.push({ id:topicForm.editId, name, icon }); /* renomear tópico padrão */
+    }else{
+      if(list.filter(t=>!DEFAULT_TOPICS.some(d=>d.id===t.id)).length >= 12){
+        toast("Esse grupo já tem 12 tópicos personalizados 😬", true); return;
+      }
+      savedId = "t-" + uid().toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,10);
+      list.push({ id:savedId, name, icon });
+    }
+    tSave.disabled = true;
+    try{
+      await saveGroupLayout(g, { customTopics:sanitizeCustomTopics(list) });
+      toast((topicForm.editId ? "Tópico atualizado! " : "Tópico criado! ") + icon + " " + name);
+      closeTopicForm();
+      if(topicMenu && topicMenu.gid === g.id){
+        topicMenu.topicId = savedId;
+        const l = $("#topicMenuChanList"); if(l) l.hidden = true;
+        renderTopicMenu();
+      }
+    }catch(e){
+      toast("Não consegui salvar o tópico: " + firestoreErrorMsg(e) +
+        " (mod criando tópico precisa das regras novas publicadas — Ajuda / configurar Firebase)", true);
+    }finally{ tSave.disabled = false; }
+  };
+  const tDel = $("#topicDeleteBtn");
+  if(tDel) tDel.onclick = ()=>{
+    if(!topicForm || !topicForm.editId) return;
+    const g = myGroups.find(x=>x.id===topicForm.gid);
+    const target = g && topicsOf(g).find(t=>t.id === topicForm.editId);
+    if(!g || !target || target.builtin){ closeTopicForm(); return; }
+    const inside = channelsOfTopic(g, target.id).length;
+    askConfirm("Apagar o tópico " + target.icon + " " + target.name + "?",
+      inside
+        ? "Os " + inside + " canal(is) dele NÃO são apagados: voltam pros tópicos padrão (texto pra Canais de texto, voz pra Canais de voz)."
+        : "O tópico some da lista. Nenhum canal mora nele agora.",
+      "Apagar tópico", async ()=>{
+        try{
+          const map = Object.assign({}, channelTopicsOf(g));
+          Object.keys(map).forEach(k=>{ if(map[k] === target.id) delete map[k]; });
+          await saveGroupLayout(g, {
+            customTopics: customTopicsOf(g).filter(t=>t.id !== target.id),
+            customChannels: sanitizeCustomChannels(customChannelsOf(g).map(c=>
+              c.topicId === target.id
+                ? Object.assign({}, c, { topicId:defaultTopicId(c.kind) }) : c)),
+            channelTopics: sanitizeChannelTopics(map)
+          });
+          toast("Tópico apagado. Os canais voltaram pros tópicos padrão.");
+          closeTopicForm();
+          if(topicMenu && topicMenu.gid === g.id){
+            topicMenu.topicId = "topico-texto";
+            const l = $("#topicMenuChanList"); if(l) l.hidden = true;
+            renderTopicMenu();
+          }
+        }catch(e){ toast("Não consegui apagar o tópico: " + firestoreErrorMsg(e), true); }
       });
   };
 })();
@@ -10249,6 +10814,8 @@ document.addEventListener("keydown", e=>{
     if(on(sel)){ $(sel).classList.remove("on"); return; }
   }
   if(on("#channelFormOv")){ closeChannelForm(); return; }
+  if(on("#topicFormOv")){ closeTopicForm(); return; }
+  if(on("#topicMenuOv")){ closeTopicMenu(); return; }
   if(on("#groupAddOv")){ $("#groupAddOv").classList.remove("on"); return; }
   const jb = $("#gfJoinBox");
   if(on("#groupFormOv") && jb && !jb.hidden){ jb.hidden = true; return; }
