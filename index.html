@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-26.3">
+<meta name="bnet-version" content="2026-12-26.4">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1134,6 +1134,11 @@ body.members-open #drawerBack{display:block;position:fixed;inset:0;background:rg
 #rightTab:hover{background:#2b2d31}
 body.members-open #rightTab{right:min(302px,87vw)}
 @media (prefers-reduced-motion:reduce){.right,#rightTab{transition:none}}
+.hometabs{display:flex;gap:6px;margin:10px 10px 4px;background:rgba(0,0,0,.25);border-radius:10px;padding:4px}
+.hometabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:var(--muted);font-weight:800;font-size:14.5px;border:0;border-radius:7px;padding:9px 6px;min-height:40px;position:relative}
+.hometabs button.on{background:var(--active);color:#fff}
+.hometabs button svg.ic{width:18px;height:18px}
+.hometabs .badge{background:var(--coral);color:#fff;font-size:11px;border-radius:99px;padding:1px 7px}
 </style>
 <script>/* Onda 1: tema/streamer antes de pintar (sem piscar) */
 try{var __o1=JSON.parse(localStorage.getItem("bnet-onda1")||"{}");
@@ -2319,7 +2324,7 @@ const IC = {
   speaker:'<svg class="ic" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>'
 };
 /* voz NÃO é canal solto: ela mora dentro de cada grupo (renderSideChannels) */
-const NAV = [ ["feed","feed",IC.hash], ["amigos","amigos",IC.chat], ["grupos","grupos",IC.grupos] ];
+const NAV = [ ["feed","Feed",IC.hash], ["amigos","Amigos",IC.chat] ]; /* grupos: ícones do trilho esquerdo */
 
 /* ================= estado ================= */
 const $ = s => document.querySelector(s);
@@ -2346,7 +2351,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-26.3";
+const BNET_VERSION = "2026-12-26.4";
 const BNET_UPDATED = "26/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -3645,8 +3650,8 @@ window.addEventListener("beforeunload", ()=>{
 function buildNav(){
   $("#backupBtn").innerHTML = IC.key + "<span>Código de backup</span>";
   $("#bottomNav").innerHTML = NAV.map(n =>
-    '<button type="button" data-bnav="'+n[0]+'" class="'+((currentView===n[0] || (currentView==="grupo" && n[0]==="grupos"))?"on":"")+'">'+n[2]+"<span>"+n[1].split("-")[0]+"</span>"+
-    ((n[0]==="amigos" && unreadDmCount()) || (n[0]==="grupos" && unreadGroupCount()) ? '<span class="badge">'+(n[0]==="amigos"?unreadDmCount():unreadGroupCount())+'</span>' : "")+"</button>").join("");
+    '<button type="button" data-bnav="'+n[0]+'" class="'+(currentView===n[0] || (n[0]==="amigos" && currentView==="dm") ? "on":"")+'">'+n[2]+"<span>"+n[1]+"</span>" +
+    (n[0]==="amigos" && unreadDmCount() ? '<span class="badge">'+unreadDmCount()+'</span>' : "")+"</button>").join("");
   document.querySelectorAll("[data-bnav]").forEach(b=> b.onclick = ()=>{ if(b.dataset.bnav==="feed" || b.dataset.bnav==="amigos") sideCtx=""; showView(b.dataset.bnav); });
   renderSideChannels();
 }
@@ -3657,14 +3662,6 @@ function renderSideChannels(){
   if(!box) return;
   const g = sideCtx ? myGroups.find(x=>x.id===sideCtx) : null;
   if(g) ensureVoicePresenceSub();
-  const groupsList =
-    '<div class="chanlabel">Meus grupos</div>' +
-    (myGroups.length
-      ? myGroups.map(gr=>
-          '<button class="sidegroup'+(sideCtx===gr.id ? " on":"")+'" type="button" data-sidechan="'+esc(gr.id)+'">' +
-          groupAvatarHTML(gr,"sm") + '<span class="nm">'+esc(gr.name)+"</span>" +
-          (groupUnread(gr) ? '<span class="newbadge">nova</span>' : "") + "</button>").join("")
-      : '<p class="note" style="margin:2px 16px 6px">' + (fbUser ? "Nenhum grupo ainda — toca no ＋ ali do lado." : "Grupos precisam de conta.") + "</p>");
   if(g){
     const inVoice = roomState==="on" && roomKind==="grupo" && roomGroupId===g.id;
     const mutedSelf = !!(localStream && localStream.getAudioTracks()[0] && !localStream.getAudioTracks()[0].enabled);
@@ -3730,18 +3727,26 @@ function renderSideChannels(){
       enterGroupRoom(g, vid ? "video" : scr ? "screen" : "voice", Number(b.dataset.voicechan));
     });
   }else{
+    /* início limpo: abas Feed | Amigos. Grupo é pelos ícones do
+       trilho esquerdo; feed é só feed; amigos tem aba própria. */
+    const onAmigos = currentView === "amigos" || currentView === "dm";
     box.innerHTML =
       '<button class="chanhead" type="button" id="chanHead"><span class="nm">BNET<small>Compartilhar é inevitável.</small></span><span class="chev">⌄</span></button>' +
-      '<div class="chanlabel">Canais de texto</div>' +
+      '<div class="hometabs" role="tablist" aria-label="Feed ou amigos">' +
       NAV.map(n=>{
-        const badge = n[0]==="amigos" ? unreadDmCount() : (n[0]==="grupos" ? unreadGroupCount() : 0);
-        return '<button class="navbtn'+(currentView===n[0] ? " on":"")+'" type="button" data-nav="'+n[0]+'">'+n[2]+'<span>'+n[1]+'</span>' +
+        const on = n[0] === "amigos" ? onAmigos : currentView === "feed";
+        const badge = n[0] === "amigos" ? unreadDmCount() : 0;
+        return '<button type="button" role="tab" aria-selected="'+(on?"true":"false")+'" class="'+(on?"on":"")+'" data-nav="'+n[0]+'">'+n[2]+'<span>'+n[1]+'</span>' +
           (badge ? '<span class="badge">'+badge+'</span>' : "") + "</button>";
-      }).join("") +
-      groupsList + sideDmListHTML();
+      }).join("") + "</div>" +
+      (onAmigos
+        ? sideDmListHTML()
+        : currentView === "grupos"
+          ? '<p class="note" style="margin:12px 16px 6px">Grupos ficam nos ícones da barrinha esquerda. ＋ cria um grupo, 🧭 entra com código.</p>'
+          : '<div class="chanlabel">Feed</div><p class="note" style="margin:2px 16px 6px">Posts da galera, sem nada no meio.</p>');
     $("#chanHead").onclick = ()=> showView("feed");
     box.querySelectorAll("[data-sidedm]").forEach(b=> b.onclick = ()=> openDm(b.dataset.sidedm));
-    box.querySelectorAll("[data-nav]").forEach(b=> b.onclick = ()=> showView(b.dataset.nav));
+    box.querySelectorAll("[data-nav]").forEach(b=> b.onclick = ()=>{ sideCtx = ""; showView(b.dataset.nav); });
   }
   box.querySelectorAll("[data-sidechan]").forEach(b=> b.onclick = ()=>{
     if(isMobile()){ sideCtx = b.dataset.sidechan; ensureVoicePresenceSub(); renderSideChannels(); renderRail(); }
