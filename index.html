@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-26.6">
+<meta name="bnet-version" content="2026-12-26.7">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1101,6 +1101,8 @@ mark.bnet-mark{background:#f5c542;color:#1a1633;border-radius:4px;padding:0 2px}
 .msg .ytlinkcard{margin-top:6px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;max-width:min(360px,78vw)}
 .msg .ytlinkcard .ytmeta{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:8px;line-height:1.35}
 .msg .ytlinkcard button{width:100%}
+.musicind-call{flex:none;font-size:17px;line-height:1;padding:6px 10px;border:0;border-radius:99px;background:rgba(35,165,90,.22);color:#fff;cursor:pointer;animation:bnetMusicPulse 1.6s ease-in-out infinite}
+.musicind-call.muted{background:rgba(255,255,255,.1);opacity:.65;animation:none}
 .voicechan .musicind{flex:none;font-size:15px;line-height:1;padding:3px 5px;border-radius:99px;background:rgba(35,165,90,.18);animation:bnetMusicPulse 1.6s ease-in-out infinite}
 .voicechan .musicind.muted{background:rgba(255,255,255,.08);opacity:.65;animation:none}
 @keyframes bnetMusicPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
@@ -1710,6 +1712,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <h2 id="callTitle">Ligações</h2>
           <button class="btn ghost small" id="callMinimize" type="button" aria-label="Minimizar a chamada" title="Minimizar — a chamada continua no popup flutuante" style="margin-left:auto;display:none;flex:none">⌄ Minimizar</button>
           <button class="iconbtn membersBtn" type="button" aria-label="Membros do grupo" title="Membros">👥</button>
+          <button class="musicind-call" id="callMusicInd" type="button" style="display:none" aria-label="Música tocando neste canal — toca pra mutar só pra você" title="Música tocando neste canal — toca pra mutar só pra você">🔊</button>
           <div class="sub" id="callSub">Chat de voz mora dentro de um grupo: clica num canal 🔊 Voz pra entrar direto.</div>
         </div>
         <div class="screenwrap" id="screenWrap">
@@ -2438,7 +2441,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-26.6";
+const BNET_VERSION = "2026-12-26.7";
 const BNET_UPDATED = "26/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -3434,7 +3437,7 @@ let voicePresence = { gid:"", map:{} }, unsubVoicePresence = null, presenceKey =
    call" vira o DJ e publica o estado na PRÓPRIA presença de voz
    (music, igual o bot) — nenhuma leitura extra do Firestore além da
    que o chat/presença já entregam, e nenhuma regra nova. */
-let linkMusic = null, linkQueue = [];
+let linkMusic = null, linkQueue = [], pendingLinkItem = null;
 /* Presenca fantasma: heartbeat de 20s, some da lista com 60s sem sinal
    e o documento velho (>90s) e apagado por quem estiver olhando o grupo
    (as regras so deixam apagar presenca alheia se ela estiver velha ou
@@ -3663,7 +3666,7 @@ function writeVoicePresence(clearKick){
     /* música do link: só vale enquanto eu sigo neste canal; null
        limpa o estado velho no merge (senão a música ressuscitava) */
     music: (linkMusic && linkMusic.gid === gid && linkMusic.chan === chan)
-      ? Object.assign({}, linkMusic, { gid:undefined, chan:undefined, queue:linkQueue.slice(0,20) })
+      ? sanitizeBotMusic(Object.assign({}, linkMusic, { queue:linkQueue.slice(0,20) }))
       : null
   };
   try{ sess.timeSrv = FB.serverTimestamp(); }catch(e){}
@@ -3840,7 +3843,54 @@ function renderSideChannels(){
   });
   applySpeakingClasses();
 }
+/* Regra do Miguel (Y > X): opção X que vem de Y fecha junto quando
+   Y fecha — nada de painel órfão sobrando na tela. Popup externo e
+   música NÃO entram aqui: são pra sobreviver fora da janela/call. */
+function closeChatPanels(){
+  ["#dmPollPanel","#dmStickerPanel","#groupPollPanel","#groupStickerPanel"].forEach(sel=>{
+    const el = $(sel); if(el) el.hidden = true;
+  });
+  ["#dmEmojiBar","#groupEmojiBar"].forEach(sel=>{
+    const el = $(sel); if(el) el.classList.remove("on");
+  });
+}
+function closeCallChildren(){
+  if(typeof closeCallPanels === "function") closeCallPanels(null);
+  const dm = $("#deviceMenu"); if(dm) dm.classList.remove("on");
+  const ao = $("#audioOutMenu"); if(ao) ao.style.display = "none";
+  const dp = $("#diagPanel"); if(dp) dp.style.display = "none";
+  if(typeof diagOpen !== "undefined") diagOpen = false;
+  ["#gamesOv","#paintOv","#quemOv","#serrOv","#dgaOv"].forEach(sel=>{
+    const el = $(sel); if(el) el.classList.remove("on");
+  });
+  if(typeof fitTiles === "function") fitTiles();
+}
+function closeGroupChildren(){
+  ["#groupSettingsOv","#groupAddOv"].forEach(sel=>{
+    const el = $(sel); if(el) el.classList.remove("on");
+  });
+  closeChatPanels();
+}
+function closeGroupForm(){
+  const jb = $("#gfJoinBox"); if(jb) jb.hidden = true; /* filho: Já tem um grupo? */
+  const ov = $("#groupFormOv"); if(ov) ov.classList.remove("on");
+}
+function closeProfileChildren(){
+  ["#backupOv","#helpOv"].forEach(sel=>{
+    const el = $(sel); if(el) el.classList.remove("on");
+  });
+  const ib = $("#importBox"); if(ib) ib.style.display = "none";
+  if(typeof stopDeviceTest === "function") stopDeviceTest();
+}
+function closeDrawers(){
+  document.body.classList.remove("drawer-open","members-open");
+  if(typeof syncRightTab === "function") syncRightTab();
+}
 function showView(v){
+  /* trocar de tela fecha os filhos da tela anterior */
+  if(v !== "call") closeCallChildren();
+  if(v !== "grupo" && v !== "call") closeGroupChildren();
+  if(v !== "dm") closeChatPanels();
   currentView = v;
   if(v !== "call") lastNonCallView = v;
   if(typeof refreshCallFloat === "function") refreshCallFloat();
@@ -3849,7 +3899,7 @@ function showView(v){
   if(v==="chat"){ unreadChat = 0; scrollChat(); }
   if(v==="amigos" && typeof renderFriends==="function") renderFriends();
   if(v==="dm" && currentDmId) markDmRead(currentDmId);
-  document.body.classList.remove("drawer-open","members-open");
+  closeDrawers();
   buildNav(); renderRail();
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -3902,6 +3952,7 @@ $("#pfSave").onclick = async ()=>{
     me = profile;
     if(!fbUser) guestMode = true;
     if(fbUser) startCloudListeners();
+    closeProfileChildren();
     $("#welcomeOv").classList.remove("on");
     showApp();
     refreshMe(); renderAll(); updateSelfMember();
@@ -4131,10 +4182,12 @@ function applyMusicMuteLabelOnly(){
   const b = $("#botMusicMute");
   if(b) b.textContent = musicMuted ? "🔇 Mudo pra mim" : "🔊 Ouvindo";
 }
+(function bindCallMusicInd(){ const b = $("#callMusicInd"); if(b) b.onclick = ()=> toggleMusicMute(); })();
 function toggleMusicMute(){
   musicMuted = !musicMuted;
   try{ localStorage.setItem("bnet-music-muted", musicMuted ? "1" : "0"); }catch(e){}
   applyMusicMute();
+  syncCallMusicInd(botMusicEntry());
   renderSideChannels();
   toast(musicMuted
     ? "🔇 Música mutada só pra você neste aparelho — a call continua tocando pros outros."
@@ -4189,7 +4242,7 @@ function iAmLinkDj(){
 }
 function youtubeFromText(text){
   const t = String(text || "");
-  const m = t.match(/(?:youtube\.com\/(?:watch\?[^\s]*v=|shorts\/|live\/|embed\/)|youtu\.be\/|music\.youtube\.com\/watch\?[^\s]*v=)([A-Za-z0-9_-]{11})/i);
+  const m = t.match(/(?:(?:music\.|m\.|www\.)?youtube(?:-nocookie)?\.com\/(?:watch\?[^\s]*[?&]v=|watch\?v=|shorts\/|live\/|embed\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i);
   if(!m) return null;
   let startOffset = 0;
   const tm = t.match(/[?&#]t=([0-9hms]+)/i);
@@ -4253,15 +4306,29 @@ function enqueueLinkMusic(item){
 }
 async function playLinkFromMessage(m){
   const yt = youtubeFromText(m && m.text);
-  if(!yt) return;
+  if(!yt){ toast("Não reconheci um link do YouTube nessa mensagem 😬 Cola o link inteiro do vídeo.", true); return; }
+  const item = { videoId:yt.videoId, title:"Vídeo do YouTube", requesterName:(me && me.name) || "",
+    requesterUid:fbUser ? fbUser.uid : "", msgId:m.id, startOffset:yt.startOffset };
+  /* título de verdade chega depois, sem travar o clique (oEmbed pode
+     demorar segundos e parecia que nada tinha acontecido) */
+  youtubeTitle(yt.videoId).then(t=>{
+    item.title = t;
+    if(linkMusic && linkMusic.videoId === item.videoId && linkMusic.msgId === item.msgId && linkMusic.title !== t){
+      linkMusic.title = t; publishLinkMusic();
+    }
+  }).catch(()=>{});
   if(roomState !== "on" || roomKind !== "grupo" || !roomGroupId || roomGroupId !== currentGroupId){
-    toast("Entra num canal 🔊 Voz deste grupo primeiro — aí toca em “Tocar na call” que a música roda pra quem tá lá 🎵", true);
+    /* fora da call: entra na Voz 1 deste grupo e a música começa
+       sozinha quando a entrada fechar (pendingLinkItem) */
+    const g = currentGroup();
+    if(!g){ toast("Abre o grupo primeiro pra tocar a música na call 🎵", true); return; }
+    pendingLinkItem = { gid:g.id, item };
+    toast("🎵 Entrando na 🔊 Voz 1 pra soltar o som…");
+    enterGroupRoom(g, "voice", 1);
     return;
   }
   const entry = botMusicEntry();
-  const title = await youtubeTitle(yt.videoId);
-  const item = { videoId:yt.videoId, title, requesterName:(me && me.name) || "",
-    requesterUid:fbUser ? fbUser.uid : "", msgId:m.id, startOffset:yt.startOffset };
+  const title = item.title;
   if(!entry){
     linkQueue = [];
     startLinkMusic(item);
@@ -4327,7 +4394,17 @@ function handleLinkMusicData(d){
     if(d.action === "skip") skipLinkMusic(); else stopLinkMusic();
   }
 }
+function syncCallMusicInd(entry){
+  const ind = $("#callMusicInd"); if(!ind) return;
+  const on = !!(entry && entry.music && entry.music.playing);
+  ind.style.display = on ? "" : "none";
+  ind.textContent = musicMuted ? "🔇" : "🔊";
+  ind.classList.toggle("muted", !!musicMuted);
+  ind.title = on ? ("Música tocando neste canal: " + (entry.music.title || "") +
+    (musicMuted ? " — toca pra ouvir de novo" : " — toca pra mutar só pra você")) : "";
+}
 function stopBotMusicPlayer(){
+  syncCallMusicInd(null);
   botMusicKey = "";
   clearInterval(botMusicDriftTimer); botMusicDriftTimer = null;
   const box = $("#botMusic");
@@ -4341,6 +4418,7 @@ function syncBotMusic(){
   if(!box) return;
   const entry = botMusicEntry();
   if(!entry){
+    syncCallMusicInd(null);
     if(botMusicKey){
       stopBotMusicPlayer();
       if(currentGroupId === roomGroupId && typeof renderGroupMessages === "function") renderGroupMessages();
@@ -4348,6 +4426,7 @@ function syncBotMusic(){
     return;
   }
   const m = entry.music;
+  syncCallMusicInd(entry);
   const key = m.videoId + "@" + m.startedAt;
   box.style.display = "block";
   applyMuseVideoPref();
@@ -4756,6 +4835,8 @@ function joinRoom(code){
   });
 }
 function leaveRoom(kicked){
+  pendingLinkItem = null;
+  if(typeof closeCallChildren === "function") closeCallChildren();
   micErrorMsg = "";
   const wasDm = roomKind==="dm", dmId = roomGroupId, dmUid = dmCall ? dmCall.otherUid : currentDmUid;
   intentionalLeave = true;
@@ -5481,6 +5562,7 @@ function closeCallWith(pid){
   setTimeout(reviveRemainingAudio, 1200);
 }
 function endCall(silent){
+  if(typeof closeCallChildren === "function") closeCallChildren();
   const wasIn = inCall;
   stopScreenShare(true);
   inCall = false; camOn = false; callKind = "voice";
@@ -6204,6 +6286,11 @@ function closeCallPanels(exceptId){
     const panel = $(p); if(panel) panel.classList.remove("on");
     const btn = $(b); if(btn) btn.setAttribute("aria-expanded", "false");
   });
+  /* filhos da ⚙️ Config.: aparelhos e saída de áudio fecham com ela */
+  if(exceptId !== "#callSettingsPanel"){
+    const dm = $("#deviceMenu"); if(dm) dm.classList.remove("on");
+    const ao = $("#audioOutMenu"); if(ao) ao.style.display = "none";
+  }
 }
 function toggleCallPanel(panelSel, btnSel){
   const panel = $(panelSel);
@@ -6217,8 +6304,6 @@ function toggleCallPanel(panelSel, btnSel){
 $("#ctlCallSettings").onclick = ()=> toggleCallPanel("#callSettingsPanel", "#ctlCallSettings");
 $("#ctlCallFun").onclick = ()=> toggleCallPanel("#callFunPanel", "#ctlCallFun");
 $("#ctlDevices").onclick = async ()=>{
-  $("#callSettingsPanel").classList.remove("on");
-  $("#ctlCallSettings").setAttribute("aria-expanded", "false");
   const menu = $("#deviceMenu");
   const opening = !menu.classList.contains("on");
   menu.classList.toggle("on", opening);
@@ -6696,7 +6781,7 @@ function showProfileSection(mode){
   }
 }
 $("#pfCancel").onclick = async ()=>{
-  stopDeviceTest();
+  closeProfileChildren();
   if(profileMode === "edit"){ $("#welcomeOv").classList.remove("on"); return; }
   if(profileMode === "complete" && fbUser){
     try{ await FB.signOut(fbAuth); }catch(e){}
@@ -7974,7 +8059,11 @@ function ytLinkCardHTML(m){
   if(!yt) return "";
   const entry = (roomState === "on" && roomKind === "grupo" && roomGroupId === currentGroupId)
     ? botMusicEntry() : null;
-  let label = "🎵 Tocar na call", meta = "Link do YouTube — toca sincronizado pra quem tá no canal de voz, sem precisar do bot.";
+  const inThisCall = roomState === "on" && roomKind === "grupo" && roomGroupId === currentGroupId;
+  let label = inThisCall ? "🎵 Tocar na call" : "🎵 Entrar na Voz e tocar",
+      meta = inThisCall
+        ? "Link do YouTube — toca sincronizado pra quem tá no canal de voz, sem precisar do bot."
+        : "Link do YouTube — toca pra entrar na 🔊 Voz 1 e a música começa sincronizada pra quem tá lá, sem precisar do bot.";
   if(entry && entry.music){
     if(entry.music.msgId === m.id && entry.music.videoId === yt.videoId){
       label = "🎵 Tocando na call agora";
@@ -8488,7 +8577,7 @@ function openGroupForm(g){
   $("#groupFormOv").classList.add("on");
   $("#gfName").focus();
 }
-$("#gfCancel").onclick = ()=> $("#groupFormOv").classList.remove("on");
+$("#gfCancel").onclick = closeGroupForm;
 $("#gfHaveGroup").onclick = ()=>{
   const box = $("#gfJoinBox");
   box.hidden = !box.hidden;
@@ -8551,7 +8640,7 @@ $("#gfSave").onclick = async ()=>{
         name, description, emoji:groupDraft.emoji, color:groupDraft.color,
         photo:groupDraft.photo, banner:groupDraft.banner, updatedAt:Date.now()
       });
-      $("#groupFormOv").classList.remove("on");
+      closeGroupForm();
       toast("Grupo atualizado!");
     }else{
       const inviteCode = await freshInviteCode();
@@ -8565,7 +8654,7 @@ $("#gfSave").onclick = async ()=>{
       }catch(e){
         toast("Grupo criado, mas o código de convite não salvou: " + firestoreErrorMsg(e) + " Abre o grupo e toca em “Novo código”.", true);
       }
-      $("#groupFormOv").classList.remove("on");
+      closeGroupForm();
       toast("Grupo “" + name + "” criado! 🎉 Código de convite: " + inviteCode);
       beep(1175,.18);
       /* abre assim que o listener trouxer; se demorar, busca direto */
@@ -8608,7 +8697,7 @@ async function joinGroupByCode(raw){
     const already = myGroups.find(g=>g.id===groupId);
     if(already){
       toast("Você já está no grupo “" + already.name + "”!");
-      $("#groupFormOv").classList.remove("on");
+      closeGroupForm();
       openGroup(groupId);
       return;
     }
@@ -8622,7 +8711,7 @@ async function joinGroupByCode(raw){
       if(!myGroups.some(x=>x.id===groupId)) myGroups.unshift(g);
       toast("Você entrou no grupo “" + g.name + "”! 🎉");
       beep(1175,.18);
-      $("#groupFormOv").classList.remove("on");
+      closeGroupForm();
       openGroup(groupId);
     }else{
       toast("Você entrou no grupo! Ele já aparece em Meus grupos.");
@@ -8644,6 +8733,7 @@ async function copyGroupInvite(g){
 function openGroup(id, channel){
   if(!requireGroupAccount("pra abrir grupos")) return;
   const switching = currentGroupId !== id;
+  if(switching){ closeGroupChildren(); closeDrawers(); }
   currentGroupId = id; sideCtx = id;
   if(channel && TEXT_CHANNELS.some(c=>c.id===channel)) currentTextChannel = channel;
   else if(switching) currentTextChannel = "chat-de-texto";
@@ -8659,6 +8749,7 @@ function openGroup(id, channel){
 }
 function openGroupChannel(id, channel){
   if(currentGroupId !== id){ openGroup(id, channel); return; }
+  closeChatPanels(); closeDrawers();
   currentTextChannel = channel;
   lastGroupMsgRendered = "";
   renderGroupDetail();
@@ -8682,9 +8773,17 @@ function openGroupSettings(id){
   $("#groupSettingsOv").classList.add("on");
   document.body.classList.remove("drawer-open");
 }
-function closeGroupSettings(){ $("#groupSettingsOv").classList.remove("on"); }
+function closeGroupSettings(){ $("#groupAddOv").classList.remove("on"); $("#groupSettingsOv").classList.remove("on"); }
 $("#groupSettingsClose").onclick = closeGroupSettings;
 $("#groupSettingsOv").addEventListener("click", e=>{ if(e.target.id === "groupSettingsOv") closeGroupSettings(); });
+[["#groupFormOv", closeGroupForm],
+ ["#groupAddOv", ()=> $("#groupAddOv").classList.remove("on")],
+ ["#backupOv", ()=> $("#backupOv").classList.remove("on")],
+ ["#helpOv", ()=> $("#helpOv").classList.remove("on")]
+].forEach(([sel, fn])=>{
+  const el = $(sel);
+  if(el) el.addEventListener("pointerdown", e=>{ if(e.target === el) fn(); });
+});
 function closeGroupMessages(){
   if(unsubGroupMsgs){ try{ unsubGroupMsgs(); }catch(e){} unsubGroupMsgs = null; }
 }
@@ -9151,6 +9250,17 @@ function doGroupRoomAction(action){
   else { showView("grupo"); }
 }
 function finishGroupRoomEntry(){
+  if(pendingLinkItem && pendingLinkItem.gid === roomGroupId && roomState === "on"){
+    const it = pendingLinkItem.item; pendingLinkItem = null;
+    const cur = botMusicEntry();
+    if(!cur){ linkQueue = []; startLinkMusic(it); toast("🎵 Soltando o som na call: " + it.title); }
+    else if(cur.music && cur.music.source === "link" && iAmLinkDj()){
+      if(enqueueLinkMusic(it)) toast("🎵 Entrou na fila: " + it.title);
+    }else if(cur.music && cur.music.source === "link"){
+      broadcast({ type:"link-music-queue", gid:roomGroupId, chan:roomVoiceChan, targetUid:cur.uid, item:it });
+      toast("🎵 Pedido enviado pra fila da call: " + it.title);
+    }
+  }
   const action = pendingGroupAction;
   pendingGroupAction = undefined; pendingGroupObj = null; groupJoining = false;
   setRoomWaitMsg(""); renderCallStatus();
@@ -9434,7 +9544,7 @@ function renderRail(){
 }
 function isMobile(){ return window.matchMedia("(max-width:860px), (max-height:500px) and (max-width:1100px)").matches; }
 $("#drawerBtn").onclick = ()=>{ document.body.classList.remove("members-open"); document.body.classList.toggle("drawer-open"); };
-$("#drawerBack").onclick = ()=>{ document.body.classList.remove("drawer-open","members-open"); syncRightTab(); };
+$("#drawerBack").onclick = closeDrawers;
 document.querySelectorAll(".membersBtn").forEach(b=> b.onclick = ()=>{
   document.body.classList.remove("drawer-open");
   document.body.classList.toggle("members-open");
@@ -9483,8 +9593,43 @@ document.addEventListener("touchend", e=>{
   else if(startX > window.innerWidth - 28 && dx < 0 && (body.dataset.view === "grupo" || body.dataset.view === "call")) body.classList.add("members-open");
 }, {passive:true});
 document.addEventListener("keydown", e=>{
-  if(e.key === "Escape") document.body.classList.remove("drawer-open","members-open");
+  if(e.key !== "Escape") return;
+  /* Esc fecha a camada de cima; fechar o pai fecha os filhos junto */
+  const on = sel=>{ const el = $(sel); return el && el.classList.contains("on"); };
+  const ao = $("#audioOutMenu");
+  if(ao && ao.style.display !== "none" && ao.innerHTML){ ao.style.display = "none"; return; }
+  if(on("#deviceMenu")){ $("#deviceMenu").classList.remove("on"); return; }
+  if(on("#callSettingsPanel") || on("#callFunPanel") || on("#shareMenu")){
+    closeCallPanels(null); if(typeof fitTiles === "function") fitTiles(); return;
+  }
+  for(const sel of ["#paintOv","#quemOv","#serrOv","#dgaOv","#gamesOv"]){
+    if(on(sel)){ $(sel).classList.remove("on"); return; }
+  }
+  if(on("#groupAddOv")){ $("#groupAddOv").classList.remove("on"); return; }
+  const jb = $("#gfJoinBox");
+  if(on("#groupFormOv") && jb && !jb.hidden){ jb.hidden = true; return; }
+  if(on("#groupFormOv")){ closeGroupForm(); return; }
+  if(on("#groupSettingsOv")){ closeGroupSettings(); return; }
+  if(on("#backupOv")){ $("#backupOv").classList.remove("on"); return; }
+  if(on("#helpOv")){ $("#helpOv").classList.remove("on"); return; }
+  const chatOpen = ["#dmPollPanel","#dmStickerPanel","#groupPollPanel","#groupStickerPanel"]
+    .some(sel=>{ const el = $(sel); return el && !el.hidden; }) || on("#dmEmojiBar") || on("#groupEmojiBar");
+  if(chatOpen){ closeChatPanels(); return; }
+  closeDrawers();
 });
+/* clique fora fecha painéis da call e do chat (com os filhos) */
+document.addEventListener("pointerdown", e=>{
+  const t = e.target;
+  if(!t || !t.closest) return;
+  const callZone = t.closest("#callSettingsPanel,#callFunPanel,#shareMenu,#deviceMenu,#audioOutMenu,#ctlCallSettings,#ctlCallFun,#ctlShare");
+  if(!callZone && document.querySelector("#callSettingsPanel.on,#callFunPanel.on,#shareMenu.on,#deviceMenu.on")){
+    closeCallPanels(null);
+    const dm = $("#deviceMenu"); if(dm) dm.classList.remove("on");
+    if(typeof fitTiles === "function") fitTiles();
+  }
+  const chatZone = t.closest("#dmPollPanel,#dmStickerPanel,#groupPollPanel,#groupStickerPanel,#dmEmojiBar,#groupEmojiBar,#dmPollBtn,#dmStickerBtn,#dmEmojiBtn,#groupPollBtn,#groupStickerBtn,#groupEmojiBtn");
+  if(!chatZone) closeChatPanels();
+}, true);
 function refreshUserBar(){
   const micBtn = $("#userMic"), defBtn = $("#userDeafen"), setBtn = $("#userSettings");
   if(!micBtn) return;
