@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-26.5">
+<meta name="bnet-version" content="2026-12-26.6">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1182,6 +1182,17 @@ body:not([data-view="grupo"]):not([data-view="call"]) .right{transform:translate
 #callSettingsPanel .ctl{flex:none;width:64px;height:56px;border-radius:99px}
 #callSettingsPanel .cs-quality{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;color:#fff;font-weight:700;flex-wrap:wrap}
 #callSettingsPanel select{background:#383a40;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 12px;font-weight:700;min-height:44px}
+/* Call: aba FUN (reações, minigames, música) e menu do botão Tela
+   (som da tela mora lá) — 26/12 22:15. Barra principal só o essencial:
+   Mutar, Câmera, Virar, Tela, FUN, ⚙️ Config., Sair do canal. */
+#callFunPanel,#shareMenu{display:none;margin:0 auto 4px;max-width:520px;width:calc(100% - 24px);
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px}
+#callFunPanel.on,#shareMenu.on{display:block}
+#callFunPanel .cs-title,#shareMenu .cs-title{color:#fff;font-weight:800;margin:0 0 10px}
+#callFunPanel #callReactions{margin-top:0}
+#callFunPanel .fun-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+#shareMenu .share-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
 
 
 .hometabs{display:flex;gap:6px;margin:10px 10px 4px;background:rgba(0,0,0,.25);border-radius:10px;padding:4px}
@@ -1762,24 +1773,34 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             </select>
           </div>
         </div>
+        <div id="callFunPanel" aria-label="FUN da chamada">
+          <p class="cs-title">🎉 FUN</p>
+          <div id="callReactions" role="group" aria-label="Reações rápidas da chamada">
+            <button type="button" data-react="😂" aria-label="Reagir rindo" title="Rir">😂</button>
+            <button type="button" data-react="❤️" aria-label="Reagir com coração" title="Coração">❤️</button>
+            <button type="button" data-react="🔥" aria-label="Reagir com fogo" title="Fogo">🔥</button>
+            <button type="button" data-react="👏" aria-label="Reagir aplaudindo" title="Aplaudir">👏</button>
+          </div>
+          <div class="fun-row">
+            <button class="btn small" id="gamesOpen" type="button" aria-label="Minigames pra passar o tempo na chamada" title="Minigames pra passar o tempo na chamada">🎮 Minigames</button>
+            <button class="btn ghost small" id="secretMusicBtn" type="button" style="display:none" title="Música secreta (só o dono do grupo vê)">🎵</button>
+          </div>
+        </div>
+        <div id="shareMenu" aria-label="Compartilhar tela">
+          <p class="cs-title">🖥️ Compartilhar tela</p>
+          <div class="share-row">
+            <button class="btn ghost small" id="shareAudioToggle" type="button" aria-pressed="true" title="Transmitir o som do sistema junto com a tela compartilhada"></button>
+            <button class="btn small" id="shareMenuAction" type="button">🖥️ Compartilhar tela</button>
+          </div>
+        </div>
         <div class="controls" id="callControls" style="display:none">
           <button class="ctl" id="ctlMute" type="button"></button>
           <button class="ctl" id="ctlCam" type="button"></button>
           <button class="ctl" id="ctlFlip" type="button"></button>
           <button class="ctl share" id="ctlShare" type="button"></button>
+          <button class="ctl" id="ctlCallFun" type="button" aria-expanded="false" aria-label="FUN: reações, minigames e música" title="FUN — reações, minigames e música">🎉<span>FUN</span></button>
           <button class="ctl" id="ctlCallSettings" type="button" aria-expanded="false" aria-label="Configurações da chamada" title="Configurações da chamada">⚙️<span>Config.</span></button>
           <button class="ctl hang" id="ctlHang" type="button"></button>
-        </div>
-        <div id="callReactions" role="group" aria-label="Reações rápidas da chamada">
-          <button type="button" data-react="😂" aria-label="Reagir rindo" title="Rir">😂</button>
-          <button type="button" data-react="❤️" aria-label="Reagir com coração" title="Coração">❤️</button>
-          <button type="button" data-react="🔥" aria-label="Reagir com fogo" title="Fogo">🔥</button>
-          <button type="button" data-react="👏" aria-label="Reagir aplaudindo" title="Aplaudir">👏</button>
-        </div>
-        <div class="controls" id="shareAudioRow" style="display:flex;justify-content:center;margin-top:8px">
-          <button class="btn ghost small" id="shareAudioToggle" type="button" aria-pressed="true" title="Transmitir o som do sistema junto com a tela compartilhada"></button>
-          <button class="btn small" id="gamesOpen" type="button" aria-label="Minigames pra passar o tempo na chamada" title="Minigames pra passar o tempo na chamada">🎮 Minigames</button>
-          <button class="btn ghost small" id="secretMusicBtn" type="button" style="display:none" title="Música secreta (só o dono do grupo vê)">🎵</button>
         </div>
         <div class="controls" id="callStarters">
           <button class="btn teal" id="startVoice" type="button">🔊 Entrar com voz</button>
@@ -2417,7 +2438,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-26.5";
+const BNET_VERSION = "2026-12-26.6";
 const BNET_UPDATED = "26/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -6110,8 +6131,7 @@ function updateCallUI(){
         ? "Você está neste canal de voz. Toca em voz/vídeo/tela, ou espera a galera clicar no canal."
         : "Chat de voz mora dentro de um grupo: abre um grupo e clica num canal 🔊 Voz pra entrar direto, sem código. Ou liga pra um amigo em “amigos”.");
   $("#callControls").style.display = inCall ? "flex" : "none";
-  if(!inCall){ const csp = $("#callSettingsPanel"); if(csp) csp.classList.remove("on");
-    const csb = $("#ctlCallSettings"); if(csb) csb.setAttribute("aria-expanded", "false"); }
+  if(!inCall && typeof closeCallPanels === "function") closeCallPanels(null);
   $("#callStarters").style.display = (!inCall && (inGroupVoice || (roomKind==="dm" && roomState==="on"))) ? "flex" : "none";
   renderCallStatus();
   const muted = localStream && localStream.getAudioTracks()[0] && !localStream.getAudioTracks()[0].enabled;
@@ -6178,13 +6198,24 @@ $("#ctlHang").onclick = ()=>{
   else if(roomKind==="grupo" && (roomState==="on" || roomState==="wait")){ leaveRoom(); showView("grupo"); }
   else endCall(false);
 };
-$("#ctlCallSettings").onclick = ()=>{
-  const panel = $("#callSettingsPanel");
+function closeCallPanels(exceptId){
+  [["#callSettingsPanel","#ctlCallSettings"],["#callFunPanel","#ctlCallFun"],["#shareMenu","#ctlShare"]].forEach(([p,b])=>{
+    if(p === exceptId) return;
+    const panel = $(p); if(panel) panel.classList.remove("on");
+    const btn = $(b); if(btn) btn.setAttribute("aria-expanded", "false");
+  });
+}
+function toggleCallPanel(panelSel, btnSel){
+  const panel = $(panelSel);
   const opening = !panel.classList.contains("on");
+  closeCallPanels(panelSel);
   panel.classList.toggle("on", opening);
-  $("#ctlCallSettings").setAttribute("aria-expanded", opening ? "true" : "false");
+  $(btnSel).setAttribute("aria-expanded", opening ? "true" : "false");
   if(typeof fitTiles === "function") fitTiles();
-};
+  return opening;
+}
+$("#ctlCallSettings").onclick = ()=> toggleCallPanel("#callSettingsPanel", "#ctlCallSettings");
+$("#ctlCallFun").onclick = ()=> toggleCallPanel("#callFunPanel", "#ctlCallFun");
 $("#ctlDevices").onclick = async ()=>{
   $("#callSettingsPanel").classList.remove("on");
   $("#ctlCallSettings").setAttribute("aria-expanded", "false");
@@ -6194,7 +6225,17 @@ $("#ctlDevices").onclick = async ()=>{
   $("#audioOutMenu").style.display = "none";
   if(opening){ await refreshDeviceList(); refreshDeviceSelects(); }
 };
-$("#ctlShare").onclick = ()=> sharingScreen ? stopScreenShare(false) : shareScreen();
+$("#ctlShare").onclick = ()=>{
+  const action = $("#shareMenuAction");
+  if(action) action.textContent = sharingScreen ? "⏹️ Parar de compartilhar" : "🖥️ Compartilhar tela";
+  if(typeof renderShareAudioToggle === "function") renderShareAudioToggle();
+  toggleCallPanel("#shareMenu", "#ctlShare");
+};
+$("#shareMenuAction").onclick = ()=>{
+  closeCallPanels(null);
+  if(typeof fitTiles === "function") fitTiles();
+  sharingScreen ? stopScreenShare(false) : shareScreen();
+};
 const unmuteBtn = $("#unmuteAll");
 if(unmuteBtn) unmuteBtn.onclick = ()=>{
   unmuteBtn.style.display = "none";
@@ -9625,7 +9666,7 @@ async function cfOpenExternal(){
         return false;
       }
     }catch(e){}
-    return false;
+    /* ponte nativa falhou: cai pro PiP do navegador antes do interno */
   }
   /* 2) navegador: Document Picture-in-Picture (Chrome/Edge) */
   if(window.documentPictureInPicture&&typeof window.documentPictureInPicture.requestWindow==="function"){
