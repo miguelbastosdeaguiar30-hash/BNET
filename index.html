@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-26.4">
+<meta name="bnet-version" content="2026-12-26.5">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -439,6 +439,23 @@ body{background:var(--mainbg);color:var(--ink)}
 .composer{background:transparent;border:0;padding:6px 2px}
 .composer .comp-row{background:#383a40;border-radius:8px;padding:4px 12px}
 .composer textarea{color:var(--ink)}
+/* Feed: caixa de postar embaixo, fixa como caixa de mensagem de chat;
+   posts rolam acima dela. Espaço real reservado (nada fica tampado):
+   no celular ela para acima da barra de baixo. */
+#view-feed{flex:none;min-height:100%}
+#feedList{flex:1}
+body[data-view="feed"] .main{padding-bottom:0}
+#view-feed .composer{position:sticky;bottom:0;z-index:6;background:var(--mainbg);
+  border-top:1px solid var(--line);padding:10px 2px 12px;margin-top:2px}
+#view-feed .composer textarea{max-height:140px;overflow-y:auto}
+#view-feed #postPreview{max-height:160px}
+@media (max-width:860px), (max-height:500px) and (max-width:1100px){
+  body[data-view="feed"] .main{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* bottom:0 porque o padding-bottom da .main já reserva a altura da
+     barra de baixo — somar os dois dobrava o respiro (teste 26/12) */
+  #view-feed .composer{bottom:0;padding:8px 0 10px}
+}
+
 .post{background:transparent;border:0;border-radius:0;padding:2px 6px}
 .post:hover{background:rgba(2,2,2,.12)}
 .post-in{padding:10px 8px 2px}
@@ -1134,6 +1151,39 @@ body.members-open #drawerBack{display:block;position:fixed;inset:0;background:rg
 #rightTab:hover{background:#2b2d31}
 body.members-open #rightTab{right:min(302px,87vw)}
 @media (prefers-reduced-motion:reduce){.right,#rightTab{transition:none}}
+/* Miguel (26/12 22:11): a abinha/painel de membros é SÓ na tela do
+   grupo (canal de texto e call). Feed e Amigos não têm abinha. */
+#rightTab{display:none}
+body[data-view="grupo"] #rightTab,body[data-view="call"] #rightTab{display:flex}
+body:not([data-view="grupo"]):not([data-view="call"]) .membersBtn{display:none!important}
+body:not([data-view="grupo"]):not([data-view="call"]) .right{transform:translateX(106%)!important}
+/* ===== Call: grade quadrada que cabe inteira, sem scroll (26/12 22:13)
+   Tiles sempre 1:1; fitTiles() escolhe colunas/linhas que maximizam o
+   quadrado na área livre e encolhe conforme entra mais gente.
+   Controles sempre visíveis embaixo: só a grade flexiona. ===== */
+#view-call .stage>*{flex:none}
+#view-call .tiles{flex:1 1 auto;min-height:0;overflow:hidden;align-content:center;justify-content:center}
+#view-call .tile{aspect-ratio:1/1;min-width:0;min-height:0}
+#view-call .tile .fallback{padding:8px;max-width:100%}
+#view-call .tile .fallback .av{width:clamp(30px,calc(var(--ts,160px)*.36),104px);height:clamp(30px,calc(var(--ts,160px)*.36),104px);
+  font-size:clamp(14px,calc(var(--ts,160px)*.16),44px);margin-bottom:6px}
+#view-call .tile .fallback .nm{font-size:clamp(12px,calc(var(--ts,160px)*.085),19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(var(--ts,160px)*.92)}
+#view-call .tile .fallback .st{font-size:clamp(10.5px,calc(var(--ts,160px)*.065),14px)}
+#botMusic{max-height:40dvh;overflow-y:auto}
+#deviceMenu,#diagPanel{max-height:40dvh;overflow-y:auto}
+/* Call: aba ⚙️ Configurações (26/12 22:14) — Viva-voz, Popup,
+   Aparelhos e qualidade da tela moram aqui; barra principal só
+   com o essencial. Nada perdeu função, só mudou de lugar. */
+#callSettingsPanel{display:none;margin:0 auto 4px;max-width:520px;width:calc(100% - 24px);
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px}
+#callSettingsPanel.on{display:block}
+#callSettingsPanel .cs-title{color:#fff;font-weight:800;margin:0 0 10px}
+#callSettingsPanel .cs-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#callSettingsPanel .ctl{flex:none;width:64px;height:56px;border-radius:99px}
+#callSettingsPanel .cs-quality{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;color:#fff;font-weight:700;flex-wrap:wrap}
+#callSettingsPanel select{background:#383a40;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 12px;font-weight:700;min-height:44px}
+
+
 .hometabs{display:flex;gap:6px;margin:10px 10px 4px;background:rgba(0,0,0,.25);border-radius:10px;padding:4px}
 .hometabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:transparent;color:var(--muted);font-weight:800;font-size:14.5px;border:0;border-radius:7px;padding:9px 6px;min-height:40px;position:relative}
 .hometabs button.on{background:var(--active);color:#fff}
@@ -1487,6 +1537,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
         <button class="iconbtn membersBtn" type="button" aria-label="Membros e sua conta" title="Membros">👥</button>
         <div class="roompill" id="roomPill"></div>
       </div>
+      <div id="feedList" style="display:flex;flex-direction:column;gap:16px"></div>
       <div class="card composer">
         <div class="comp-row">
           <div id="compAv"></div>
@@ -1502,7 +1553,6 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
         </div>
         <input type="file" id="postPhoto" class="hiddenfile" accept="image/*">
       </div>
-      <div id="feedList" style="display:flex;flex-direction:column;gap:16px"></div>
     </section>
 
     <!-- GRUPOS -->
@@ -1695,14 +1745,29 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <button class="btn ghost small" id="diagCopy" type="button">📋 Copiar diagnóstico</button>
         </div>
         <div class="diagrow"><button class="diagbtn" id="ctlDiag" type="button" style="display:none" aria-expanded="false">🩺 Diagnóstico do áudio</button></div>
+        <div id="callSettingsPanel" aria-label="Configurações da chamada">
+          <p class="cs-title">⚙️ Configurações da chamada</p>
+          <div class="cs-row">
+            <button class="ctl" id="ctlSpeaker" type="button" aria-pressed="true"></button>
+            <button class="ctl" id="ctlPopup" type="button" aria-label="Mostrar o popup flutuante da chamada" title="Popup da chamada na tela (só pra você)"></button>
+            <button class="ctl" id="ctlDevices" type="button" aria-label="Escolher câmera, microfone e saída de áudio"></button>
+          </div>
+          <div class="cs-quality">
+            <label for="screenQualityCall">🖥️ Qualidade da tela compartilhada</label>
+            <select id="screenQualityCall" aria-label="Qualidade da tela compartilhada" title="Qualidade da tela compartilhada">
+              <option value="720p30">Tela 720p30</option>
+              <option value="1080p30">Tela 1080p30</option>
+              <option value="1080p60">Tela 1080p60</option>
+              <option value="original">Tela original</option>
+            </select>
+          </div>
+        </div>
         <div class="controls" id="callControls" style="display:none">
           <button class="ctl" id="ctlMute" type="button"></button>
           <button class="ctl" id="ctlCam" type="button"></button>
           <button class="ctl" id="ctlFlip" type="button"></button>
-          <button class="ctl" id="ctlSpeaker" type="button" aria-pressed="true"></button>
           <button class="ctl share" id="ctlShare" type="button"></button>
-          <button class="ctl" id="ctlPopup" type="button" aria-label="Mostrar o popup flutuante da chamada" title="Popup da chamada na tela (só pra você)"></button>
-          <button class="ctl" id="ctlDevices" type="button" aria-label="Escolher câmera, microfone e saída de áudio"></button>
+          <button class="ctl" id="ctlCallSettings" type="button" aria-expanded="false" aria-label="Configurações da chamada" title="Configurações da chamada">⚙️<span>Config.</span></button>
           <button class="ctl hang" id="ctlHang" type="button"></button>
         </div>
         <div id="callReactions" role="group" aria-label="Reações rápidas da chamada">
@@ -1713,12 +1778,6 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
         </div>
         <div class="controls" id="shareAudioRow" style="display:flex;justify-content:center;margin-top:8px">
           <button class="btn ghost small" id="shareAudioToggle" type="button" aria-pressed="true" title="Transmitir o som do sistema junto com a tela compartilhada"></button>
-          <select id="screenQualityCall" aria-label="Qualidade da tela compartilhada" title="Qualidade da tela compartilhada">
-            <option value="720p30">Tela 720p30</option>
-            <option value="1080p30">Tela 1080p30</option>
-            <option value="1080p60">Tela 1080p60</option>
-            <option value="original">Tela original</option>
-          </select>
           <button class="btn small" id="gamesOpen" type="button" aria-label="Minigames pra passar o tempo na chamada" title="Minigames pra passar o tempo na chamada">🎮 Minigames</button>
           <button class="btn ghost small" id="secretMusicBtn" type="button" style="display:none" title="Música secreta (só o dono do grupo vê)">🎵</button>
         </div>
@@ -1733,7 +1792,6 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
 
   <aside class="right">
     <div class="card" id="sideRoom"></div>
-    <div class="card" id="sideGroups"></div>
     <div class="card" id="accountCard"></div>
     <div class="card" id="cloudCard" style="display:none">
       <h3 class="cardt">Galera com conta</h3>
@@ -1803,6 +1861,14 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
     <div class="field">
       <label for="gfDesc">Descrição (opcional)</label>
       <textarea id="gfDesc" maxlength="160" placeholder="Sobre o que é esse grupo?"></textarea>
+    </div>
+    <div id="gfJoinWrap" style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px">
+      <button class="btn ghost" id="gfHaveGroup" type="button" style="width:100%">🔑 Já tem um grupo?</button>
+      <div id="gfJoinBox" hidden style="margin-top:12px">
+        <p class="note" style="margin:0 0 10px">Cola o código de convite de 6 caracteres que te mandaram:</p>
+        <div class="joinrow"><input id="joinGroupCode" maxlength="6" placeholder="ABC123" aria-label="Código de convite do grupo" autocomplete="off">
+        <button class="btn" type="button" id="joinGroupBtn" style="padding:0 22px">Entrar</button></div>
+      </div>
     </div>
     <div class="modal-actions">
       <button class="btn ghost" id="gfCancel" type="button">Cancelar</button>
@@ -2351,7 +2417,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-26.4";
+const BNET_VERSION = "2026-12-26.5";
 const BNET_UPDATED = "26/12/2026"; /* dia desta atualização — trocar junto com a versão ao publicar */
 /* Minigames guardados (2026-12-24): Quem é?, Serrados e Desenhadivinha
    ficam no código, mas fora do seletor e sem abrir nem por mensagem de
@@ -3450,7 +3516,7 @@ function subscribeVoicePresence(gid){
   if(!gid) return;
   if(voicePresence.gid === gid && unsubVoicePresence) return;
   closeVoicePresence();
-  if(!fbUser || !FB || !fbDb) return;
+  if(!fbUser || !FB || !fbDb || typeof FB.collection !== "function") return;
   voicePresence.gid = gid;
   unsubVoicePresence = FB.onSnapshot(FB.collection(fbDb, "groups", gid, "voicePresence"), snap=>{
     if(voicePresence.gid !== gid) return;
@@ -3740,12 +3806,11 @@ function renderSideChannels(){
           (badge ? '<span class="badge">'+badge+'</span>' : "") + "</button>";
       }).join("") + "</div>" +
       (onAmigos
-        ? sideDmListHTML()
+        ? '<div class="chanlabel">Amigos</div><p class="note" style="margin:2px 16px 6px">Conversas privadas e amigos ficam na tela do lado.</p>'
         : currentView === "grupos"
-          ? '<p class="note" style="margin:12px 16px 6px">Grupos ficam nos ícones da barrinha esquerda. ＋ cria um grupo, 🧭 entra com código.</p>'
+          ? '<p class="note" style="margin:12px 16px 6px">Grupos ficam nos ícones da barrinha esquerda. O ＋ cria um grupo — ou entra com código em “Já tem um grupo?”.</p>'
           : '<div class="chanlabel">Feed</div><p class="note" style="margin:2px 16px 6px">Posts da galera, sem nada no meio.</p>');
     $("#chanHead").onclick = ()=> showView("feed");
-    box.querySelectorAll("[data-sidedm]").forEach(b=> b.onclick = ()=> openDm(b.dataset.sidedm));
     box.querySelectorAll("[data-nav]").forEach(b=> b.onclick = ()=>{ sideCtx = ""; showView(b.dataset.nav); });
   }
   box.querySelectorAll("[data-sidechan]").forEach(b=> b.onclick = ()=>{
@@ -3938,10 +4003,7 @@ function renderFeed(){
         "<h3>nada por enquanto... que tal entrar em um grupo?</h3>" +
         '<p class="mascot-line">Compartilhar é <span class="inev">inevitável.</span></p>' +
         "<p>É nos grupos que a conversa acontece: canais de texto (#chat-de-texto, #novidades, #memes) e canais de voz pra falar com a galera.</p>" +
-        '<div class="row"><button class="btn" type="button" id="emptyCreateGroup">➕ Criar um grupo</button>' +
-        '<button class="btn ghost" type="button" id="emptyJoinGroup">🔑 Entrar com código de convite</button></div></div>';
-      $("#emptyCreateGroup").onclick = ()=>{ if(fbUser) openGroupForm(null); else showView("grupos"); };
-      $("#emptyJoinGroup").onclick = ()=>{ showView("grupos"); const i=$("#joinGroupCode"); if(i) i.focus(); };
+        '<p>Toca no <b>＋</b> da barrinha esquerda pra criar um grupo — ou em “Já tem um grupo?” pra entrar com código.</p></div>';
       return;
     }
     box.innerHTML = '<div class="card empty"><span class="big">🌱</span><h3>Nenhum post ainda</h3>'+
@@ -4414,8 +4476,7 @@ function renderRoom(){
     }else{
       side.innerHTML = '<h3 class="cardt">🔊 Canais de voz</h3>' +
         '<p class="note" style="margin:0 0 12px">Voz, vídeo e tela ficam dentro dos grupos: abre um grupo e clica num canal 🔊 Voz pra entrar direto.</p>' +
-        '<button class="btn small" type="button" id="sideGoGroups2" style="width:100%">Ver meus grupos</button>';
-      const b = $("#sideGoGroups2"); if(b) b.onclick = ()=> showView("grupos");
+        '';
     }
   }
   document.querySelectorAll("[data-gogroup]").forEach(b=> b.onclick = ()=> showView("call"));
@@ -5963,6 +6024,40 @@ function attachTileVideo(pid, m){
   v.muted = true; v.playsInline = true; /* tile é só imagem; som é do <audio> */
   const p = v.play(); if(p && p.catch) p.catch(()=>{});
 }
+
+/* Grade da call: quadrados perfeitos que cabem inteiros na área livre,
+   sem scroll. Testa todo nº de colunas e fica com o maior quadrado;
+   1 = grande, 2 lado a lado, 4 = 2x2, 6 = 3x2 ou 2x3 (o que couber
+   maior), 9 = 3x3... Recalcula ao entrar/sair gente, girar a tela,
+   abrir música/tela compartilhada (ResizeObserver na grade). */
+function fitTiles(){
+  const box = $("#tiles"); if(!box) return;
+  const tiles = box.querySelectorAll(".tile");
+  const n = tiles.length; if(!n) return;
+  const cs = getComputedStyle(box);
+  const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+  const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  const W = box.clientWidth - padX, H = box.clientHeight - padY;
+  if(W < 40 || H < 40) return; /* escondida: o ResizeObserver chama de novo ao aparecer */
+  const gap = 10;
+  let best = null;
+  for(let cols = 1; cols <= n; cols++){
+    const rows = Math.ceil(n / cols);
+    const size = Math.min((W - gap*(cols-1)) / cols, (H - gap*(rows-1)) / rows);
+    if(!best || size > best.size) best = { cols, rows, size };
+  }
+  const size = Math.max(24, Math.floor(best.size));
+  box.style.gridTemplateColumns = "repeat(" + best.cols + ", " + size + "px)";
+  box.style.gridAutoRows = size + "px";
+  box.style.gap = gap + "px";
+  box.style.setProperty("--ts", size + "px");
+}
+if(window.ResizeObserver){
+  const tilesRO = new ResizeObserver(()=> fitTiles());
+  const tilesBox = $("#tiles"); if(tilesBox) tilesRO.observe(tilesBox);
+}
+window.addEventListener("resize", fitTiles);
+window.addEventListener("orientationchange", ()=> setTimeout(fitTiles, 120));
 function renderTiles(){
   const box = $("#tiles"); if(!box || !me) return;
   const list = [...members.entries()];
@@ -5970,6 +6065,7 @@ function renderTiles(){
     tilesSig = "";
     box.innerHTML = '<div class="tile"><div class="fallback">'+avatarHTML(me)+
       '<div class="nm">'+esc(me.name)+'</div><div class="st">Entre numa sala pra ligar pros amigos</div></div></div>';
+    fitTiles();
     return;
   }
   const sig = list.map(([pid,m])=>{
@@ -5978,6 +6074,7 @@ function renderTiles(){
   }).join("|");
   if(sig === tilesSig && box.querySelector("[data-tile]")){
     list.forEach(([pid,m])=> attachTileVideo(pid, m));
+    fitTiles();
     return;
   }
   tilesSig = sig;
@@ -5994,6 +6091,7 @@ function renderTiles(){
   }).join("");
   list.forEach(([pid,m])=> attachTileVideo(pid, m));
   applySpeakingClasses();
+  fitTiles();
 }
 function updateCallUI(){
   renderTiles();
@@ -6012,6 +6110,8 @@ function updateCallUI(){
         ? "Você está neste canal de voz. Toca em voz/vídeo/tela, ou espera a galera clicar no canal."
         : "Chat de voz mora dentro de um grupo: abre um grupo e clica num canal 🔊 Voz pra entrar direto, sem código. Ou liga pra um amigo em “amigos”.");
   $("#callControls").style.display = inCall ? "flex" : "none";
+  if(!inCall){ const csp = $("#callSettingsPanel"); if(csp) csp.classList.remove("on");
+    const csb = $("#ctlCallSettings"); if(csb) csb.setAttribute("aria-expanded", "false"); }
   $("#callStarters").style.display = (!inCall && (inGroupVoice || (roomKind==="dm" && roomState==="on"))) ? "flex" : "none";
   renderCallStatus();
   const muted = localStream && localStream.getAudioTracks()[0] && !localStream.getAudioTracks()[0].enabled;
@@ -6078,7 +6178,16 @@ $("#ctlHang").onclick = ()=>{
   else if(roomKind==="grupo" && (roomState==="on" || roomState==="wait")){ leaveRoom(); showView("grupo"); }
   else endCall(false);
 };
+$("#ctlCallSettings").onclick = ()=>{
+  const panel = $("#callSettingsPanel");
+  const opening = !panel.classList.contains("on");
+  panel.classList.toggle("on", opening);
+  $("#ctlCallSettings").setAttribute("aria-expanded", opening ? "true" : "false");
+  if(typeof fitTiles === "function") fitTiles();
+};
 $("#ctlDevices").onclick = async ()=>{
+  $("#callSettingsPanel").classList.remove("on");
+  $("#ctlCallSettings").setAttribute("aria-expanded", "false");
   const menu = $("#deviceMenu");
   const opening = !menu.classList.contains("on");
   menu.classList.toggle("on", opening);
@@ -7254,19 +7363,6 @@ function renderFriends(){
   bindFriendRows(dmBox); bindFriendRows(list);
   updateTitleBadge();
 }
-function sideDmListHTML(){
-  if(!fbUser) return "";
-  const rows = dms.slice(0,5).map(dm=>{
-    const uidv = dmOtherUid(dm); if(!uidv) return "";
-    const p = profileForUid(uidv, dm);
-    return '<button class="friend dmrow" type="button" data-sidedm="'+esc(uidv)+'">' + avatarHTML(p,"sm",statusOfUid(uidv)) +
-      '<span class="info"><span class="nm" style="display:block">'+esc(p.name)+'</span>' +
-      '<span class="st" style="display:block">'+esc(dm.lastMessage ? (dm.lastMessage.text || "📷 Foto") : "@"+(p.handle||""))+'</span></span>' +
-      (dmUnread(dm) ? '<span class="unread">nova</span>' : "") + '</button>';
-  }).join("");
-  return '<div class="chanlabel">Conversas privadas</div>' +
-    (rows || '<p class="note" style="margin:2px 16px 6px">Adiciona um amigo em “amigos” pra conversar só com ele.</p>');
-}
 async function markDmRead(dmId){
   if(!dmId || !fbUser || !FB) return;
   const dm = dms.find(d=>d.id===dmId);
@@ -8196,30 +8292,19 @@ function renderGroups(){
       '<h3 class="cardt">👥 Como funcionam os grupos</h3>' +
       '<p class="note" style="margin:0 0 10px">Cada grupo tem <b>nome, emoji/foto e descrição</b>, canais de texto (<b>#chat-de-texto</b>, <b>#novidades</b>, <b>#memes</b>) salvos em tempo real, <b>5 canais de voz</b> (🔊 Voz 1 a 5) pra clicar e entrar direto — sem código de call — e <b>código de convite</b> só pra entrar no grupo. Quem cria vira o <b>dono/admin</b>: pode adicionar e remover membros, editar o grupo e apagar mensagens.</p>' +
       '<div class="statusline wait" style="margin-bottom:14px"><span class="pulse"></span><span>Você está como visitante: dá pra ver como funciona, mas <b>grupo exige conta</b> (é assim que as mensagens ficam salvas pra todo mundo).</span></div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">' +
       '<button class="btn" type="button" id="guestGroupAuth">Entrar / criar conta</button>' +
-      '<button class="btn ghost" type="button" id="guestGroupCreate">➕ Criar grupo</button></div>' +
-      '<h3 class="cardt">Entrar com código de convite</h3>' +
-      '<p class="note" style="margin:0 0 10px">Recebeu um código de 6 caracteres de um amigo? Digita aqui:</p>' +
-      '<div class="joinrow"><input id="joinGroupCode" maxlength="6" placeholder="ABC123" aria-label="Código de convite do grupo" autocomplete="off">' +
-      '<button class="btn" type="button" id="joinGroupBtn" style="padding:0 22px">Entrar</button></div>';
+      '<p class="note" style="margin:12px 0 0">Com conta, toca no <b>＋</b> da barrinha esquerda pra criar um grupo ou entrar com código em “Já tem um grupo?”.</p>';
     list.innerHTML = "";
   }else{
     intro.innerHTML =
-      '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">' +
-      '<div style="flex:1 1 240px;min-width:0"><h3 class="cardt">➕ Criar um grupo novo</h3>' +
-      '<p class="note" style="margin:0 0 12px">Você vira o dono/admin e ganha um código de convite pra mandar pros amigos.</p>' +
-      '<button class="btn coral" type="button" id="createGroupBtn" style="width:100%;padding:14px">Criar grupo</button></div>' +
-      '<div style="flex:1 1 240px;min-width:0"><h3 class="cardt">🔑 Entrar num grupo</h3>' +
-      '<p class="note" style="margin:0 0 12px">Digita o código de convite de 6 caracteres que te mandaram.</p>' +
-      '<div class="joinrow"><input id="joinGroupCode" maxlength="6" placeholder="ABC123" aria-label="Código de convite do grupo" autocomplete="off">' +
-      '<button class="btn" type="button" id="joinGroupBtn" style="padding:0 22px">Entrar</button></div></div></div>';
+      '<h3 class="cardt">👥 Seus grupos</h3>' +
+      '<p class="note" style="margin:0">Grupos ficam nos ícones da barrinha esquerda. Pra criar um grupo ou entrar com código, toca no <b>＋</b> lá — “Já tem um grupo?” cola o código.</p>';
     if(!groupsLoaded){
       list.innerHTML = '<div class="card empty"><span class="big">👥</span><h3>Carregando seus grupos…</h3>Buscando no Firebase.</div>';
     }else if(!myGroups.length){
       list.innerHTML = '<div class="emptyhero"><span class="mascot-peek" role="img" aria-label="Pantera negra de olhos roxos, mascote da BNET, espiando atrás de uma parede escura"></span><h3>nada por enquanto... que tal entrar em um grupo?</h3>' +
         '<p class="mascot-line">Compartilhar é <span class="inev">inevitável.</span></p>' +
-        '<p>Cria o primeiro aí em cima — ex.: “Galera do Sandbox” — e manda o código de convite pros amigos. Ou entra num grupo com o código que te mandaram.</p></div>';
+        '<p>Toca no <b>＋</b> da barrinha esquerda pra criar o primeiro — ex.: “Galera do Sandbox” — ou em “Já tem um grupo?” pra entrar com código.</p></div>';
     }else{
       list.innerHTML = myGroups.map(g=>{
         const lm = g.lastMessage;
@@ -8240,43 +8325,8 @@ function renderGroups(){
       list.querySelectorAll("[data-opengroup]").forEach(b=> b.onclick = ()=> openGroup(b.dataset.opengroup));
     }
   }
-  const codeInp = $("#joinGroupCode");
-  if(codeInp){
-    codeInp.value = joinGroupDraft;
-    codeInp.oninput = ()=>{ joinGroupDraft = codeInp.value.toUpperCase().replace(/[^A-Z0-9]/g,""); codeInp.value = joinGroupDraft; };
-    codeInp.onkeydown = e=>{ if(e.key==="Enter"){ e.preventDefault(); joinGroupByCode(codeInp.value); } };
-  }
-  const jb = $("#joinGroupBtn"); if(jb) jb.onclick = ()=> joinGroupByCode($("#joinGroupCode").value);
-  const cb = $("#createGroupBtn"); if(cb) cb.onclick = ()=> openGroupForm(null);
   const ga = $("#guestGroupAuth"); if(ga) ga.onclick = ()=>{ showAuthSection(); $("#welcomeOv").classList.add("on"); };
-  const gc = $("#guestGroupCreate"); if(gc) gc.onclick = ()=> requireGroupAccount("pra criar um grupo");
-  renderSideGroups();
 }
-function renderSideGroups(){
-  const card = $("#sideGroups");
-  if(!card) return;
-  if(!fbUser){
-    card.innerHTML = '<h3 class="cardt">👥 Grupos</h3>' +
-      '<p class="note" style="margin:0 0 12px">Grupos com chat salvo, código de convite e ligação com a galera. Precisa de conta.</p>' +
-      '<button class="btn small" type="button" id="sideGoGroups" style="width:100%">Ver como funciona</button>';
-  }else if(!myGroups.length){
-    card.innerHTML = '<h3 class="cardt">👥 Meus grupos</h3>' +
-      '<p class="note" style="margin:0 0 12px">Nenhum grupo ainda. Cria um e manda o código pros amigos!</p>' +
-      '<button class="btn small" type="button" id="sideGoGroups" style="width:100%">Criar ou entrar num grupo</button>';
-  }else{
-    card.innerHTML = '<h3 class="cardt">👥 Meus grupos' + (unreadGroupCount() ? ' <span class="newbadge">'+unreadGroupCount()+' nova'+(unreadGroupCount()>1?"s":"")+"</span>" : "") + "</h3>" +
-      myGroups.slice(0,5).map(g=>
-        '<button class="friend" type="button" data-sidegroup="'+esc(g.id)+'" style="width:100%;background:transparent;text-align:left;color:var(--ink)">' +
-        groupAvatarHTML(g,"sm") +
-        '<span class="info"><span class="nm" style="display:block">'+esc(g.name)+(groupUnread(g)?' <span class="newbadge">nova</span>':"")+"</span>" +
-        '<span class="st" style="display:block">'+g.memberUids.length+(g.memberUids.length===1?" membro":" membros")+"</span></span></button>"
-      ).join("") +
-      '<button class="btn ghost small" type="button" id="sideGoGroups" style="width:100%;margin-top:10px">Todos os grupos</button>';
-    card.querySelectorAll("[data-sidegroup]").forEach(b=> b.onclick = ()=> openGroup(b.dataset.sidegroup));
-  }
-  const sg = $("#sideGoGroups"); if(sg) sg.onclick = ()=> showView("grupos");
-}
-
 /* ---------- listeners ---------- */
 function startGroupListeners(){
   if(!fbUser || !FB || !fbDb) return;
@@ -8390,11 +8440,25 @@ function openGroupForm(g){
   const bp = $("#gfBannerPreview");
   if(groupDraft.banner){ bp.src = groupDraft.banner; bp.style.display = "block"; } else bp.style.display = "none";
   $("#gfSave").textContent = g ? "Salvar alterações" : "Criar grupo";
+  $("#gfJoinWrap").style.display = g ? "none" : "";
+  $("#gfJoinBox").hidden = true;
+  const jc = $("#joinGroupCode"); if(jc) jc.value = joinGroupDraft;
   buildGroupPickers();
   $("#groupFormOv").classList.add("on");
   $("#gfName").focus();
 }
 $("#gfCancel").onclick = ()=> $("#groupFormOv").classList.remove("on");
+$("#gfHaveGroup").onclick = ()=>{
+  const box = $("#gfJoinBox");
+  box.hidden = !box.hidden;
+  if(!box.hidden) $("#joinGroupCode").focus();
+};
+$("#joinGroupCode").oninput = e=>{
+  joinGroupDraft = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+  e.target.value = joinGroupDraft;
+};
+$("#joinGroupCode").onkeydown = e=>{ if(e.key==="Enter"){ e.preventDefault(); joinGroupByCode(e.target.value); } };
+$("#joinGroupBtn").onclick = ()=> joinGroupByCode($("#joinGroupCode").value);
 $("#gfPhotoBtn").onclick = ()=> $("#gfPhoto").click();
 $("#gfPhoto").onchange = e=>{
   const f = e.target.files[0]; e.target.value = ""; if(!f) return;
@@ -8503,6 +8567,7 @@ async function joinGroupByCode(raw){
     const already = myGroups.find(g=>g.id===groupId);
     if(already){
       toast("Você já está no grupo “" + already.name + "”!");
+      $("#groupFormOv").classList.remove("on");
       openGroup(groupId);
       return;
     }
@@ -8516,6 +8581,7 @@ async function joinGroupByCode(raw){
       if(!myGroups.some(x=>x.id===groupId)) myGroups.unshift(g);
       toast("Você entrou no grupo “" + g.name + "”! 🎉");
       beep(1175,.18);
+      $("#groupFormOv").classList.remove("on");
       openGroup(groupId);
     }else{
       toast("Você entrou no grupo! Ele já aparece em Meus grupos.");
@@ -8528,7 +8594,7 @@ async function joinGroupByCode(raw){
   }
 }
 async function copyGroupInvite(g){
-  const txt = "Entra no meu grupo “" + g.name + "” na BNET! Abre a Rede dos Amigos, vai em Grupos e usa o código de convite: " + g.inviteCode;
+  const txt = "Entra no meu grupo “" + g.name + "” na BNET! Abre a Rede dos Amigos, toca no ＋ da barrinha esquerda, depois em “Já tem um grupo?” e cola o código: " + g.inviteCode;
   try{ await navigator.clipboard.writeText(txt); toast("Convite copiado! Cola no WhatsApp pra chamar a galera. Código: " + g.inviteCode); }
   catch(e){ toast("O código de convite do grupo é " + g.inviteCode + " — manda ele pros amigos."); }
 }
@@ -9313,14 +9379,12 @@ function renderRail(){
         (photo ? '<img src="'+photo+'" alt="">' : esc(g.emoji)) +
         (groupUnread(g) ? '<span class="rdot"></span>' : "") + "</button>";
     }).join("") +
-    '<button class="railbtn" type="button" id="railAdd" aria-label="Criar grupo" title="Criar grupo" style="color:var(--teal)">＋</button>' +
-    '<button class="railbtn" type="button" id="railExplore" aria-label="Entrar num grupo com código" title="Entrar num grupo" style="color:var(--teal)">🧭</button>' +
+    '<button class="railbtn" type="button" id="railAdd" aria-label="Criar grupo ou entrar com código" title="Criar grupo / já tem um grupo?" style="color:var(--teal)">＋</button>' +
     '<div class="spacer"></div>' +
     (me ? '<button class="railbtn" type="button" id="railMe" aria-label="Meu perfil" title="'+esc(me.name)+' · @'+esc(me.handle)+'" style="background:'+(/^#[0-9a-fA-F]{6}$/.test(me.color||"") ? me.color : "#5865f2")+'">' +
       (safeImg(me.photo) ? '<img src="'+safeImg(me.photo)+'" alt="">' : esc(me.avatar)) + "</button>" : "");
   $("#railHome").onclick = ()=>{ sideCtx = ""; if(isMobile()){ renderSideChannels(); renderRail(); } else showView("feed"); };
   $("#railAdd").onclick = ()=>{ document.body.classList.remove("drawer-open"); if(fbUser) openGroupForm(null); else showView("grupos"); };
-  $("#railExplore").onclick = ()=> showView("grupos");
   const rm = $("#railMe"); if(rm) rm.onclick = openEditProfile;
   rail.querySelectorAll("[data-railgroup]").forEach(b=> b.onclick = ()=>{
     if(isMobile()){ sideCtx = b.dataset.railgroup; ensureVoicePresenceSub(); renderSideChannels(); renderRail(); document.body.classList.add("drawer-open"); }
@@ -9375,7 +9439,7 @@ document.addEventListener("touchend", e=>{
   if(body.classList.contains("drawer-open")){ if(dx < 0) body.classList.remove("drawer-open"); }
   else if(body.classList.contains("members-open")){ if(dx > 0) body.classList.remove("members-open"); }
   else if(startX < 28 && dx > 0) body.classList.add("drawer-open");
-  else if(startX > window.innerWidth - 28 && dx < 0) body.classList.add("members-open");
+  else if(startX > window.innerWidth - 28 && dx < 0 && (body.dataset.view === "grupo" || body.dataset.view === "call")) body.classList.add("members-open");
 }, {passive:true});
 document.addEventListener("keydown", e=>{
   if(e.key === "Escape") document.body.classList.remove("drawer-open","members-open");
