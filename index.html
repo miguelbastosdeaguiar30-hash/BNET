@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-27.5">
+<meta name="bnet-version" content="2026-12-27.6">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1277,6 +1277,18 @@ body:not([data-view="grupo"]):not([data-view="call"]) .right{transform:translate
 #callSettingsPanel .ctl{flex:none;width:64px;height:56px;border-radius:99px}
 #callSettingsPanel .cs-quality{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;color:#fff;font-weight:700;flex-wrap:wrap}
 #callSettingsPanel select{background:#383a40;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 12px;font-weight:700;min-height:44px}
+#callSettingsPanel{max-height:min(58dvh,560px);overflow-y:auto}
+#callSettingsPanel .cs-subtitle{color:#fff;font-weight:800;margin:14px 0 8px}
+#userVolumeList{display:flex;flex-direction:column;gap:8px}
+.uv-row{display:grid;grid-template-columns:34px minmax(72px,1fr) minmax(110px,1.4fr) 48px 34px;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:7px 9px;color:#fff}
+.uv-row .av{width:34px;height:34px;font-size:16px;flex:none}
+.uv-name{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uv-row input[type="range"]{width:100%;accent-color:#5865f2;min-height:34px;cursor:pointer}
+.uv-val{font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.uv-reset{width:34px;height:34px;border:0;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;font-weight:900;cursor:pointer}
+.uv-reset:disabled{opacity:.28;cursor:default}
+.uv-empty{color:rgba(255,255,255,.72);font-weight:700;font-size:13.5px;line-height:1.45;margin:0}
+@media (max-width:520px){.uv-row{grid-template-columns:30px minmax(58px,.8fr) minmax(96px,1.3fr) 44px 32px;gap:6px;padding:6px 7px}.uv-row .av{width:30px;height:30px}}
 /* Call: aba FUN (reações, minigames, música) e menu do botão Tela
    (som da tela mora lá) — 26/12 22:15. Barra principal só o essencial:
    Mutar, Câmera, Virar, Tela, FUN, ⚙️ Config., Sair do canal. */
@@ -1617,12 +1629,13 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <li><b>Call:</b> chat de voz mora dentro de um grupo — clica num canal 🔊 Voz pra entrar direto, sem código e sem aceitar ligação. Quem do grupo clicar no canal entra direto também.</li>
             <li><b>🎵 Música na call:</b> cola um link do YouTube no chat do grupo e toca em “Tocar na call” (ou “Entrar na Voz e tocar”). Toca sincronizado só naquele canal, pelo player oficial do YouTube, sem precisar do bot. Todo mundo pode pôr música na fila; só adm/mod pula ou para. O 🔊 no topo da call abre a caixinha de som: lá dentro ficam a música (Ouvindo/Pular/Parar) e o diagnóstico do áudio. O 🔊 na lista de canais muta a música só pra você.</li>
             <li><b>🍿 Modo cinema:</b> cola o link no chat do grupo e toca em “🍿 Cinema”, ou usa o campo no 🎉 FUN da call. Embaixo do nome de quem abriu, dentro do quadradinho dela, aparece “ver resenha” — quem clica assiste junto, sincronizado. Quem abriu e adm/mod podem parar; sair do cinema volta pra grade.</li>
-            <li><b>🎉 FUN e ⚙️ Config.:</b> na call, reações, minigames e cinema ficam no FUN; viva-voz, popup, aparelhos e qualidade da tela ficam nas Configurações. O som da tela compartilhada fica no menu do botão Tela.</li>
+            <li><b>🎉 FUN e ⚙️ Config.:</b> na call, reações, minigames e cinema ficam no FUN; viva-voz, popup, aparelhos, qualidade da tela e o volume de cada usuário (barrinha de 0% a 200%, salvo por pessoa neste aparelho) ficam nas Configurações. O som da tela compartilhada fica no menu do botão Tela.</li>
             <li><b>Aparelhos:</b> trocar câmera, microfone ou saída vale na hora, sem sair da chamada, e a escolha fica salva neste aparelho (PC e celular têm escolhas separadas).</li>
             <li><b>Figurinhas:</b> cria de uma imagem do aparelho; fica salva neste aparelho pra reusar. Toca numa figurinha pra enviar, ✕ apaga da coleção.</li>
             <li><b>Popup:</b> o popup da call sai da janela do app (Android: overlay por cima dos outros apps; PC: janela do programa; navegador Chrome/Edge: PiP). Fechar o popup não sai da call.</li>
             <li><b>⚽ Time:</b> em Editar perfil, “Que time você torce?” tem os 156 clubes das Séries A, B, C e D do Brasileirão com o escudo real — busca pelo nome. O escudinho aparece do lado do seu nome no chat, nos membros e na call.</li>
-            <li><b>📞 Toque e vibração:</b> ligação privada toca por 30 segundos no total (toque de 1s, espera 3s, repete) vibrando 1 segundo, esperando 1 segundo, até atender/recusar ou dar os 30s — parou de vibrar, acabou a chamada. Canal de voz de grupo não vibra. A musiquinha do toque (quando ligam pra você e quando você liga) fica nas configurações, em “Toque da ligação privada”, com volume.</li>
+            <li><b>🔊 Volume de usuários:</b> na call, ⚙️ Config. → Volume de usuários. A barrinha de cada pessoa vale só pra você neste aparelho (0% mudo, 100% normal, até 200% bem alto) e fica salva por pessoa pra próxima call.</li>
+<li><b>📞 Toque e vibração:</b> ligação privada toca por 30 segundos no total (toque de 1s, espera 3s, repete) vibrando 1 segundo, esperando 1 segundo, até atender/recusar ou dar os 30s — parou de vibrar, acabou a chamada. Canal de voz de grupo não vibra. A musiquinha do toque (quando ligam pra você e quando você liga) fica nas configurações, em “Toque da ligação privada”, com volume.</li>
             <li><b>Conta:</b> com conta, perfil, feed e grupos ficam salvos no Firebase. O código de backup continua funcionando como reserva — guarda ele em lugar seguro.</li>
           </ul>
         </div>
@@ -1918,6 +1931,10 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <button class="ctl" id="ctlSpeaker" type="button" aria-pressed="true"></button>
             <button class="ctl" id="ctlPopup" type="button" aria-label="Mostrar o popup flutuante da chamada" title="Popup da chamada na tela (só pra você)"></button>
             <button class="ctl" id="ctlDevices" type="button" aria-label="Escolher câmera, microfone e saída de áudio"></button>
+          </div>
+          <div class="cs-users">
+            <p class="cs-subtitle">🔊 Volume de usuários</p>
+            <div id="userVolumeList" aria-live="polite"></div>
           </div>
           <div class="cs-quality">
             <label for="screenQualityCall">🖥️ Qualidade da tela compartilhada</label>
@@ -2670,7 +2687,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-27.5";
+const BNET_VERSION = "2026-12-27.6";
 const BNET_UPDATED = "27/12/2026";
 /* Toque da ligação privada: MP3 do Miguel embutido abaixo
    (1,04s, loop até fechar os 30s da chamada ou atender/recusar).
@@ -2839,6 +2856,15 @@ let settingsStream = null, micMeterRAF = 0, micAnalyser = null, savePrefsTimer =
    tile, que nasce mudo, some com display:none e e recriado a cada render
    -- era assim que a chamada ficava muda dos dois lados). */
 let remoteAudioEls = new Map();   // peerId -> <audio> da voz remota
+let remoteGainNodes = new Map();  // peerId -> {src,gain,track} (volume por usuário >100%)
+let userVolumes = {};             // uid (ou peerId) -> 0..200, salvo neste aparelho
+try{
+  const _uv = JSON.parse(localStorage.getItem("bnet-user-volumes") || "{}");
+  if(_uv && typeof _uv === "object") Object.entries(_uv).slice(0,200).forEach(([k,v])=>{
+    const n = Math.max(0, Math.min(200, Number(v)));
+    if(k && Number.isFinite(n)) userVolumes[String(k).slice(0,80)] = n;
+  });
+}catch(e){}
 let speakAnalysers = new Map();   // "self"|peerId -> detector de fala
 let speakTimer = null, audioWatchdog = null, sinkWarned = false;
 /* diagnóstico + autorrecuperação do ENVIO de áudio: mic capturando
@@ -3006,8 +3032,9 @@ async function refreshDeviceList(){
   if(outDev && outDev.label && !androidSpeakerBridge())
     speakerOn = !/earpiece|ouvido|headset|fone|headphone/i.test(outDev.label);
   refreshDeviceSelects();
-  remoteAudioEls.forEach(el=> applySinkTo(el, true));
+  remoteAudioEls.forEach((el, pid)=>{ if(!applyRemoteAudioLevel(pid, el)) applySinkTo(el, true); });
   const sv = $("#screenVideo"); if(sv && sv.srcObject && !sharingScreen) applySinkTo(sv, true);
+  applyMusicOutputRouting();
   return deviceList;
 }
 /* Escolha salva que não existe NESTE aparelho (fone desplugado, ou id
@@ -3594,6 +3621,7 @@ function beep(freq, dur, vol){
   try{
     audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state === "suspended") audioCtx.resume().catch(()=>{});
+    try{ applyAudioCtxSink(); }catch(e){} /* bip na mesma saída das vozes */
     const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.frequency.value = freq||880; o.type="sine";
     g.gain.setValueAtTime(typeof vol === "number" ? vol : .12, audioCtx.currentTime);
@@ -4600,7 +4628,7 @@ function roomDisplay(){ return roomKind==="grupo" ? roomGroupName + " · " + voi
    própria presença do canal (music). Quem está no canal ouve pelo
    player OFICIAL do YouTube, sincronizado pelo startedAt — o bot não
    transmite áudio (a rede dele não deixa WebRTC sair). */
-let botMusicKey = "", botMusicPlayer = null, botMusicReady = false, botMusicApiLoading = false, botMusicDriftTimer = null;
+let botMusicKey = "", botMusicPlayer = null, botMusicReady = false, botMusicApiLoading = false, botMusicDriftTimer = null, musicSinkWarned = false;
 /* "Mostrar vídeo do Muse?" (configurações): padrão ligado; desligado
    esconde só o vídeo neste aparelho, a música continua sincronizada. */
 let showMuseVideo = true;
@@ -5072,6 +5100,40 @@ function syncCinema(forcePlay){
   if(input) input.onkeydown = e=>{ if(e.key === "Enter"){ e.preventDefault(); go(); } };
 })();
 
+/* Gesto do usuário destrava a música que o autoplay segurou:
+   YouTube (link/cinema) volta a tocar desmutado no volume certo,
+   e o elemento local pausado tenta de novo. Sem gesto, o botão
+   "Tocar a música" ficava escondido dentro da caixinha fechada. */
+function resumeMusicPlayers(){
+  try{
+    if(botMusicPlayer && botMusicReady && botMusicKey && !musicMuted){
+      const e = botMusicEntry();
+      const st = botMusicPlayer.getPlayerState();
+      if(e && (st !== 1)){
+        botMusicPlayer.unMute();
+        botMusicPlayer.setVolume(Math.max(50, e.music.volume || 50));
+        botMusicPlayer.playVideo();
+      }else if(e && botMusicPlayer.isMuted && botMusicPlayer.isMuted()){
+        botMusicPlayer.unMute();
+        botMusicPlayer.setVolume(Math.max(50, e.music.volume || 50));
+      }
+      const b = $("#botMusicPlay"); if(b) b.style.display = "none";
+    }
+  }catch(e){}
+  try{
+    if(cinemaPlayer && cinemaReady && cinemaWantWatch){
+      const e = cinemaEntry();
+      if(e){
+        cinemaPlayer.unMute();
+        cinemaPlayer.setVolume(Math.max(50, e.cinema.volume || 80));
+        if(cinemaPlayer.getPlayerState() !== 1) cinemaPlayer.playVideo();
+      }
+    }
+  }catch(e){}
+  document.querySelectorAll("audio[data-bnet-secret]").forEach(el=>{
+    if(el.paused){ applySinkTo(el, true); const p = el.play(); if(p && p.catch) p.catch(()=>{}); }
+  });
+}
 function syncCallMusicInd(entry){
   const ind = $("#callMusicInd"); if(!ind) return;
   const on = !!(entry && entry.music && entry.music.playing);
@@ -5142,6 +5204,10 @@ function syncBotMusic(){
     return;
   }
   botMusicKey = key;
+  if(desiredSinkId() && !musicSinkWarned && !musicMuted){
+    musicSinkWarned = true;
+    toast("🎵 A música do YouTube sai pela saída padrão do PC (o player não aceita a saída escolhida). Se não ouvir, confere a saída padrão do Windows. 🔊");
+  }
   if(currentGroupId === roomGroupId && typeof renderGroupMessages === "function") renderGroupMessages();
   const startAt = Math.max(0, (Date.now() - m.startedAt) / 1000);
   const playIt = ()=>{
@@ -5174,8 +5240,19 @@ function syncBotMusic(){
       if(!b || botMusicKey !== key) return;
       let st = -1;
       try{ st = botMusicPlayer.getPlayerState(); }catch(e){}
-      b.style.display = (st === 1 || st === 3) ? "none" : "block";
-      b.onclick = ()=>{ try{ botMusicPlayer.playVideo(); }catch(e){} b.style.display = "none"; };
+      const blocked = !(st === 1 || st === 3);
+      b.style.display = blocked ? "block" : "none";
+      if(blocked && !musicMuted){
+        /* autoplay segurou: abre a caixinha pra o botão aparecer
+           (ele morava escondido atrás do painel fechado) */
+        const panel = $("#soundPanel");
+        if(panel && !panel.classList.contains("on") && typeof toggleSoundPanel === "function") toggleSoundPanel();
+        try{ botMusicPlayer.unMute(); botMusicPlayer.setVolume(Math.max(50, m.volume || 50)); }catch(e){}
+      }
+      b.onclick = ()=>{
+        try{ botMusicPlayer.unMute(); botMusicPlayer.setVolume(Math.max(50, m.volume || 50)); botMusicPlayer.playVideo(); }catch(e){}
+        b.style.display = "none";
+      };
     }, 2500);
   };
   if(botMusicPlayer && botMusicReady){ playIt(); }
@@ -6267,6 +6344,174 @@ function endCall(silent){
   syncVoicePresence(true);
   updateCallUI(); renderSideChannels();
 }
+/* ================= volume por usuário (27/12) =================
+   Barrinha 0..200% por pessoa, só pra mim e salva neste aparelho
+   pela conta (uid) da pessoa — quando ela voltar, o volume volta
+   junto. Até 100% o <audio> resolve; acima disso um GainNode
+   (WebAudio) amplifica a trilha dela. Com o ganho ativo o elemento
+   fica mudo pra não tocar dobrado, e a saída escolhida é aplicada
+   no AudioContext (setSinkId) quando o navegador deixa. Se o
+   contexto estiver suspenso/sem suporte, cai pro elemento com
+   volume até 100% — nunca silêncio por causa do ganho. */
+let userVolumeSig = "";
+function userVolumeKey(pid){
+  const m = members.get(pid);
+  return (m && m.uid) ? String(m.uid) : String(pid || "");
+}
+function userVolumeFor(pid){
+  const m = members.get(pid);
+  const keys = [m && m.uid, pid].filter(Boolean).map(String);
+  for(const k of keys){
+    if(Object.prototype.hasOwnProperty.call(userVolumes, k))
+      return Math.max(0, Math.min(200, Number(userVolumes[k]) || 0));
+  }
+  return 100;
+}
+function saveUserVolumes(){
+  try{ localStorage.setItem("bnet-user-volumes", JSON.stringify(userVolumes)); }catch(e){}
+}
+function setUserVolume(pid, value){
+  const v = Math.max(0, Math.min(200, Math.round(Number(value) || 0)));
+  userVolumes[userVolumeKey(pid)] = v;
+  saveUserVolumes();
+  const el = remoteAudioEls.get(pid);
+  if(el) applyRemoteAudioLevel(pid, el);
+  return v;
+}
+function applyAudioCtxSink(){
+  if(!audioCtx || typeof audioCtx.setSinkId !== "function") return;
+  const want = desiredSinkId();
+  if(audioCtx._bnetSink === want) return;
+  audioCtx._bnetSink = want;
+  const seq = (audioCtx._bnetSinkSeq = (audioCtx._bnetSinkSeq || 0) + 1);
+  audioCtx.setSinkId(want).catch(()=>{
+    if(seq !== audioCtx._bnetSinkSeq) return;
+    audioCtx._bnetSink = "";
+    try{ audioCtx.setSinkId("").catch(()=>{}); }catch(e){}
+    if(want && audioOutId === want){
+      audioOutId = ""; devicePrefs.outId = "";
+      saveLocalDeviceIds(); refreshDeviceSelects();
+      if(!sinkWarned){
+        sinkWarned = true;
+        toast("A saída de áudio escolhida não funcionou neste aparelho — voltei pro padrão do sistema pra você ouvir a chamada. 🔊", true);
+      }
+    }
+  });
+}
+function dropRemoteGain(pid){
+  const g = remoteGainNodes.get(pid);
+  if(!g) return;
+  try{ g.src.disconnect(); }catch(e){}
+  try{ g.gain.disconnect(); }catch(e){}
+  remoteGainNodes.delete(pid);
+}
+function ensureRemoteGain(pid, track){
+  const vol = userVolumeFor(pid);
+  let g = remoteGainNodes.get(pid);
+  if(vol === 100 && !g) return null;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume().catch(()=>{});
+    if(audioCtx.state !== "running") return null; /* elemento toca até o gesto destravar */
+    applyAudioCtxSink();
+    if(g && g.track !== track){ dropRemoteGain(pid); g = null; }
+    if(!g){
+      const src = audioCtx.createMediaStreamSource(new MediaStream([track]));
+      const gain = audioCtx.createGain();
+      src.connect(gain); gain.connect(audioCtx.destination);
+      g = { src, gain, track };
+      remoteGainNodes.set(pid, g);
+    }
+    g.gain.gain.value = deafened ? 0 : vol / 100;
+    return g;
+  }catch(e){
+    dropRemoteGain(pid);
+    return null;
+  }
+}
+function applyRemoteAudioLevel(pid, el){
+  if(!el) return null;
+  const vol = userVolumeFor(pid);
+  const track = el._bnetTrack || (remoteStreams.get(pid) && remoteStreams.get(pid).getAudioTracks()[0]);
+  const g = track ? ensureRemoteGain(pid, track) : null;
+  if(g){
+    el.volume = 1;
+    el.muted = true; /* quem toca é o GainNode; elemento mudo evita dobro */
+  }else{
+    el.volume = Math.min(1, vol / 100);
+    el.muted = !!deafened;
+  }
+  return g;
+}
+function applyAllUserVolumes(){
+  remoteAudioEls.forEach((el, pid)=> applyRemoteAudioLevel(pid, el));
+}
+/* Música (toque, secreta, bip) segue a MESMA saída escolhida das
+   vozes. Antes ela ficava na saída padrão do sistema: no PC com a
+   saída escolhida no fone e a padrão num monitor mudo, a galera
+   ouvia a voz mas nenhuma música tocava. O player do YouTube é
+   iframe de outra origem e não aceita setSinkId — ele continua na
+   saída padrão (aviso no diagnóstico quando há saída escolhida). */
+function applyMusicOutputRouting(){
+  const els = new Set(document.querySelectorAll("audio[data-bnet-music]"));
+  try{ if(ringAudioIn) els.add(ringAudioIn); if(ringAudioOut) els.add(ringAudioOut); }catch(e){}
+  try{ if(secretMusic && secretMusic.el) els.add(secretMusic.el); }catch(e){}
+  els.forEach(el=>{
+    el._bnetForceDefault = false;
+    applySinkTo(el, true);
+  });
+  applyAudioCtxSink();
+  applyAllUserVolumes();
+}
+function renderUserVolumes(){
+  const box = $("#userVolumeList");
+  if(!box) return;
+  const list = inCall ? others() : [];
+  const sig = (inCall ? "on" : "off") + "|" + list.map(([pid,m])=>
+    pid + ":" + (m.uid || "") + ":" + (m.profile ? m.profile.name : "")).join("|");
+  if(sig === userVolumeSig && box.firstChild) return;
+  userVolumeSig = sig;
+  if(!inCall){
+    box.innerHTML = '<p class="uv-empty">Entra numa call pra ajustar o volume de cada pessoa aqui.</p>';
+    return;
+  }
+  if(!list.length){
+    box.innerHTML = '<p class="uv-empty">Ninguém mais na call ainda — quando alguém entrar, a barrinha dela aparece aqui.</p>';
+    return;
+  }
+  box.innerHTML = list.map(([pid,m])=>{
+    const vol = userVolumeFor(pid);
+    const name = m.profile ? m.profile.name : "Amigo";
+    return '<div class="uv-row" data-uvrow="' + esc(pid) + '">' + avatarHTML(m.profile) +
+      '<span class="uv-name" title="' + esc(name) + '">' + esc(name) + teamBadgeHTML(m.profile) + '</span>' +
+      '<input type="range" min="0" max="200" step="5" value="' + vol + '" data-uservol="' + esc(pid) +
+        '" aria-label="Volume de ' + esc(name) + ' pra você">' +
+      '<span class="uv-val" data-uvval="' + esc(pid) + '">' + vol + '%</span>' +
+      '<button type="button" class="uv-reset" data-uvreset="' + esc(pid) + '" title="Voltar pra 100%" aria-label="Voltar o volume de ' + esc(name) + ' pra 100%"' +
+        (vol === 100 ? ' disabled' : '') + '>↺</button></div>';
+  }).join("");
+  box.querySelectorAll("[data-uservol]").forEach(input=>{
+    input.oninput = ()=>{
+      const pid = input.dataset.uservol;
+      const v = setUserVolume(pid, input.value);
+      const val = box.querySelector('[data-uvval="' + CSS.escape(pid) + '"]');
+      if(val) val.textContent = v + "%";
+      const reset = box.querySelector('[data-uvreset="' + CSS.escape(pid) + '"]');
+      if(reset) reset.disabled = v === 100;
+      /* arrastar a barrinha é gesto: destrava o contexto e o ganho entra */
+      try{ if(audioCtx && audioCtx.state === "suspended") audioCtx.resume().then(()=> applyAllUserVolumes()).catch(()=>{}); }catch(e){}
+    };
+  });
+  box.querySelectorAll("[data-uvreset]").forEach(btn=>{
+    btn.onclick = ()=>{
+      const pid = btn.dataset.uvreset;
+      setUserVolume(pid, 100);
+      userVolumeSig = "";
+      renderUserVolumes();
+    };
+  });
+}
+
 /* ================= áudio remoto + quem está falando =================
    A voz de cada amigo toca num <audio> próprio, sempre desmutado e com
    volume cheio (só o "silenciar fone" muta). O <video> do tile é só
@@ -6289,23 +6534,24 @@ function ensureRemoteAudio(pid, stream, forceDefault){
   }
   if(forceDefault) el._bnetForceDefault = true;
   if(el._bnetTrack !== track){
+    dropRemoteGain(pid);
     el._bnetTrack = track;
     el._bnetBlocked = false;
     el._bnetSinkFallbackTried = false;
     el._bnetBadTicks = 0; el._bnetStallTicks = 0; el._bnetLastTime = -1;
     el.srcObject = new MediaStream([track]);
   }
-  el.volume = 1;
-  el.muted = !!deafened;
-  applySinkTo(el);
-  if(el.paused && !el._bnetBlocked) playRemoteAudio(el);
+  const gain = applyRemoteAudioLevel(pid, el);
+  if(!gain) applySinkTo(el);
+  if(el.paused && !el._bnetBlocked) playRemoteAudio(el, pid);
   startSpeakingMonitor(); startAudioWatchdog();
   return el;
 }
-function playRemoteAudio(el){
+function playRemoteAudio(el, pid){
   if(!el || !el.srcObject) return;
-  el.volume = 1;
-  el.muted = !!deafened;
+  if(!pid) remoteAudioEls.forEach((v,k)=>{ if(v === el) pid = k; });
+  if(pid) applyRemoteAudioLevel(pid, el);
+  else { el.volume = 1; el.muted = !!deafened; }
   const p = el.play();
   if(p && p.catch) p.catch(()=>{
     /* tocar falhou com saída personalizada: tenta na padrão antes de
@@ -6314,7 +6560,7 @@ function playRemoteAudio(el){
       el._bnetSinkFallbackTried = true;
       el._bnetForceDefault = true;
       applySinkTo(el, true);
-      setTimeout(()=>{ if(el.srcObject && el.paused) playRemoteAudio(el); }, 400);
+      setTimeout(()=>{ if(el.srcObject && el.paused) playRemoteAudio(el, pid); }, 400);
       return;
     }
     el._bnetBlocked = true; showUnmuteBtn();
@@ -6330,6 +6576,7 @@ function recoverRemoteAudio(pid){
   if(!stream || !stream.getAudioTracks().length) return;
   const old = remoteAudioEls.get(pid);
   if(old && Date.now() - (old._bnetRecoveredAt || 0) < 15000) return;
+  dropRemoteGain(pid);
   if(old){
     try{ old.pause(); }catch(e){}
     old.srcObject = null; old._bnetTrack = null;
@@ -6340,8 +6587,8 @@ function recoverRemoteAudio(pid){
   if(el){
     el._bnetRecoveredAt = Date.now();
     el._bnetBlocked = false;
-    el.volume = 1; el.muted = !!deafened;
-    playRemoteAudio(el);
+    applyRemoteAudioLevel(pid, el);
+    playRemoteAudio(el, pid);
   }
   if(!audioRecoverToasted){
     audioRecoverToasted = true;
@@ -6358,15 +6605,16 @@ function reviveRemainingAudio(){
   remoteStreams.forEach((stream, pid)=>{
     if(mediaCalls.has(pid)) ensureRemoteAudio(pid, stream);
   });
-  remoteAudioEls.forEach(el=>{
+  remoteAudioEls.forEach((el, pid)=>{
     if(!el.srcObject) return;
     el._bnetBlocked = false;
-    el.volume = 1; el.muted = !!deafened;
-    if(el.paused) playRemoteAudio(el);
+    applyRemoteAudioLevel(pid, el);
+    if(el.paused) playRemoteAudio(el, pid);
   });
   startAudioWatchdog();
 }
 function removeRemoteAudio(pid){
+  dropRemoteGain(pid);
   const el = remoteAudioEls.get(pid);
   if(el){
     try{ el.pause(); }catch(e){}
@@ -6394,10 +6642,11 @@ function unlockAudio(){
     if(typeof incomingCall !== "undefined" && incomingCall && ringActive.in && ringAudioIn && ringAudioIn.paused) playRingAudio("in");
     else if(typeof dmCall !== "undefined" && dmCall && dmCall.status === "ringing" && ringActive.out && ringAudioOut && ringAudioOut.paused) playRingAudio("out");
   }catch(e){}
+  try{ if(typeof resumeMusicPlayers === "function") resumeMusicPlayers(); }catch(e){}
   let tentou = false;
-  remoteAudioEls.forEach(el=>{
+  remoteAudioEls.forEach((el, pid)=>{
     if(!el.srcObject) return;
-    el._bnetBlocked = false; el.volume = 1; el.muted = !!deafened;
+    el._bnetBlocked = false; applyRemoteAudioLevel(pid, el);
     if(el.paused){ tentou = true; const p = el.play(); if(p && p.catch) p.catch(()=>{ el._bnetBlocked = true; showUnmuteBtn(); }); }
   });
   const sv = $("#screenVideo");
@@ -6423,19 +6672,20 @@ function startAudioWatchdog(){
     if(!inCall && !remoteAudioEls.size){ clearInterval(audioWatchdog); audioWatchdog = null; return; }
     remoteAudioEls.forEach((el, pid)=>{
       if(!el.srcObject) return;
-      el.volume = 1;
-      if(el.muted && !deafened) el.muted = false;
+      const gain = applyRemoteAudioLevel(pid, el);
+      if(el.muted && !deafened && !gain) el.muted = false;
       const want = el._bnetForceDefault ? "" : desiredSinkId();
-      const sinkWrong = typeof el.setSinkId === "function" && normSink(el.sinkId) !== want;
+      const sinkWrong = !gain && typeof el.setSinkId === "function" && normSink(el.sinkId) !== want;
       if(sinkWrong) applySinkTo(el, true);
-      if(el.paused && !el._bnetBlocked) playRemoteAudio(el);
+      if(el.paused && !el._bnetBlocked) playRemoteAudio(el, pid);
       const a = speakAnalysers.get(pid);
       const voiceArriving = !!(a && a.level > .016 && Date.now() < a.until + 600);
       if(!voiceArriving || deafened){ el._bnetBadTicks = 0; el._bnetStallTicks = 0; el._bnetLastTime = el.currentTime; return; }
       const stalled = !el.paused && el._bnetLastTime >= 0 && Math.abs(el.currentTime - el._bnetLastTime) < .05;
       el._bnetStallTicks = stalled ? (el._bnetStallTicks || 0) + 1 : 0;
       el._bnetLastTime = el.currentTime;
-      const inaudible = el.paused || el.muted || el.volume < .5 || el._bnetBlocked || sinkWrong || el._bnetStallTicks >= 2;
+      const effVol = gain ? gain.gain.gain.value : el.volume;
+      const inaudible = el.paused || (el.muted && !gain) || (userVolumeFor(pid) >= 50 && effVol < .5) || el._bnetBlocked || sinkWrong || el._bnetStallTicks >= 2;
       el._bnetBadTicks = inaudible ? (el._bnetBadTicks || 0) + 1 : 0;
       if(el._bnetBadTicks >= 2){
         el._bnetBadTicks = 0; el._bnetStallTicks = 0;
@@ -6655,10 +6905,13 @@ function renderDiag(rows, info){
     const el = remoteAudioEls.get(pid);
     const recvVoice = d.hasPrev && (d.inEnergyRate != null ? d.inEnergyRate >= .00015 : d.inRate >= 1000);
     const recvSilence = d.hasPrev && !recvVoice;
+    const gainNode = remoteGainNodes.get(pid);
     const elTxt = !el ? "sem canal de reprodução ❌"
       : el.paused ? "reprodução PAUSADA ❌ (toca na tela / botão Tocar pra ouvir)"
-      : el.muted ? "reprodução MUTADA ❌" + (deafened ? " (fone silenciado por você)" : "")
-      : "tocando ✅ vol " + Math.round(el.volume * 100) + "% · saída " + (normSink(el.sinkId) ? "personalizada" : "padrão");
+      : (el.muted && !gainNode) ? "reprodução MUTADA ❌" + (deafened ? " (fone silenciado por você)" : "")
+      : "tocando ✅ volume dele pra você " + userVolumeFor(pid) + "%" +
+        (gainNode ? " (ganho WebAudio)" : "") +
+        " · saída " + ((gainNode ? desiredSinkId() : normSink(el.sinkId)) ? "personalizada" : "padrão");
     push("📥 Recebendo a voz dele: " + (!d.hasPrev ? "medindo…"
         : recvVoice ? "SIM ✅ " + fmtRate(d.inRate)
         : recvSilence ? "SÓ SILÊNCIO ❌ " + fmtRate(d.inRate) + " (se ele está falando, a voz dele não está chegando aqui)"
@@ -6667,8 +6920,9 @@ function renderDiag(rows, info){
       (st.inLevel != null ? " · nível " + Math.round(st.inLevel * 100) + "%" : "") +
       " · trilha " + (!rt ? "AUSENTE ❌" : rt.readyState + (rt.muted ? "/muda pelo sistema" : "") + (rt.enabled ? "" : "/desligada")) +
       " · " + elTxt,
-      recvVoice && el && !el.paused && !el.muted ? "ok" : recvSilence || !rt ? "bad" : "warn");
+      recvVoice && el && !el.paused && (!el.muted || gainNode) ? "ok" : recvSilence || !rt ? "bad" : "warn");
   });
+  if(desiredSinkId()) push("🎵 Música: toque e bip vão pra saída escolhida; o player do YouTube (link/cinema) toca na saída PADRÃO do sistema — se a música do link não sair, confere a saída padrão do Windows. 🔊", "warn");
   push("Fala por uns 5 segundos com isto aberto e manda print dos DOIS aparelhos — comparando 📤 de um com 📥 do outro dá pra ver onde o som para.", "dhint");
   diagText = lines.join("\n");
   body.innerHTML = html.join("");
@@ -6899,6 +7153,7 @@ function renderTiles(){
 }
 function updateCallUI(){
   renderTiles();
+  if(typeof renderUserVolumes === "function") renderUserVolumes();
   const n = mediaCalls.size;
   const inGroupVoice = roomState==="on" && roomKind==="grupo";
   const inDmCall = roomKind==="dm" && (roomState==="on" || roomState==="wait");
@@ -7003,7 +7258,7 @@ function toggleCallPanel(panelSel, btnSel){
   if(typeof fitTiles === "function") fitTiles();
   return opening;
 }
-$("#ctlCallSettings").onclick = ()=> toggleCallPanel("#callSettingsPanel", "#ctlCallSettings");
+$("#ctlCallSettings").onclick = ()=>{ if(typeof renderUserVolumes === "function") renderUserVolumes(); toggleCallPanel("#callSettingsPanel", "#ctlCallSettings"); };
 $("#ctlCallFun").onclick = ()=> toggleCallPanel("#callFunPanel", "#ctlCallFun");
 $("#ctlDevices").onclick = async ()=>{
   const menu = $("#deviceMenu");
@@ -7046,8 +7301,9 @@ async function applySpeakerphone(){
     try{ await bridge.setSpeakerphone({ on: speakerOn }); return true; }
     catch(e){ console.warn("Viva-voz Android", e); return false; }
   }
-  remoteAudioEls.forEach(el=> applySinkTo(el, true));
+  remoteAudioEls.forEach((el, pid)=>{ el._bnetForceDefault = false; if(!applyRemoteAudioLevel(pid, el)) applySinkTo(el, true); });
   const sv = $("#screenVideo"); if(sv) applySinkTo(sv, true);
+  applyMusicOutputRouting();
   return !!desiredSinkId();
 }
 async function restoreSpeakerphone(){
@@ -7156,8 +7412,9 @@ function setAudioOutput(deviceId, label){
   if(audioOutId && audioOutId !== "default" && !deviceList.audiooutput.some(d=> d.deviceId === audioOutId))
     deviceList.audiooutput.push({ deviceId:audioOutId, kind:"audiooutput", label:audioOutLabel, groupId:"" });
   if(devicePrefs.outId !== audioOutId){ devicePrefs.outId = audioOutId; saveDevicePrefs(); refreshDeviceSelects(); }
-  remoteAudioEls.forEach(el=>{ el._bnetForceDefault = false; el._bnetSinkFallbackTried = false; applySinkTo(el, true); });
+  remoteAudioEls.forEach((el, pid)=>{ el._bnetForceDefault = false; el._bnetSinkFallbackTried = false; if(!applyRemoteAudioLevel(pid, el)) applySinkTo(el, true); });
   const sv = $("#screenVideo"); if(sv){ sv._bnetForceDefault = false; applySinkTo(sv, true); }
+  applyMusicOutputRouting();
 }
 function toggleAudioOutMenu(outs){
   const menu = $("#audioOutMenu");
@@ -8340,6 +8597,9 @@ function ensureRingAudio(which){
   if(!a){
     a = new Audio();
     a.preload = "auto"; a.playsInline = true;
+    a.dataset.bnetMusic = "1";
+    a.style.display = "none";
+    if(document.body) document.body.appendChild(a);
     if(which === "in") ringAudioIn = a; else ringAudioOut = a;
   }
   const src = ringSrc(which);
@@ -8358,6 +8618,7 @@ function primeRingAudio(){
     if(ringActive[which] || ringPrimed[which] || !ringSrc(which)) return;
     const a = ensureRingAudio(which);
     try{
+      applySinkTo(a, true);
       a.muted = true; a.volume = 0;
       const p = a.play();
       const done = ()=>{ if(!ringActive[which]){ try{ a.pause(); a.currentTime = 0; }catch(e){} } a.muted = false; a.volume = ringVolume(); ringPrimed[which] = true; };
@@ -8393,6 +8654,7 @@ function playRingAudio(which){
     /* desenho do Miguel: toque de 1s, cooldown de 3s, repete
        dentro dos 30s da chamada (toca em 0s, 4s, 8s, … 28s) */
     a.loop = false; a.muted = false; a.volume = ringVolume();
+    applySinkTo(a, true); /* toque na mesma saída das vozes (PC) */
     ringActive[which] = true;
     try{ a.currentTime = 0; }catch(e){}
     a.onended = ()=>{
@@ -10933,7 +11195,7 @@ $("#userMic").onclick = ()=>{
 };
 $("#userDeafen").onclick = ()=>{
   deafened = !deafened;
-  remoteAudioEls.forEach(el=>{ el.muted = deafened; if(!deafened) playRemoteAudio(el); });
+  remoteAudioEls.forEach((el, pid)=>{ applyRemoteAudioLevel(pid, el); if(!deafened) playRemoteAudio(el, pid); });
   const sv = $("#screenVideo");
   if(sv && sv.srcObject && !sharingScreen){ sv.muted = deafened; if(!deafened) playRemoteVideo(sv, true); }
   if(deafened && inCall && localStream && localStream.getAudioTracks()[0] && localStream.getAudioTracks()[0].enabled) $("#ctlMute").click();
@@ -12473,6 +12735,8 @@ function secretMusicVolume(elapsedMs){
 function playSecretMusic(startedAt, by){
   stopSecretMusic(true);
   const el = document.createElement("audio");
+  el.dataset.bnetMusic = "1";
+  el.dataset.bnetSecret = "1";
   el.src = SECRET_MUSIC_SRC;
   el.loop = true;
   el.preload = "auto";
@@ -12482,6 +12746,7 @@ function playSecretMusic(startedAt, by){
   });
   el.volume = secretMusicVolume(Date.now() - startedAt);
   document.body.appendChild(el);
+  applySinkTo(el, true); /* mesma saída escolhida das vozes (PC) */
   secretMusic = { el, startedAt, by, timer:null };
   const tryPlay = ()=>{ const p = el.play(); if(p && p.catch) p.catch(()=>{}); };
   tryPlay();
