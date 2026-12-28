@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-28.3">
+<meta name="bnet-version" content="2026-12-28.4">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1168,6 +1168,16 @@ mark.bnet-mark{background:#f5c542;color:#1a1633;border-radius:4px;padding:0 2px}
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #callFunPanel .cinema-result .cr-meta{color:rgba(255,255,255,.68);font-size:12px;font-weight:700;margin-top:4px}
 #callFunPanel .cinema-search-status{color:rgba(255,255,255,.78);font-weight:700;font-size:13px;padding:10px}
+.filecard{display:flex;align-items:center;gap:10px;margin-top:6px;background:rgba(0,0,0,.22);
+  border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 11px;max-width:340px}
+.filecard .fic{font-size:26px;flex:none}
+.filecard .fmain{flex:1;min-width:0}
+.filecard .fname{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filecard .fmeta{color:var(--muted);font-size:12px;font-weight:700}
+.filecard .fdl{flex:none;border:0;border-radius:99px;background:var(--coral,#f0476b);color:#fff;
+  font-weight:900;font-size:13px;padding:8px 13px;min-height:38px;cursor:pointer}
+.deletedmsg{color:var(--muted);font-style:italic;font-weight:700}
+.editchip{color:var(--muted);font-size:11px;font-weight:700}
 .msg .ytlinkcard .ytbtns{display:flex;flex-direction:column;gap:8px}
 /* ===== 27/12: menu Ajuda! nas configurações ===== */
 .teamcrest{width:15px;height:15px;object-fit:contain;vertical-align:-2px;margin-left:4px}
@@ -1667,6 +1677,8 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <li><b>🖥️ Tela compartilhada opcional:</b> igual ao cinema — a tela de quem compartilha NÃO abre pra todo mundo. No quadradinho de quem está compartilhando aparece “ver tela”; só quem clica entra pra ver (dentro é só a tela e um ✕ pra sair). Quem não clica continua na call normal, sem a tela ocupando e sem ouvir o som dela.</li>
             <li><b>🎉 FUN e ⚙️ Config.:</b> na call, reações, minigames e cinema ficam no FUN; viva-voz, popup, aparelhos, qualidade da tela e o volume de cada usuário (barrinha de 0% a 200%, salvo por pessoa neste aparelho) ficam nas Configurações. O som da tela compartilhada fica no menu do botão Tela.</li>
             <li><b>Aparelhos:</b> trocar câmera, microfone ou saída vale na hora, sem sair da chamada, e a escolha fica salva neste aparelho (PC e celular têm escolhas separadas).</li>
+            <li><b>📎 Arquivos:</b> no botão Arquivo do chat (grupo e privada) dá pra mandar qualquer arquivo — PDF, ZIP, MP3, documento — de até <b>600 KB</b>. Quem recebe toca em Baixar e o arquivo desce de verdade, com o nome original. Maior que isso não vai (o banco da BNET não é lugar de arquivo grande).</li>
+            <li><b>✏️ Editar e apagar:</b> passa o mouse/toca na tua mensagem: ✏️ edita (fica marcado “editada”) e 🗑️ apaga pra todo mundo (fica “Mensagem apagada” no lugar). Dono/mod continua podendo apagar mensagem dos outros no grupo.</li>
             <li><b>Figurinhas:</b> cria de uma imagem do aparelho; fica salva neste aparelho pra reusar. Toca numa figurinha pra enviar, ✕ apaga da coleção.</li>
             <li><b>Popup:</b> o popup da call sai da janela do app (Android: overlay por cima dos outros apps; PC: janela do programa; navegador Chrome/Edge: PiP). Fechar o popup não sai da call.</li>
             <li><b>⚽ Time:</b> em Editar perfil, “Que time você torce?” tem os 156 clubes das Séries A, B, C e D do Brasileirão com o escudo real — busca pelo nome. O escudinho aparece do lado do seu nome no chat, nos membros e na call.</li>
@@ -1810,8 +1822,10 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <button type="button" id="dmPollBtn" title="Criar enquete na conversa">📊 Enquete</button>
           <button type="button" id="dmVoiceBtn" title="Gravar recado de voz (até 1 min)">🎙️ Voz</button>
           <button type="button" id="dmStickerBtn" title="Minhas figurinhas">🖼️ Figurinhas</button>
+          <button type="button" id="dmFileBtn" title="Enviar arquivo (PDF, ZIP, MP3… até 600 KB)">📎 Arquivo</button>
         </div>
         <div class="replybar" id="dmReplyBar" hidden></div>
+        <div class="replybar" id="dmEditBar" hidden></div>
         <div class="voicebar" id="dmVoiceBar" hidden></div>
         <div class="chatpanel" id="dmPollPanel" hidden>
           <h4>📊 Nova enquete</h4>
@@ -1837,6 +1851,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
         </form>
         <input type="file" id="dmPhoto" class="hiddenfile" accept="image/*">
         <input type="file" id="dmStickerFile" class="hiddenfile" accept="image/*">
+        <input type="file" id="dmFile" class="hiddenfile">
       </div>
     </section>
 
@@ -1867,8 +1882,10 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <button type="button" id="groupVoiceBtn" title="Gravar recado de voz (até 1 min)">🎙️ Voz</button>
           <button type="button" id="groupStickerBtn" title="Minhas figurinhas">🖼️ Figurinhas</button>
           <button type="button" id="groupEventBtn" title="Agendar um rolê com confirmação">📅 Rolê</button>
+          <button type="button" id="groupFileBtn" title="Enviar arquivo (PDF, ZIP, MP3… até 600 KB)">📎 Arquivo</button>
         </div>
         <div class="replybar" id="groupReplyBar" hidden></div>
+        <div class="replybar" id="groupEditBar" hidden></div>
         <div class="voicebar" id="groupVoiceBar" hidden></div>
         <div class="chatpanel" id="groupPollPanel" hidden>
           <h4>📊 Nova enquete</h4>
@@ -1894,6 +1911,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
         </form>
         <input type="file" id="groupPhoto" class="hiddenfile" accept="image/*">
         <input type="file" id="groupStickerFile" class="hiddenfile" accept="image/*">
+        <input type="file" id="groupFile" class="hiddenfile">
       </div>
     </section>
 
@@ -2743,7 +2761,7 @@ let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let screenWatchPid = ""; /* tela remota que EU escolhi ver (opcional, igual cinema) */
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-28.3";
+const BNET_VERSION = "2026-12-28.4";
 const BNET_UPDATED = "28/12/2026";
 /* Toque da ligação privada: MP3 do Miguel embutido abaixo
    (1,04s, loop até fechar os 30s da chamada ou atender/recusar).
@@ -8933,20 +8951,17 @@ function renderDmMessages(){
       '<div class="msg'+(mine?" mine":"")+'" data-mid="'+esc(m.id)+'">' + avatarHTML(m.author,"sm") +
       '<div class="msgcol"><div class="bubble"><span class="who"><span class="nm">' + esc(mine ? "Você" : m.author.name) + teamBadgeHTML(m.author) + '</span>' +
       '<span class="when">' + new Date(m.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + "</span>" +
-      (m.pinned ? '<span class="pinchip">📌 fixada</span>' : "") + "</span>" +
-      quoteHTML(m) + esc(m.text) +
-      (safeImg(m.image) ? '<img class="msgimg" src="'+safeImg(m.image)+'" alt="Foto enviada por '+esc(m.author.name)+'">' : "") +
-      msgExtraHTML(m, "dm") +
+      (m.pinned && !m.deleted ? '<span class="pinchip">📌 fixada</span>' : "") +
+      (m.editedAt && !m.deleted ? ' <span class="editchip">(editada)</span>' : "") + "</span>" +
+      (m.deleted ? '<span class="deletedmsg">🚫 Mensagem apagada</span>' : quoteHTML(m) + esc(m.text)) +
+      (!m.deleted && safeImg(m.image) ? '<img class="msgimg" src="'+safeImg(m.image)+'" alt="Foto enviada por '+esc(m.author.name)+'">' : "") +
+      (m.deleted ? "" : msgExtraHTML(m, "dm")) +
       "</div></div>" +
       '<div class="msgtools">' + msgToolsExtraHTML(m) +
-      (mine ? '<button type="button" data-dmdel="'+esc(m.id)+'" aria-label="Apagar mensagem" title="Apagar mensagem">🗑️</button>' : "") +
       "</div></div>";
   }).join("");
   bindMsgExtras(box, "dm");
-  box.querySelectorAll("[data-dmdel]").forEach(b=> b.onclick = ()=> askConfirm("Apagar esta mensagem?", "Ela some da conversa pra vocês dois.", "Apagar mensagem", async ()=>{
-    try{ await FB.deleteDoc(FB.doc(fbDb, "dms", currentDmId, "messages", b.dataset.dmdel)); }
-    catch(e){ toast("Não consegui apagar: " + firestoreErrorMsg(e), true); }
-  }));
+
   const lastId = dmMessages[dmMessages.length-1].id;
   if(lastId !== lastDmMsgRendered){ lastDmMsgRendered = lastId; requestAnimationFrame(()=>{ box.scrollTop = box.scrollHeight; }); }
 }
@@ -9396,6 +9411,8 @@ $("#dmEmojiBtn").onclick = ()=>{
   if(bar.classList.contains("on")) $("#dmChatInput").focus();
 };
 $("#dmPhotoBtn").onclick = ()=> $("#dmPhoto").click();
+$("#dmFileBtn").onclick = ()=> $("#dmFile").click();
+$("#dmFile").onchange = e=>{ const f = e.target.files[0]; e.target.value = ""; handleChatFile("dm", f); };
 $("#dmPhoto").onchange = e=>{
   const f = e.target.files[0]; if(!f) return;
   resizeImage(f, 700, data=>{ dmMsgImage=data; const img=$("#dmMsgPreview"); img.src=data; img.style.display="block"; $("#dmChatInput").focus(); });
@@ -9403,6 +9420,10 @@ $("#dmPhoto").onchange = e=>{
 $("#dmChatForm").onsubmit = e=>{
   e.preventDefault();
   const v = $("#dmChatInput").value.trim();
+  if(editingMsg && editingMsg.kind === "dm"){
+    if(!v){ toast("A mensagem editada não pode ficar vazia."); return; }
+    $("#dmChatInput").value = ""; saveEditMsg("dm", v); return;
+  }
   if(!v && !dmMsgImage){ toast("Escreve uma mensagem ou escolhe uma foto."); return; }
   $("#dmChatInput").value = "";
   sendDmMessage(v);
@@ -9657,17 +9678,145 @@ function ytLinkCardHTML(m){
     '<button type="button" class="btn coral small" data-ytplay="' + esc(m.id) + '">' + label + "</button>" +
     '<button type="button" class="btn ghost small" data-ytcinema="' + esc(m.id) + '">' + cinLabel + "</button></div></div>";
 }
+
+/* ===== 28/12: arquivos em geral + editar/apagar mensagem =====
+   Arquivo vai embutido na mensagem (base64), limite 600 KB: o
+   documento do Firestore tem teto de 1 MB e base64 infla ~33%.
+   Firebase Storage existe no projeto, mas sem regras confirmadas
+   — embutir pequeno é a rota que funciona hoje sem passo novo.
+   Editar/apagar a própria: update do autor (regras já permitem);
+   apagar é "soft": fica Mensagem apagada no lugar. */
+const CHAT_FILE_MAX = 600 * 1024;
+function sanitizeChatFile(f){
+  if(!f || typeof f !== "object") return null;
+  const data = typeof f.data === "string" ? f.data : "";
+  const size = Number(f.size) || 0;
+  if(!data || data.length > 860000 || size <= 0 || size > CHAT_FILE_MAX) return null;
+  if(!/^data:[a-z0-9!#$&^_.+-]+\/[a-z0-9!#$&^_.+-]+(;[^;,]+)*;base64,[A-Za-z0-9+/=]+$/i.test(data)) return null;
+  return { name:cleanStr(f.name, 120) || "arquivo", size,
+    mime:cleanStr(f.mime, 80) || "application/octet-stream", data };
+}
+function fmtFileSize(n){
+  if(n < 1024) return n + " B";
+  if(n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0).replace(/\.0$/, "").replace(".", ",") + " KB";
+  return (n / 1048576).toFixed(1).replace(".", ",") + " MB";
+}
+function chatFileIcon(name, mime){
+  const ext = (String(name || "").split(".").pop() || "").toLowerCase();
+  if(ext === "pdf") return "📕";
+  if(["zip","rar","7z","tar","gz"].includes(ext)) return "🗜️";
+  if(["mp3","wav","ogg","m4a","flac"].includes(ext) || String(mime||"").startsWith("audio/")) return "🎵";
+  if(["mp4","mov","webm","mkv"].includes(ext) || String(mime||"").startsWith("video/")) return "🎬";
+  if(["doc","docx","odt","txt","md","rtf"].includes(ext)) return "📄";
+  if(["xls","xlsx","ods","csv"].includes(ext)) return "📊";
+  if(["ppt","pptx","odp"].includes(ext)) return "📽️";
+  if(String(mime||"").startsWith("image/")) return "🖼️";
+  return "📎";
+}
+function chatFileHTML(m){
+  const f = m.file;
+  return '<span class="filecard"><span class="fic" aria-hidden="true">' + chatFileIcon(f.name, f.mime) + '</span>' +
+    '<span class="fmain"><span class="fname">' + esc(f.name) + '</span><br>' +
+    '<span class="fmeta">' + fmtFileSize(f.size) + '</span></span>' +
+    '<button type="button" class="fdl" data-filedl="' + esc(m.id) + '" aria-label="Baixar ' + esc(f.name) + '">⬇️ Baixar</button></span>';
+}
+function downloadChatFile(f){
+  try{
+    const b64 = f.data.split(",")[1] || "";
+    const bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([bytes], { type:f.mime || "application/octet-stream" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = f.name || "arquivo";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=> URL.revokeObjectURL(url), 4000);
+  }catch(e){ toast("Não consegui baixar o arquivo 😬", true); }
+}
+function handleChatFile(kind, file){
+  if(!file) return;
+  if(file.size > CHAT_FILE_MAX){
+    toast("Arquivo grande demais: " + fmtFileSize(file.size) + ". O limite da BNET é 600 KB 😬", true);
+    return;
+  }
+  if(!file.size){ toast("Esse arquivo tá vazio 😬", true); return; }
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const data = String(reader.result || "");
+    const extra = { file:{ name:file.name || "arquivo", size:file.size,
+      mime:file.type || "application/octet-stream", data } };
+    if(!sanitizeChatFile(extra.file)){ toast("Não consegui ler esse arquivo 😬", true); return; }
+    const preview = "📎 " + extra.file.name;
+    if(kind === "dm") sendDmMessage("", extra, preview);
+    else sendGroupMessage("", extra, preview);
+  };
+  reader.onerror = ()=> toast("Não consegui ler esse arquivo 😬", true);
+  reader.readAsDataURL(file);
+}
+/* editar a própria mensagem: texto volta pra caixa, enviar salva */
+let editingMsg = null;
+function msgDocRef(kind, id){
+  return kind === "dm"
+    ? FB.doc(fbDb, "dms", currentDmId, "messages", id)
+    : FB.doc(fbDb, "groups", currentGroupId, "messages", id);
+}
+function renderEditBar(kind){
+  const bar = $(kind === "dm" ? "#dmEditBar" : "#groupEditBar");
+  if(!bar) return;
+  if(editingMsg && editingMsg.kind === kind){
+    bar.hidden = false;
+    bar.innerHTML = '<span>✏️ Editando mensagem — enviar salva a edição</span>' +
+      '<button type="button" class="btn ghost small" data-editcancel>Cancelar</button>';
+    const c = bar.querySelector("[data-editcancel]");
+    if(c) c.onclick = ()=> cancelEditMsg(kind);
+  }else{ bar.hidden = true; bar.innerHTML = ""; }
+}
+function startEditMsg(kind, m){
+  editingMsg = { kind, id:m.id };
+  const input = $(kind === "dm" ? "#dmChatInput" : "#groupChatInput");
+  if(input){ input.value = m.text || ""; input.focus(); }
+  renderEditBar(kind);
+}
+function cancelEditMsg(kind){
+  editingMsg = null;
+  const input = $(kind === "dm" ? "#dmChatInput" : "#groupChatInput");
+  if(input) input.value = "";
+  renderEditBar(kind);
+}
+async function saveEditMsg(kind, text){
+  const target = editingMsg;
+  editingMsg = null; renderEditBar(kind);
+  try{
+    await bnetWriteTimeout(FB.updateDoc(msgDocRef(kind, target.id),
+      { text:text.slice(0, 500), editedAt:Date.now() }));
+    toast("Mensagem editada ✏️");
+  }catch(e){ toast("Não consegui editar: " + firestoreErrorMsg(e), true); }
+}
+async function softDeleteMsg(kind, id){
+  try{
+    await bnetWriteTimeout(FB.updateDoc(msgDocRef(kind, id), {
+      deleted:true, deletedAt:Date.now(), text:"", image:"", sticker:"",
+      voice:null, poll:null, file:null, quote:null, pinned:false }));
+    if(editingMsg && editingMsg.id === id) cancelEditMsg(kind);
+    toast("Mensagem apagada pra todo mundo 🗑️");
+  }catch(e){ toast("Não consegui apagar: " + firestoreErrorMsg(e), true); }
+}
 function msgExtraHTML(m, kind){
   let h = "";
   if(m.sticker) h += '<img class="stickerimg" src="' + m.sticker + '" alt="Figurinha enviada por ' + esc(m.author.name) + '">';
   if(m.voice) h += '<span class="voiceplayer">🎙️<audio controls preload="none" src="' + m.voice.audio +
     '"></audio><span class="vdur">' + fmtDur(m.voice.dur) + "</span></span>";
+  if(m.file) h += chatFileHTML(m);
   if(m.poll) h += pollHTML(m);
   if(kind === "group") h += ytLinkCardHTML(m);
   return h;
 }
 function msgToolsExtraHTML(m){
-  return '<button type="button" data-reply="' + esc(m.id) + '" aria-label="Responder citando" title="Responder citando">↩️</button>' +
+  const mine = fbUser && m.authorUid === fbUser.uid;
+  return (mine && m.text && !m.deleted
+      ? '<button type="button" data-editmsg="' + esc(m.id) + '" aria-label="Editar mensagem" title="Editar mensagem">✏️</button>' : "") +
+    (mine && !m.deleted
+      ? '<button type="button" data-softdel="' + esc(m.id) + '" aria-label="Apagar mensagem pra todo mundo" title="Apagar pra todo mundo">🗑️</button>' : "") +
+    '<button type="button" data-reply="' + esc(m.id) + '" aria-label="Responder citando" title="Responder citando">↩️</button>' +
     '<button type="button" data-pin="' + esc(m.id) + '" aria-label="' +
     (m.pinned ? "Desafixar mensagem" : "Fixar mensagem") + '" title="' +
     (m.pinned ? "Desafixar" : "Fixar") + '">📌</button>';
@@ -9684,6 +9833,18 @@ function bindMsgExtras(box, kind){
     votePoll(kind, b.dataset.pvote.slice(0, sep), Number(b.dataset.pvote.slice(sep + 1)));
   });
   box.querySelectorAll("[data-pclose]").forEach(b=> b.onclick = ()=> closePoll(kind, b.dataset.pclose));
+  box.querySelectorAll("[data-filedl]").forEach(b=> b.onclick = ()=>{
+    const m = chatMsgList(kind).find(x=>x.id === b.dataset.filedl);
+    if(m && m.file) downloadChatFile(m.file);
+  });
+  box.querySelectorAll("[data-editmsg]").forEach(b=> b.onclick = ()=>{
+    const m = chatMsgList(kind).find(x=>x.id === b.dataset.editmsg);
+    if(m) startEditMsg(kind, m);
+  });
+  box.querySelectorAll("[data-softdel]").forEach(b=> b.onclick = ()=>{
+    askConfirm("Apagar esta mensagem?", "Ela some pra todo mundo e fica “Mensagem apagada” no lugar.", "Apagar pra todo mundo",
+      ()=> softDeleteMsg(kind, b.dataset.softdel));
+  });
   box.querySelectorAll("[data-ytplay]").forEach(b=> b.onclick = ()=>{
     const m = chatMsgList(kind).find(x=>x.id === b.dataset.ytplay);
     if(m) playLinkFromMessage(m);
@@ -10006,7 +10167,8 @@ function sanitizeGroupMsg(id, d){
     quote: sanitizeQuote(d.quote), pinned: !!d.pinned,
     pinnedBy: cleanStr(d.pinnedBy, 64), pinnedAt: Number(d.pinnedAt) || 0,
     poll: sanitizePoll(d.poll), voice: sanitizeVoice(d.voice),
-    sticker: sanitizeSticker(d.sticker)
+    sticker: sanitizeSticker(d.sticker), file: sanitizeChatFile(d.file),
+    editedAt: Number(d.editedAt) || 0, deleted: !!d.deleted
   };
 }
 function groupAvatarHTML(g, cls){
@@ -10924,6 +11086,8 @@ $("#groupEmojiBtn").onclick = ()=>{
   if(bar.classList.contains("on")) $("#groupChatInput").focus();
 };
 $("#groupPhotoBtn").onclick = ()=> $("#groupPhoto").click();
+$("#groupFileBtn").onclick = ()=> $("#groupFile").click();
+$("#groupFile").onchange = e=>{ const f = e.target.files[0]; e.target.value = ""; handleChatFile("group", f); };
 $("#groupPhoto").onchange = e=>{
   const f = e.target.files[0]; if(!f) return;
   resizeImage(f, 700, data=>{
@@ -10940,6 +11104,10 @@ function clearGroupMsgPhoto(){
 $("#groupChatForm").onsubmit = e=>{
   e.preventDefault();
   const v = $("#groupChatInput").value.trim();
+  if(editingMsg && editingMsg.kind === "group"){
+    if(!v){ toast("A mensagem editada não pode ficar vazia."); return; }
+    $("#groupChatInput").value = ""; saveEditMsg("group", v); return;
+  }
   if(!v && !groupMsgImage){ toast("Escreve uma mensagem ou escolhe uma foto pro grupo."); return; }
   $("#groupChatInput").value = "";
   sendGroupMessage(v);
@@ -11006,15 +11174,16 @@ function renderGroupMessages(){
       '<div class="msg'+(mine?" mine":"")+'" data-mid="'+esc(m.id)+'">' + avatarHTML(m.author,"sm") +
       '<div class="msgcol"><div class="bubble"><span class="who"><span class="nm">' + esc(mine ? "Você" : m.author.name) + teamBadgeHTML(m.author) + '</span>' +
       '<span class="when">' + new Date(m.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + "</span>" +
-      (m.pinned ? '<span class="pinchip">📌 fixada</span>' : "") + "</span>" +
-      quoteHTML(m) + esc(m.text) +
-      (safeImg(m.image) ? '<img class="msgimg" src="'+safeImg(m.image)+'" alt="Foto enviada por '+esc(m.author.name)+'">' : "") +
-      msgExtraHTML(m, "group") +
+      (m.pinned && !m.deleted ? '<span class="pinchip">📌 fixada</span>' : "") +
+      (m.editedAt && !m.deleted ? ' <span class="editchip">(editada)</span>' : "") + "</span>" +
+      (m.deleted ? '<span class="deletedmsg">🚫 Mensagem apagada</span>' : quoteHTML(m) + esc(m.text)) +
+      (!m.deleted && safeImg(m.image) ? '<img class="msgimg" src="'+safeImg(m.image)+'" alt="Foto enviada por '+esc(m.author.name)+'">' : "") +
+      (m.deleted ? "" : msgExtraHTML(m, "group")) +
       "</div>" + (reacts ? '<div class="reacts">'+reacts+"</div>" : "") + "</div>" +
       '<div class="msgtools">' +
       ["❤️","😂","🔥"].map(e=>'<button type="button" data-greact="'+esc(m.id)+"|"+e+'" aria-label="Reagir com '+e+'">'+e+"</button>").join("") +
       msgToolsExtraHTML(m) +
-      (canDelete ? '<button type="button" data-gdelmsg="'+esc(m.id)+'" aria-label="Apagar mensagem" title="Apagar mensagem">🗑️</button>' : "") +
+      (canDelete && !mine && !m.deleted ? '<button type="button" data-gdelmsg="'+esc(m.id)+'" aria-label="Apagar mensagem" title="Apagar mensagem">🗑️</button>' : "") +
       "</div></div>";
   }).join("");
   bindMsgExtras(box, "group");
