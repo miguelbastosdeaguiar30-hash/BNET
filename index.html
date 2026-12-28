@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-27.7">
+<meta name="bnet-version" content="2026-12-27.8">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1120,6 +1120,9 @@ mark.bnet-mark{background:#f5c542;color:#1a1633;border-radius:4px;padding:0 2px}
   border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px;max-height:none;overflow:visible}
 #soundPanel .diagpanel{width:auto;margin:10px 0 0}
 #soundPanel .diagrow{display:flex;justify-content:center;margin-top:10px}
+#musicBlockedBtn{position:absolute;top:56px;left:50%;transform:translateX(-50%);z-index:31;border:0;border-radius:99px;background:#f0476b;color:#fff;font-weight:900;font-size:15px;padding:12px 20px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:bnetMusicPulse 1.2s ease-in-out infinite;max-width:calc(100% - 24px)}
+#musicSinkHint{display:none;margin:10px 0 0;background:rgba(240,71,107,.16);border:1px solid rgba(240,71,107,.55);border-radius:12px;padding:10px 12px;color:#fff;font-size:13.5px;font-weight:700;line-height:1.55;text-align:left}
+#musicSinkHint button{margin-top:8px}
 #soundEmpty{color:rgba(255,255,255,.75);font-weight:700;font-size:13.5px;line-height:1.45}
 .musicind-call.idle{background:rgba(255,255,255,.12);animation:none}
 .musicind-call.open{background:rgba(35,165,90,.45)}
@@ -1628,7 +1631,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <li><b>Grupos:</b> ficam nos ícones da barrinha esquerda, sempre visíveis. O ＋ cria um grupo ou entra com código em “🔑 Já tem um grupo?”. Cada grupo tem canais de texto (#chat-de-texto, #novidades, #memes) e 5 canais de voz (🔊 Voz 1 a 5).</li>
             <li><b>Canais e tópicos:</b> os canais moram em tópicos (categorias) do grupo — “Canais de texto” e “Canais de voz” são os tópicos padrão. Dono/mod toca no ＋ pequeno no canto de um tópico pra criar canal (escolhe se é de texto ou de voz, o nome, o ícone e em qual tópico ele aparece), editar os canais daquele tópico, editar o tópico ou criar um tópico novo. Apagar um tópico não apaga os canais: eles voltam pros tópicos padrão.</li>
             <li><b>Call:</b> chat de voz mora dentro de um grupo — clica num canal 🔊 Voz pra entrar direto, sem código e sem aceitar ligação. Quem do grupo clicar no canal entra direto também.</li>
-            <li><b>🎵 Música na call:</b> cola um link do YouTube no chat do grupo e toca em “Tocar na call” (ou “Entrar na Voz e tocar”). Toca sincronizado só naquele canal, pelo player oficial do YouTube, sem precisar do bot. Todo mundo pode pôr música na fila; só adm/mod pula ou para. O 🔊 no topo da call abre a caixinha de som: lá dentro ficam a música (Ouvindo/Pular/Parar) e o diagnóstico do áudio. O 🔊 na lista de canais muta a música só pra você.</li>
+            <li><b>🎵 Música na call:</b> cola um link do YouTube no chat do grupo e toca em “Tocar na call” (ou “Entrar na Voz e tocar”). Toca sincronizado só naquele canal, pelo player oficial do YouTube, sem precisar do bot. Todo mundo pode pôr música na fila; só adm/mod pula ou para. O 🔊 no topo da call abre a caixinha de som: lá dentro ficam a música (Ouvindo/Pular/Parar) e o diagnóstico do áudio. O 🔊 na lista de canais muta a música só pra você. Se a música não sair no PC, aparece um botão ▶️ Tocar a música na tela da call; dentro da caixinha 🔊 tem o passo a passo da saída padrão do Windows (o player do YouTube só toca nela) e um botão pra testar essa saída com um bip.</li>
             <li><b>🍿 Modo cinema:</b> cola o link no chat do grupo e toca em “🍿 Cinema”, ou usa o campo no 🎉 FUN da call. Embaixo do nome de quem abriu, dentro do quadradinho dela, aparece “ver resenha” — quem clica assiste junto, sincronizado. Quem abriu e adm/mod podem parar; sair do cinema volta pra grade.</li>
             <li><b>🎉 FUN e ⚙️ Config.:</b> na call, reações, minigames e cinema ficam no FUN; viva-voz, popup, aparelhos, qualidade da tela e o volume de cada usuário (barrinha de 0% a 200%, salvo por pessoa neste aparelho) ficam nas Configurações. O som da tela compartilhada fica no menu do botão Tela.</li>
             <li><b>Aparelhos:</b> trocar câmera, microfone ou saída vale na hora, sem sair da chamada, e a escolha fica salva neste aparelho (PC e celular têm escolhas separadas).</li>
@@ -1872,6 +1875,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <button class="musicind-call" id="callMusicInd" type="button" style="display:none" aria-expanded="false" aria-label="Caixinha de som: música e diagnóstico do áudio" title="Caixinha de som — música e diagnóstico">🔊</button>
           <div class="sub" id="callSub"></div>
         </div>
+        <button id="musicBlockedBtn" type="button" style="display:none">▶️ Tocar a música</button>
         <div id="soundPanel" aria-label="Caixinha de som da chamada">
           <p class="sp-title">🔊 Caixinha de som</p>
           <div id="soundEmpty">Nenhuma música tocando agora.</div>
@@ -1879,6 +1883,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <div id="botMusicTitle" style="color:#fff;font-weight:600;margin:0 0 8px"></div>
             <div id="botMusicPlayer" style="aspect-ratio:16/9;width:100%;border-radius:10px;overflow:hidden;background:#000"></div>
             <button class="btn coral" id="botMusicPlay" type="button" style="display:none;margin:10px auto 0">▶️ Tocar a música</button>
+            <div id="musicSinkHint" role="status"></div>
             <div id="botMusicQueue" style="display:none;color:rgba(255,255,255,.85);font-size:13px;font-weight:700;margin:8px 0 0;line-height:1.45"></div>
             <div id="botMusicControls" style="display:none;gap:8px;justify-content:center;margin:10px 0 0;flex-wrap:wrap">
               <button class="btn ghost small" id="botMusicMute" type="button">🔊 Ouvindo</button>
@@ -2688,7 +2693,7 @@ let remoteScreenCall = null, sharingScreen = false, inCall = false, callKind = "
 let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-27.7";
+const BNET_VERSION = "2026-12-27.8";
 const BNET_UPDATED = "27/12/2026";
 /* Toque da ligação privada: MP3 do Miguel embutido abaixo
    (1,04s, loop até fechar os 30s da chamada ou atender/recusar).
@@ -4630,6 +4635,7 @@ function roomDisplay(){ return roomKind==="grupo" ? roomGroupName + " · " + voi
    player OFICIAL do YouTube, sincronizado pelo startedAt — o bot não
    transmite áudio (a rede dele não deixa WebRTC sair). */
 let botMusicKey = "", botMusicPlayer = null, botMusicReady = false, botMusicApiLoading = false, botMusicDriftTimer = null, musicSinkWarned = false;
+let musicWatchTimer = null, musicBlockedSince = 0, musicPanelAutoOpenedKey = "";
 /* "Mostrar vídeo do Muse?" (configurações): padrão ligado; desligado
    esconde só o vídeo neste aparelho, a música continua sincronizada. */
 let showMuseVideo = true;
@@ -5105,6 +5111,116 @@ function syncCinema(forcePlay){
    YouTube (link/cinema) volta a tocar desmutado no volume certo,
    e o elemento local pausado tenta de novo. Sem gesto, o botão
    "Tocar a música" ficava escondido dentro da caixinha fechada. */
+
+/* ===== 27/12 (.8): música de link muda no PC =====
+   A checagem antiga rodava UMA vez aos 2,5s: se o player ainda
+   estava "carregando" (estado 3) ela desistia, e player tocando
+   MUTADO contava como sucesso. Qualquer clique ainda escondia o
+   botão "Tocar" sem confirmar que o som saiu. Agora um vigia
+   confere a cada 2s: tocando de verdade = estado 1, desmutado,
+   volume > 0. Se não, tenta desmutar/tocar e mostra botão bem
+   visível FORA da caixinha (dentro dela ele ficava escondido). */
+function musicAudible(){
+  if(!botMusicPlayer || !botMusicReady || !botMusicKey) return false;
+  try{
+    if(botMusicPlayer.getPlayerState() !== 1) return false;
+    if(botMusicPlayer.isMuted && botMusicPlayer.isMuted()) return false;
+    if(botMusicPlayer.getVolume && botMusicPlayer.getVolume() <= 0) return false;
+    return true;
+  }catch(e){ return false; }
+}
+function showMusicBlocked(show){
+  const chip = $("#musicBlockedBtn"), b = $("#botMusicPlay");
+  if(chip) chip.style.display = show ? "block" : "none";
+  if(b) b.style.display = show ? "block" : "none";
+}
+function tryPlayMusicNow(){
+  const e = botMusicEntry(); if(!e || musicMuted) return;
+  try{
+    botMusicPlayer.unMute();
+    botMusicPlayer.setVolume(Math.max(50, e.music.volume || 50));
+    botMusicPlayer.playVideo();
+  }catch(err){}
+  setTimeout(()=>{ if(musicAudible()) showMusicBlocked(false); }, 700);
+}
+function musicSinkHintHtml(){
+  const chosen = (typeof desiredSinkId === "function" && desiredSinkId());
+  const label = (typeof audioOutLabel !== "undefined" && audioOutLabel) ? audioOutLabel : "";
+  if(musicMuted)
+    return "🔇 A música está <b>mutada só pra você</b> neste aparelho. Toca em <b>🔇 Mudo pra mim</b> aqui embaixo pra ouvir de novo.";
+  if(!chosen) return "";
+  return "🎵 <b>Não tá ouvindo a música?</b> As vozes vão pra saída que você escolheu" +
+    (label ? " (<b>" + esc(label) + "</b>)" : "") +
+    ", mas o player do YouTube <b>só toca na saída padrão do Windows</b> — ele não aceita a saída escolhida.<br>" +
+    "Pra ouvir: <b>1)</b> clica no alto-falante 🔊 perto do relógio do Windows; <b>2)</b> escolhe teu fone/caixa como saída; " +
+    "<b>3)</b> volta aqui e toca em ▶️ Tocar a música.<br>" +
+    "Ou aperta o botão abaixo: se <b>não ouvir o bip</b>, a saída padrão do Windows tá num aparelho mudo — é isso que tá segurando a música." +
+    '<br><button class="btn ghost small" id="musicTestDefault" type="button">🔊 Testar a saída padrão do Windows</button>';
+}
+function syncMusicSinkHint(){
+  const hint = $("#musicSinkHint"); if(!hint) return;
+  const e = botMusicEntry();
+  const html = e ? musicSinkHintHtml() : "";
+  if(!html){ hint.style.display = "none"; hint.innerHTML = ""; return; }
+  if(hint.innerHTML !== html){
+    hint.innerHTML = html;
+    const t = $("#musicTestDefault");
+    if(t) t.onclick = ()=>{
+      /* bip SEM setSinkId: sai pela saída padrão, igual ao YouTube */
+      try{
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = 880; g.gain.value = 0.25;
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.7);
+        o.onended = ()=>{ try{ ctx.close(); }catch(err){} };
+        toast("🔊 Bip enviado pra saída padrão do Windows — ouviu? Se não, ela tá num aparelho mudo.");
+      }catch(err){ toast("Não consegui testar a saída padrão 😬", true); }
+    };
+  }
+  hint.style.display = "block";
+}
+function musicWatchTick(){
+  const e = botMusicEntry();
+  if(!e || !botMusicKey){ showMusicBlocked(false); musicBlockedSince = 0; syncMusicSinkHint(); return; }
+  syncMusicSinkHint();
+  if(musicMuted){ showMusicBlocked(false); musicBlockedSince = 0; return; }
+  if(!botMusicPlayer || !botMusicReady){
+    /* player/API ainda carregando: dá 8s antes de pedir o clique */
+    if(!musicBlockedSince) musicBlockedSince = Date.now();
+    if(Date.now() - musicBlockedSince > 8000) showMusicBlocked(true);
+    return;
+  }
+  if(musicAudible()){ showMusicBlocked(false); musicBlockedSince = 0; return; }
+  let st = -1;
+  try{ st = botMusicPlayer.getPlayerState(); }catch(err){}
+  if(st === 0){ showMusicBlocked(false); return; } /* acabou: DJ avança */
+  if(!musicBlockedSince) musicBlockedSince = Date.now();
+  const waited = Date.now() - musicBlockedSince;
+  /* tenta sozinho primeiro (desmuta + volume + play) */
+  try{
+    botMusicPlayer.unMute();
+    botMusicPlayer.setVolume(Math.max(50, e.music.volume || 50));
+    if(st !== 3) botMusicPlayer.playVideo();
+  }catch(err){}
+  if(waited > 3500){
+    showMusicBlocked(true);
+    /* abre a caixinha uma vez por música pra instrução aparecer */
+    if(musicPanelAutoOpenedKey !== botMusicKey){
+      musicPanelAutoOpenedKey = botMusicKey;
+      const panel = $("#soundPanel");
+      if(panel && !panel.classList.contains("on") && typeof toggleSoundPanel === "function") toggleSoundPanel();
+    }
+  }
+}
+function startMusicWatch(){
+  if(musicWatchTimer) return;
+  musicWatchTimer = setInterval(musicWatchTick, 2000);
+}
+(function bindMusicBlockedBtn(){
+  const chip = $("#musicBlockedBtn");
+  if(chip) chip.onclick = ()=> tryPlayMusicNow();
+})();
 function resumeMusicPlayers(){
   try{
     if(botMusicPlayer && botMusicReady && botMusicKey && !musicMuted){
@@ -5118,7 +5234,7 @@ function resumeMusicPlayers(){
         botMusicPlayer.unMute();
         botMusicPlayer.setVolume(Math.max(50, e.music.volume || 50));
       }
-      const b = $("#botMusicPlay"); if(b) b.style.display = "none";
+      setTimeout(()=>{ if(musicAudible()) showMusicBlocked(false); }, 700);
     }
   }catch(e){}
   try{
@@ -5152,6 +5268,8 @@ function syncCallMusicInd(entry){
   if(!show) closeSoundPanel();
 }
 function stopBotMusicPlayer(){
+  showMusicBlocked(false); musicBlockedSince = 0; musicPanelAutoOpenedKey = "";
+  const hint = $("#musicSinkHint"); if(hint){ hint.style.display = "none"; hint.innerHTML = ""; }
   syncCallMusicInd(null);
   botMusicKey = "";
   clearInterval(botMusicDriftTimer); botMusicDriftTimer = null;
@@ -5200,10 +5318,12 @@ function syncBotMusic(){
     if(mu){ mu.onclick = ()=> toggleMusicMute(); }
     applyMusicMuteLabelOnly();
   }
+  startMusicWatch(); syncMusicSinkHint();
   if(key === botMusicKey){
-    if(botMusicPlayer && botMusicReady){ try{ botMusicPlayer.setVolume(m.volume); }catch(e){} }
+    if(botMusicPlayer && botMusicReady && !musicMuted){ try{ botMusicPlayer.setVolume(Math.max(50, m.volume || 50)); }catch(e){} }
     return;
   }
+  musicBlockedSince = 0; musicPanelAutoOpenedKey = ""; showMusicBlocked(false);
   botMusicKey = key;
   if(desiredSinkId() && !musicSinkWarned && !musicMuted){
     musicSinkWarned = true;
@@ -5235,26 +5355,11 @@ function syncBotMusic(){
         }
       }catch(e){}
     }, 1800);
-    /* autoplay bloqueado pelo navegador: botão pra tocar na mão */
-    setTimeout(()=>{
-      const b = $("#botMusicPlay");
-      if(!b || botMusicKey !== key) return;
-      let st = -1;
-      try{ st = botMusicPlayer.getPlayerState(); }catch(e){}
-      const blocked = !(st === 1 || st === 3);
-      b.style.display = blocked ? "block" : "none";
-      if(blocked && !musicMuted){
-        /* autoplay segurou: abre a caixinha pra o botão aparecer
-           (ele morava escondido atrás do painel fechado) */
-        const panel = $("#soundPanel");
-        if(panel && !panel.classList.contains("on") && typeof toggleSoundPanel === "function") toggleSoundPanel();
-        try{ botMusicPlayer.unMute(); botMusicPlayer.setVolume(Math.max(50, m.volume || 50)); }catch(e){}
-      }
-      b.onclick = ()=>{
-        try{ botMusicPlayer.unMute(); botMusicPlayer.setVolume(Math.max(50, m.volume || 50)); botMusicPlayer.playVideo(); }catch(e){}
-        b.style.display = "none";
-      };
-    }, 2500);
+    /* autoplay segurou? o vigia (musicWatchTick) confere a cada 2s
+       estado + mudo + volume e mostra o botão visível se precisar */
+    const b = $("#botMusicPlay");
+    if(b) b.onclick = ()=> tryPlayMusicNow();
+    setTimeout(()=>{ if(botMusicKey === key) musicWatchTick(); }, 2500);
   };
   if(botMusicPlayer && botMusicReady){ playIt(); }
   else if(window.YT && YT.Player){
@@ -5276,6 +5381,8 @@ function syncBotMusic(){
         onStateChange:(ev)=>{
           /* acabou: o DJ avança a fila (os outros só seguem o estado) */
           if(ev && ev.data === 0 && iAmLinkDj()) skipLinkMusic();
+          /* pausou/mutou no meio: vigia confere e pede o clique se for o caso */
+          if(ev && (ev.data === 2 || ev.data === 5)) setTimeout(musicWatchTick, 600);
         }
       }
     });
