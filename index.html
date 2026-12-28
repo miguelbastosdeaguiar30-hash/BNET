@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-28.5">
+<meta name="bnet-version" content="2026-12-28.6">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -2761,7 +2761,7 @@ let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let screenWatchPid = ""; /* tela remota que EU escolhi ver (opcional, igual cinema) */
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-28.5";
+const BNET_VERSION = "2026-12-28.6";
 const BNET_UPDATED = "28/12/2026";
 /* Toque da ligação privada: MP3 do Miguel embutido abaixo
    (1,04s, loop até fechar os 30s da chamada ou atender/recusar).
@@ -2797,7 +2797,7 @@ try{
   function safeToReload(){
     try{
       if(typeof inCall !== "undefined" && inCall) return false;
-      if(typeof roomState !== "undefined" && roomState !== "off") return false; /* entrando/na call: nao recarrega no meio */
+      if(typeof roomState !== "undefined" && (roomState === "wait" || roomState === "on")) return false; /* entrando/na call: nao recarrega no meio; erro/off pode atualizar (senao fica preso na versao velha) */
       if(window.__bnetSending > 0) return false; /* mensagem enviando: nao recarrega no meio */
       const a = document.activeElement;
       if(a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA") && a.value && a.value.trim()) return false;
@@ -2814,7 +2814,7 @@ try{
     lastCheck = now; checking = true;
     try{
       const url = location.href.split("?")[0].split("#")[0];
-      const r = await fetch(url, { cache:"no-store", headers:{ "Range":"bytes=0-2000" } });
+      const r = await fetch(url + "?v=" + now, { cache:"no-store", headers:{ "Range":"bytes=0-2000" } });
       if(!r.ok && r.status !== 206) return;
       const txt = await r.text();
       const m = /name="bnet-version" content="([^"]+)"/.exec(txt);
@@ -2828,7 +2828,7 @@ try{
       location.replace(url + "?v=" + now);
     }catch(e){} finally { checking = false; }
   }
-  setTimeout(checkNewVersion, 30000);
+  setTimeout(checkNewVersion, 5000);
   setInterval(checkNewVersion, 180000);
   document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) checkNewVersion(); });
 })();
@@ -5794,6 +5794,7 @@ function prewarmPeerSignaling(){
 }
 const hostIdFor = code => "rede-dos-amigos-sala-" + code;
 let watchdog = null;
+let entryGeneration = 0, lastPeerErrorType = "", lastHostIdTakenAt = 0;
 
 function setRoomState(s, msg){
   roomState = s;
@@ -5810,9 +5811,12 @@ function newPeer(id, relayOnly){
   /* relayOnly: forca tudo pelo TURN (tentativa avancada quando o caminho
      direto/UDP do navegador esta quebrado por NAT, VPN ou firewall) */
   const cfg = relayOnly ? Object.assign({}, ICE, { iceTransportPolicy:"relay" }) : ICE;
-  const p = new Peer(id, { config: cfg, debug: 0 });
+  const p = new Peer(id, { config: cfg, debug: 0, host:"0.peerjs.com", port:443, path:"/", secure:true });
+  p.__bnetDead = false;
   p.on("call", onIncomingCall);
   p.on("error", err=>{
+    if(p.__bnetDead) return; /* peer que EU destrui nao agenda retry nem derruba o peer novo */
+    lastPeerErrorType = (err && err.type) || "erro";
     console.warn("Peer error", err && err.type, err);
     if(err && err.type === "peer-unavailable" && roomKind==="dm" && dmJoining){
       /* quem ligou ainda está abrindo a sala: tenta de novo rapidinho */
@@ -5828,12 +5832,19 @@ function newPeer(id, relayOnly){
       return;
     }
     if(err && err.type === "peer-unavailable" && groupJoining && roomKind==="grupo"){
-      /* ninguém abriu a ligação do grupo ainda: eu abro */
+      /* ninguém abriu a ligação do grupo ainda: eu abro. Se o ID fixo
+         estava ocupado segundos atras e sumiu, pode ser meu socket
+         fantasma ainda liberando no servidor: respiro antes de reabrir
+         pra nao cair em unavailable-id de novo em loop. */
       clearTimeout(watchdog); groupJoining = false;
-      becomeGroupHost();
+      const gen = entryGeneration;
+      const waitMs = (Date.now() - lastHostIdTakenAt < 8000) ? 2500 : 0;
+      if(waitMs) setRoomWaitMsg("Abrindo o canal… esperando o servidor liberar o canal");
+      setTimeout(()=>{ if(gen === entryGeneration && roomState === "wait" && roomKind === "grupo" && pendingGroupObj) becomeGroupHost(); }, waitMs);
       return;
     }
     if(err && err.type === "unavailable-id" && roomKind==="grupo" && roomState==="wait" && !groupJoining){
+      lastHostIdTakenAt = Date.now();
       /* outro membro abriu a ligação do grupo ao mesmo tempo: entro nela */
       clearTimeout(watchdog);
       tryJoinGroupRoom();
@@ -5846,8 +5857,8 @@ function newPeer(id, relayOnly){
       clearTimeout(watchdog);
       if(roomKind === "grupo" && pendingGroupObj && groupRoomAttempts < 5 && !groupJoinExpired()){
         setRoomWaitMsg("O servidor de chamadas piscou — tentando de novo…");
-        const att = groupRoomAttempts;
-        setTimeout(()=>{ if(roomState === "wait" && roomKind === "grupo" && pendingGroupObj && groupRoomAttempts === att){
+        const att = groupRoomAttempts, gen = entryGeneration;
+        setTimeout(()=>{ if(gen === entryGeneration && roomState === "wait" && roomKind === "grupo" && pendingGroupObj && groupRoomAttempts === att){
           if(groupJoining) tryJoinGroupRoom(); else becomeGroupHost();
         }}, 2500);
         return;
@@ -5875,7 +5886,7 @@ function newPeer(id, relayOnly){
     }
   });
   p.on("disconnected", ()=>{
-    if(peer !== p || intentionalLeave) return;
+    if(p.__bnetDead || peer !== p || intentionalLeave) return;
     if(roomState === "wait") return; /* entrada em andamento: o handler de erro ja agendou refazer; reconnect aqui brigava com o peer novo e derrubava o socket (piscou em loop) */
     let tries = 0;
     const again = ()=>{
@@ -5889,6 +5900,7 @@ function newPeer(id, relayOnly){
   return p;
 }
 function cleanupPeer(){
+  entryGeneration++; /* invalida retry agendado por peer velho */
   clearTimeout(watchdog); clearTimeout(reconnectTimer);
   groupJoining = false;
   mediaCalls.forEach(c=>{ try{c.close();}catch(e){} }); mediaCalls.clear();
@@ -5900,7 +5912,7 @@ function cleanupPeer(){
   try{ if(hostConn) hostConn.close(); }catch(e){}
   guestConns.forEach(c=>{ try{c.close();}catch(e){} });
   guestConns.clear(); hostConn = null;
-  try{ if(peer) peer.destroy(); }catch(e){}
+  try{ if(peer){ peer.__bnetDead = true; peer.destroy(); } }catch(e){}
   peer = null; myPeerId = ""; isHost = false; pendingCreate = false;
 }
 let pendingCreate = false;
@@ -6163,8 +6175,8 @@ function handleData(d, fromPeer, conn){
         else { groupTokenCandidates = []; groupTokenIdx = 0; groupForceFreshToken = true; }
         groupTokenRetried = true;
         setRoomWaitMsg("Entrando no canal 🔊 Voz " + pendingVoiceChan + "… confirmando sua entrada");
-        const att = groupRoomAttempts;
-        setTimeout(()=>{ if(roomState === "wait" && roomKind === "grupo" && pendingGroupObj && groupRoomAttempts === att) tryJoinGroupRoom(); }, 900);
+        const att = groupRoomAttempts, gen = entryGeneration;
+        setTimeout(()=>{ if(gen === entryGeneration && roomState === "wait" && roomKind === "grupo" && pendingGroupObj && groupRoomAttempts === att) tryJoinGroupRoom(); }, 900);
         break;
       }
       groupJoining = false;
@@ -11508,6 +11520,8 @@ async function fetchRoomToken(gid, chan, forceFresh){
   return { token:cached[0]||"", tokens:cached, hostSeen };
 }
 function groupEntryFailed(msg){
+  if(msg && msg.indexOf("[v" + BNET_VERSION) < 0)
+    msg += " [v" + BNET_VERSION + " · etapa " + (groupJoinStage || "?") + (lastPeerErrorType ? " · erro " + lastPeerErrorType : "") + "]";
   groupJoining = false;
   pendingGroupAction = undefined;
   setRoomState("err", msg);
@@ -11645,7 +11659,7 @@ function tryJoinGroupRoom(){
   }, Math.min(25000, Math.max(4000, (groupJoinDeadline || Date.now() + 25000) - Date.now())));
   peer.on("open", id=>{
     if(peer !== myPeer) return;
-    groupRoomAttempts = Math.min(groupRoomAttempts, 1); /* sinalizacao ok: piscada anterior nao queima o orcamento */
+    /* orcamento NAO renova no open: renovar fazia join-denied/piscou repetir ate o prazo de 45s sem nunca desistir */
     myPeerId = id; peerReady = true; maybeConnect();
   });
 }
@@ -11678,7 +11692,7 @@ function becomeGroupHost(){
   peer.on("open", id=>{
     if(peer !== myPeer) return;
     clearTimeout(watchdog);
-    groupRoomAttempts = Math.min(groupRoomAttempts, 1); /* sinalizacao ok: renova o orcamento */
+    /* idem: sem renovar orcamento no open */
     myPeerId = id;
     members = new Map([[id, { profile:publicProfile(), self:true, uid:fbUser ? fbUser.uid : "", state:myMediaState() }]]);
     setRoomState("on");
