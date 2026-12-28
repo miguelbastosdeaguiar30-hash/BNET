@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-28.7">
+<meta name="bnet-version" content="2026-12-28.8">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1155,19 +1155,42 @@ mark.bnet-mark{background:#f5c542;color:#1a1633;border-radius:4px;padding:0 2px}
 #callFunPanel .cinema-row{display:flex;gap:8px;margin-top:12px}
 #callFunPanel .cinema-row input{flex:1;min-width:0;background:#383a40;color:#fff;
   border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px;font-weight:700;min-height:44px}
-#callFunPanel .cinema-search-results{margin-top:10px;display:none;max-height:320px;overflow:auto;
-  border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(0,0,0,.28)}
-#callFunPanel .cinema-search-results.on{display:block}
-#callFunPanel .cinema-result{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;
-  border-bottom:1px solid rgba(255,255,255,.08);color:#fff;padding:8px;cursor:pointer;font:inherit}
-#callFunPanel .cinema-result:last-child{border-bottom:0}
-#callFunPanel .cinema-result:hover{background:rgba(255,255,255,.08)}
-#callFunPanel .cinema-result img{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;background:#111}
-#callFunPanel .cinema-result .cr-main{min-width:0}
-#callFunPanel .cinema-result .cr-title{font-weight:800;font-size:13.5px;line-height:1.35;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#callFunPanel .cinema-result .cr-meta{color:rgba(255,255,255,.68);font-size:12px;font-weight:700;margin-top:4px}
-#callFunPanel .cinema-search-status{color:rgba(255,255,255,.78);font-weight:700;font-size:13px;padding:10px}
+#callFunPanel .cinema-real-row{display:flex;margin-top:12px}
+#callFunPanel .cinema-real-btn{flex:1;border:0;border-radius:12px;padding:13px 14px;cursor:pointer;
+  background:linear-gradient(135deg,#ff0033,#b8002a);color:#fff;font:inherit;font-weight:950;font-size:15px;
+  box-shadow:0 8px 24px rgba(255,0,51,.28)}
+#callFunPanel .cinema-real-btn:active{transform:scale(.98)}
+#youtubeRealOv{position:absolute;inset:0;z-index:29;background:#0b0b10;display:none;
+  flex-direction:column;padding:10px;gap:8px;color:#fff}
+#youtubeRealOv.on{display:flex}
+#youtubeRealOv .yr-head{display:flex;align-items:center;gap:10px}
+#youtubeRealOv .yr-title{font-weight:950;font-size:16px;flex:1;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#youtubeRealOv .yr-toolbar{display:flex;align-items:center;gap:6px}
+#youtubeRealOv .yr-nav{width:40px;height:40px;flex:none;border:1px solid rgba(255,255,255,.16);
+  border-radius:11px;background:#23232b;color:#fff;font-size:17px;cursor:pointer}
+#youtubeRealOv .yr-nav:disabled{opacity:.35;cursor:default}
+#youtubeRealAddress{flex:1;min-width:0;height:40px;display:flex;align-items:center;padding:0 12px;
+  border:1px solid rgba(255,255,255,.16);border-radius:11px;background:#17171e;color:rgba(255,255,255,.82);
+  font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#youtubeRealStage{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;background:#111}
+#youtubeRealFallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;gap:12px;padding:22px;background:radial-gradient(circle at 50% 35%,#34202a,#111 68%)}
+#youtubeRealFallback .yr-big{font-size:54px;line-height:1}
+#youtubeRealFallback h3{margin:0;font-size:21px}
+#youtubeRealFallback p{margin:0;max-width:620px;color:rgba(255,255,255,.78);font-weight:700;line-height:1.5}
+#youtubeRealOv .yr-footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#youtubeRealStatus{flex:1;min-width:180px;color:rgba(255,255,255,.82);font-weight:800;font-size:13px;line-height:1.4}
+#youtubeRealOv .yr-linkrow{display:flex;gap:8px;width:100%}
+#youtubeRealOv .yr-linkrow input{flex:1;min-width:0;background:#383a40;color:#fff;
+  border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px;font-weight:700;min-height:44px}
+@media (max-width:640px){
+  #youtubeRealOv{padding:8px}
+  #youtubeRealOv .yr-title{font-size:14px}
+  #youtubeRealAddress{font-size:12px;padding:0 9px}
+  #youtubeRealFallback{padding:16px}
+  #youtubeRealFallback h3{font-size:18px}
+}
 .filecard{display:flex;align-items:center;gap:10px;margin-top:6px;background:rgba(0,0,0,.22);
   border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 11px;max-width:340px}
 .filecard .fic{font-size:26px;flex:none}
@@ -1673,7 +1696,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <li><b>Canais e tópicos:</b> os canais moram em tópicos (categorias) do grupo — “Canais de texto” e “Canais de voz” são os tópicos padrão. Dono/mod toca no ＋ pequeno no canto de um tópico pra criar canal (escolhe se é de texto ou de voz, o nome, o ícone e em qual tópico ele aparece), editar os canais daquele tópico, editar o tópico ou criar um tópico novo. Apagar um tópico não apaga os canais: eles voltam pros tópicos padrão.</li>
             <li><b>Call:</b> chat de voz mora dentro de um grupo — clica num canal 🔊 Voz pra entrar direto, sem código e sem aceitar ligação. Quem do grupo clicar no canal entra direto também.</li>
             <li><b>🎵 Música na call:</b> cola um link do YouTube no chat do grupo e toca em “Tocar na call” (ou “Entrar na Voz e tocar”). Toca sincronizado só naquele canal, pelo player oficial do YouTube, sem precisar do bot. Todo mundo pode pôr música na fila; só adm/mod pula ou para. O 🔊 no topo da call abre a caixinha de som: lá dentro ficam a música (Ouvindo/Pular/Parar) e o diagnóstico do áudio. O 🔊 na lista de canais muta a música só pra você. Se a música não sair no PC, aparece um botão ▶️ Tocar a música na tela da call; dentro da caixinha 🔊 tem o passo a passo da saída padrão do Windows (o player do YouTube só toca nela) e um botão pra testar essa saída com um bip.</li>
-            <li><b>🍿 Modo cinema:</b> no 🎉 FUN da call dá pra <b>pesquisar o YouTube dentro da BNET</b> (digita o nome, toca no vídeo) ou colar o link — também dá pra colar o link no chat do grupo e tocar em “🍿 Cinema”. Quem abre vira o host e pode trocar de vídeo buscando de novo; vídeo com incorporação bloqueada pelo YouTube não toca no cinema. Embaixo do nome de quem abriu, dentro do quadradinho dela, aparece “ver resenha” — quem clica assiste junto, sincronizado. Só quem abriu o cinema (o host) pode pausar, retomar e parar — quem assiste não pausa: os controles do player ficam travados e todo mundo segue o host sincronizado. Sair do cinema volta pra grade.</li>
+            <li><b>🍿 Modo cinema:</b> no 🎉 FUN da call tem <b>▶️ Rodar YouTube de Verdade</b> — uma aba que abre <b>youtube.com</b> pra navegar de verdade e escolher o vídeo navegando (não é pesquisa da BNET). No programa de PC atualizado, o site abre dentro da própria janela da BNET; quando o host abre um vídeo, o cinema começa pra galera e pausar/adiantar/trocar no YouTube sincroniza todo mundo. No navegador/celular o YouTube não deixa o site abrir dentro de outra página, então a aba abre o youtube.com de verdade fora da BNET: aí dá pra compartilhar essa aba/tela ou copiar o link do vídeo escolhido e colar na aba. Também continua dando pra colar o link direto no FUN ou no chat do grupo e tocar em “🍿 Cinema”. Embaixo do nome de quem abriu, dentro do quadradinho dela, aparece “ver resenha” — quem clica assiste junto, sincronizado. Só quem abriu o cinema (o host) pode pausar, retomar e parar — quem assiste não pausa: os controles do player ficam travados e todo mundo segue o host. Vídeo com incorporação bloqueada pelo YouTube não toca no player sincronizado. Sair do cinema volta pra grade.</li>
             <li><b>🖥️ Tela compartilhada opcional:</b> igual ao cinema — a tela de quem compartilha NÃO abre pra todo mundo. No quadradinho de quem está compartilhando aparece “ver tela”; só quem clica entra pra ver (dentro é só a tela e um ✕ pra sair). Quem não clica continua na call normal, sem a tela ocupando e sem ouvir o som dela.</li>
             <li><b>🎉 FUN e ⚙️ Config.:</b> na call, reações, minigames e cinema ficam no FUN; viva-voz, popup, aparelhos, qualidade da tela e o volume de cada usuário (barrinha de 0% a 200%, salvo por pessoa neste aparelho) ficam nas Configurações. O som da tela compartilhada fica no menu do botão Tela.</li>
             <li><b>Aparelhos:</b> trocar câmera, microfone ou saída vale na hora, sem sair da chamada, e a escolha fica salva neste aparelho (PC e celular têm escolhas separadas).</li>
@@ -1969,7 +1992,38 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <button class="btn ghost small" id="cinemaLeave" type="button">🚪 Sair do cinema</button>
             <button class="btn small" id="cinemaPause" type="button" style="display:none">⏸️ Pausar</button>
             <button class="btn danger small" id="cinemaStop" type="button" style="display:none">⏹️ Parar o cinema</button>
-            <button class="btn ghost small" id="cinemaSearchBtn" type="button" style="display:none">🔎 Buscar outro vídeo</button>
+            <button class="btn ghost small" id="cinemaRealBtn" type="button" style="display:none">▶️ Rodar YouTube de Verdade</button>
+          </div>
+        </div>
+        <div id="youtubeRealOv" aria-label="Rodar YouTube de Verdade">
+          <div class="yr-head">
+            <span aria-hidden="true">▶️</span>
+            <span class="yr-title">Rodar YouTube de Verdade</span>
+            <button class="btn ghost small" id="youtubeRealClose" type="button">✕ Fechar aba</button>
+          </div>
+          <div class="yr-toolbar">
+            <button class="yr-nav" id="youtubeRealBack" type="button" aria-label="Voltar no YouTube" title="Voltar">←</button>
+            <button class="yr-nav" id="youtubeRealForward" type="button" aria-label="Avançar no YouTube" title="Avançar">→</button>
+            <button class="yr-nav" id="youtubeRealReload" type="button" aria-label="Recarregar o YouTube" title="Recarregar">↻</button>
+            <button class="yr-nav" id="youtubeRealHome" type="button" aria-label="Página inicial do YouTube" title="youtube.com">⌂</button>
+            <div id="youtubeRealAddress">https://www.youtube.com/</div>
+          </div>
+          <div id="youtubeRealStage">
+            <div id="youtubeRealFallback">
+              <div class="yr-big" aria-hidden="true">▶️</div>
+              <h3>youtube.com de verdade</h3>
+              <p id="youtubeRealFallbackText">Neste aparelho, o YouTube não deixa o site dele abrir dentro de outra página. A aba abre o youtube.com de verdade: navega, escolhe o vídeo e depois compartilha essa aba/tela pra galera ou cola o link escolhido aqui embaixo.</p>
+              <button class="btn coral" id="youtubeRealExternal" type="button">▶️ Abrir youtube.com</button>
+            </div>
+          </div>
+          <div class="yr-footer">
+            <div id="youtubeRealStatus" aria-live="polite">Abre um vídeo no YouTube que o cinema sincroniza pra galera.</div>
+            <button class="btn ghost small" id="youtubeRealShare" type="button">🖥️ Compartilhar aba/tela</button>
+            <button class="btn danger small" id="youtubeRealStop" type="button" style="display:none">⏹️ Parar o cinema</button>
+            <div class="yr-linkrow">
+              <input id="youtubeRealLinkInput" type="url" placeholder="🍿 Link do vídeo que você escolheu no YouTube…" aria-label="Link do vídeo escolhido no YouTube" autocomplete="off">
+              <button class="btn small" id="youtubeRealLinkGo" type="button">🍿 Rodar pra galera</button>
+            </div>
           </div>
         </div>
         <div id="remoteAudioBox" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:.01;pointer-events:none;overflow:hidden"></div>
@@ -2018,11 +2072,9 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <input id="cinemaLinkInput" type="url" placeholder="🍿 Link do YouTube pro cinema…" aria-label="Link do YouTube pro modo cinema" autocomplete="off">
             <button class="btn small" id="cinemaStartBtn" type="button">🍿 Cinema</button>
           </div>
-          <div class="cinema-row">
-            <input id="cinemaSearchInput" type="search" placeholder="🔎 Pesquisar no YouTube pro cinema…" aria-label="Pesquisar vídeo do YouTube pro modo cinema" autocomplete="off">
-            <button class="btn small" id="cinemaSearchGo" type="button">🔎 Buscar</button>
+          <div class="cinema-real-row">
+            <button class="cinema-real-btn" id="youtubeRealOpen" type="button">▶️ Rodar YouTube de Verdade</button>
           </div>
-          <div id="cinemaSearchResults" class="cinema-search-results" aria-live="polite"></div>
           <div class="fun-row">
             <button class="btn small" id="gamesOpen" type="button" aria-label="Minigames pra passar o tempo na chamada" title="Minigames pra passar o tempo na chamada">🎮 Minigames</button>
             <button class="btn ghost small" id="secretMusicBtn" type="button" style="display:none" title="Música secreta (só o dono do grupo vê)">🎵</button>
@@ -2761,7 +2813,7 @@ let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let screenWatchPid = ""; /* tela remota que EU escolhi ver (opcional, igual cinema) */
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-28.7";
+const BNET_VERSION = "2026-12-28.8";
 const BNET_UPDATED = "28/12/2026";
 /* Toque da ligação privada: MP3 do Miguel embutido abaixo
    (1,04s, loop até fechar os 30s da chamada ou atender/recusar).
@@ -4363,6 +4415,7 @@ function closeChatPanels(){
 }
 function closeCallChildren(){
   if(typeof closeSoundPanel === "function") closeSoundPanel();
+  if(typeof closeYouTubeReal === "function") closeYouTubeReal(false);
   if(typeof closeCinemaViewer === "function") closeCinemaViewer();
   if(typeof closeScreenViewer === "function") closeScreenViewer();
   if(typeof closeCallPanels === "function") closeCallPanels(null);
@@ -5004,8 +5057,9 @@ function publishCinema(){
   syncCinema();
   if(currentGroupId === roomGroupId && typeof renderGroupMessages === "function") renderGroupMessages();
 }
-function startCinema(item){
-  linkCinema = { playing:true, videoId:item.videoId,
+function startCinema(item, opts){
+  opts = opts || {};
+  linkCinema = { playing:true, videoId:item.videoId, source:item.source || "",
     title:item.title || "Vídeo do YouTube", hostName:(me && me.name) || "",
     msgId:item.msgId || "",
     startedAt:Date.now() + 1200 - (item.startOffset || 0) * 1000,
@@ -5014,7 +5068,8 @@ function startCinema(item){
     volume:80, gid:roomGroupId, chan:roomVoiceChan };
   publishCinema();
   toast("🍿 Cinema aberto! A galera clica em “ver resenha” no teu quadradinho.");
-  openCinemaViewer();
+  if(opts.openViewer === false) closeCinemaViewer();
+  else openCinemaViewer();
 }
 function stopCinema(silent){
   if(!linkCinema) return;
@@ -5044,6 +5099,7 @@ function cinemaTogglePause(){
     linkCinema.updatedAt = Date.now();
     publishCinema();
     if(cinemaPlayer && cinemaReady){ try{ cinemaPlayer.playVideo(); }catch(e){} }
+    if(typeof youtubeRealControl === "function") youtubeRealControl("play");
     toast("▶️ Cinema retomado pra todo mundo");
   }else{
     let pos = cinemaExpectedPos(sanitizeCinema(linkCinema));
@@ -5055,6 +5111,7 @@ function cinemaTogglePause(){
     linkCinema.updatedAt = Date.now();
     publishCinema();
     if(cinemaPlayer && cinemaReady){ try{ cinemaPlayer.pauseVideo(); }catch(e){} }
+    if(typeof youtubeRealControl === "function") youtubeRealControl("pause");
     toast("⏸️ Cinema pausado pra todo mundo");
   }
   syncCinema(true);
@@ -5127,8 +5184,8 @@ function syncCinema(forcePlay){
     pauseBtn.style.display = (entry && host) ? "" : "none";
     pauseBtn.textContent = entry && entry.cinema && entry.cinema.paused ? "▶️ Retomar" : "⏸️ Pausar";
   }
-  const searchBtn = $("#cinemaSearchBtn");
-  if(searchBtn) searchBtn.style.display = (entry && host) ? "" : "none";
+  const realBtn = $("#cinemaRealBtn");
+  if(realBtn) realBtn.style.display = (entry && host) ? "" : "none";
   const shield = $("#cinemaShield");
   if(shield) shield.style.display = host ? "none" : ""; /* espectador: player travado */
   if(!cinemaWantWatch) return;
@@ -5212,137 +5269,218 @@ function syncCinema(forcePlay){
   }, 4000);
 }
 
-/* ===== 28/12: busca do YouTube dentro do cinema =====
-   Sem chave de API: a busca vai por instâncias públicas
-   (Invidious/Piped, descobertas na hora + reservas fixas) e só
-   devolve id/título/miniatura. Quem TOCA continua sendo o player
-   oficial do YouTube, sincronizado, só o host controla. Limites:
-   instância pública pode cair/rate-limitar (aí a busca avisa e o
-   link continua funcionando) e vídeo com incorporação bloqueada
-   não toca no cinema. */
-let cinemaSearchSeq = 0;
-function cinemaFetchJson(url, ms){
-  const ctl = ("AbortController" in window) ? new AbortController() : null;
-  const t = ctl ? setTimeout(()=>{ try{ ctl.abort(); }catch(e){} }, ms || 7000) : null;
-  return fetch(url, ctl ? { signal:ctl.signal } : undefined)
-    .then(r=>{ if(t) clearTimeout(t); if(!r.ok) throw new Error("http " + r.status); return r.json(); })
-    .catch(e=>{ if(t) clearTimeout(t); throw e; });
+/* ===== 28/12: Rodar YouTube de Verdade =====
+   Não é pesquisa: é uma aba com youtube.com de verdade.
+   - Programa de PC atualizado: ponte nativa abre o site numa
+     BrowserView DENTRO da janela da BNET e avisa URL/vídeo/tempo/
+     pausa; abrir um vídeo navegando inicia/troca o cinema e o
+     host controla todo mundo pelo próprio YouTube.
+   - Navegador/celular: youtube.com manda X-Frame-Options
+     SAMEORIGIN, então nenhum site consegue embutir a página dele
+     num iframe. A aba abre o youtube.com de verdade fora da BNET;
+     o host compartilha essa aba/tela ou cola o link escolhido.
+   Quem assiste continua no player oficial sincronizado, sem
+   controles; colar link continua funcionando igual. */
+let youtubeRealOpen = false, youtubeRealState = null,
+    youtubeRealLastPublish = 0, youtubeRealBoundsTimer = null,
+    youtubeRealWindow = null;
+function youtubeRealBridge(){
+  const b = window.__bnetYouTubeReal;
+  return (b && typeof b.open === "function" && typeof b.close === "function") ? b : null;
 }
-function cinemaNormResult(videoId, title, author, dur){
-  if(!/^[A-Za-z0-9_-]{11}$/.test(videoId || "")) return null;
-  return { videoId, title:cleanStr(title || "Vídeo do YouTube", 140),
-    author:cleanStr(author || "", 80), durationSec:Math.max(0, Number(dur) || 0) };
+function youtubeRealBounds(){
+  const stage = $("#youtubeRealStage");
+  if(!stage) return null;
+  const r = stage.getBoundingClientRect();
+  return { x:Math.round(r.left), y:Math.round(r.top),
+    width:Math.max(0, Math.round(r.width)), height:Math.max(0, Math.round(r.height)) };
 }
-async function cinemaSearchProviders(){
-  const providers = [];
-  try{
-    const list = await cinemaFetchJson("https://api.invidious.io/instances.json?sort_by=health", 4000);
-    (Array.isArray(list) ? list : []).forEach(row=>{
-      const info = row && row[1];
-      if(info && info.api && info.type === "https" && info.cors !== false &&
-         !(info.monitor && info.monitor.down) && info.uri)
-        providers.push({ kind:"invidious", base:String(info.uri).replace(/\/$/, "") });
-    });
-  }catch(e){}
-  ["https://inv.nadeko.net","https://invidious.nerdvpn.de","https://invidious.flokinet.to",
-   "https://y.com.sb","https://invidious.darkness.services"]
-    .forEach(base=>{ if(!providers.some(p=>p.base === base)) providers.push({ kind:"invidious", base }); });
-  providers.push({ kind:"piped", base:"https://pipedapi.kavin.rocks" });
-  providers.push({ kind:"piped", base:"https://pipedapi-libre.kavin.rocks" });
-  providers.push({ kind:"piped", base:"https://pipedapi.adminforge.de" });
-  providers.push({ kind:"lemnos", base:"https://yt.lemnoslife.com" });
-  return providers.slice(0, 9);
-}
-async function cinemaSearchOne(provider, q){
-  if(provider.kind === "lemnos"){
-    const data = await cinemaFetchJson(provider.base + "/noKey/search?part=snippet&type=video&q=" +
-      encodeURIComponent(q), 7000);
-    return ((data && data.items) || []).map(it=>cinemaNormResult(
-      it.id && it.id.videoId, it.snippet && it.snippet.title,
-      it.snippet && it.snippet.channelTitle, 0)).filter(Boolean);
+function youtubeRealSendBounds(){
+  const b = youtubeRealBridge();
+  if(!b || !youtubeRealOpen || typeof b.setBounds !== "function") return;
+  const bounds = youtubeRealBounds();
+  if(bounds && bounds.width > 0 && bounds.height > 0){
+    try{ b.setBounds(bounds); }catch(e){}
   }
-  if(provider.kind === "piped"){
-    const data = await cinemaFetchJson(provider.base + "/search?q=" + encodeURIComponent(q) + "&filter=videos", 7000);
-    const items = (data && data.items) || [];
-    return items.map(it=>{
-      const m = /[?&]v=([A-Za-z0-9_-]{11})/.exec(it.url || "");
-      return cinemaNormResult(m && m[1], it.title, it.uploaderName, it.duration);
-    }).filter(Boolean);
-  }
-  const data = await cinemaFetchJson(provider.base + "/api/v1/search?q=" +
-    encodeURIComponent(q) + "&type=video&hl=pt-BR", 7000);
-  return (Array.isArray(data) ? data : [])
-    .filter(it=>!it.type || it.type === "video")
-    .map(it=>cinemaNormResult(it.videoId, it.title, it.author, it.lengthSeconds))
-    .filter(Boolean);
 }
-async function cinemaSearchYouTube(q){
-  const providers = await cinemaSearchProviders();
-  const attempts = providers.map(p=>cinemaSearchOne(p, q).then(list=>{
-    if(!list.length) throw new Error("vazio");
-    return list;
-  }));
-  const list = await Promise.any(attempts);
-  const seen = new Set(), out = [];
-  list.forEach(it=>{ if(!seen.has(it.videoId)){ seen.add(it.videoId); out.push(it); } });
-  return out.slice(0, 12);
+function youtubeRealSetStatus(msg){
+  const el = $("#youtubeRealStatus");
+  if(el) el.textContent = msg;
 }
-function cinemaDurLabel(sec){
-  if(!sec) return "";
-  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s2 = Math.floor(sec % 60);
-  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s2).padStart(2, "0");
+function youtubeRealSyncChrome(){
+  const st = youtubeRealState || {};
+  const addr = $("#youtubeRealAddress");
+  if(addr) addr.textContent = st.url || "https://www.youtube.com/";
+  const back = $("#youtubeRealBack"), fwd = $("#youtubeRealForward");
+  if(back) back.disabled = !youtubeRealBridge() || !st.canGoBack;
+  if(fwd) fwd.disabled = !youtubeRealBridge() || !st.canGoForward;
+  const reload = $("#youtubeRealReload"), home = $("#youtubeRealHome");
+  if(reload) reload.disabled = !youtubeRealBridge();
+  if(home) home.disabled = !youtubeRealBridge();
+  const stop = $("#youtubeRealStop");
+  if(stop) stop.style.display = iAmCinemaHost() ? "" : "none";
 }
-function cinemaSearchStatus(msg){
-  const box = $("#cinemaSearchResults"); if(!box) return;
-  box.innerHTML = "";
-  const d = document.createElement("div");
-  d.className = "cinema-search-status"; d.textContent = msg;
-  box.appendChild(d); box.classList.add("on");
+function youtubeRealTitle(st){
+  let t = cleanStr((st && st.title) || "", 140);
+  t = t.replace(/\s*-\s*YouTube\s*$/i, "").trim();
+  return t || "Vídeo do YouTube";
 }
-async function runCinemaSearch(){
-  const input = $("#cinemaSearchInput"), box = $("#cinemaSearchResults");
-  if(!input || !box) return;
-  const q = input.value.trim();
-  if(!q){ toast("Digita o nome do vídeo pra pesquisar 🔎", true); return; }
-  const seq = ++cinemaSearchSeq;
-  cinemaSearchStatus("🔎 Pesquisando “" + q + "” no YouTube…");
-  let results;
-  try{ results = await cinemaSearchYouTube(q); }
-  catch(e){
-    if(seq !== cinemaSearchSeq) return;
-    cinemaSearchStatus("Não consegui pesquisar agora 😬 A busca pública caiu — cola o link do vídeo aqui em cima que funciona igual.");
+function handleYouTubeRealState(st){
+  if(!st || typeof st !== "object") return;
+  youtubeRealState = st;
+  youtubeRealSyncChrome();
+  if(!youtubeRealOpen) return;
+  const videoId = /^[A-Za-z0-9_-]{11}$/.test(st.videoId || "") ? st.videoId : "";
+  if(st.ad){
+    youtubeRealSetStatus("▶️ Anúncio no teu YouTube — o cinema da galera espera o vídeo começar.");
     return;
   }
-  if(seq !== cinemaSearchSeq) return;
-  box.innerHTML = ""; box.classList.add("on");
-  results.forEach(it=>{
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "cinema-result";
-    const img = document.createElement("img");
-    img.src = "https://i.ytimg.com/vi/" + it.videoId + "/hqdefault.jpg";
-    img.alt = ""; img.loading = "lazy";
-    const main = document.createElement("span"); main.className = "cr-main";
-    const t = document.createElement("span"); t.className = "cr-title"; t.textContent = it.title;
-    const meta = document.createElement("span"); meta.className = "cr-meta";
-    meta.textContent = [it.author, cinemaDurLabel(it.durationSec)].filter(Boolean).join(" · ");
-    main.appendChild(t); main.appendChild(document.createElement("br")); main.appendChild(meta);
-    b.appendChild(img); b.appendChild(main);
-    b.onclick = async ()=>{
-      /* incorporação bloqueada não toca fora do YouTube: confere antes
-         (oEmbed 401/403 = bloqueado; falha de rede não impede) */
+  if(!videoId){
+    if(iAmCinemaHost() && linkCinema && linkCinema.source === "real" && !linkCinema.paused){
+      linkCinema.positionSec = cinemaExpectedPos(sanitizeCinema(linkCinema));
+      linkCinema.paused = true;
+      linkCinema.updatedAt = Date.now();
+      publishCinema();
+    }
+    youtubeRealSetStatus("Navega no YouTube de verdade e abre um vídeo — o cinema começa sozinho pra galera.");
+    return;
+  }
+  const pos = Math.max(0, Math.min(86400, Number(st.positionSec) || 0));
+  const paused = !!st.paused;
+  const title = youtubeRealTitle(st);
+  if(!iAmCinemaHost()){
+    const entry = cinemaEntry();
+    if(entry && entry.cinema){
+      youtubeRealSetStatus("🍿 Já tem cinema rolando neste canal — só o host controla. Fecha a aba e clica em “ver resenha”.");
+      return;
+    }
+    startCinema({ videoId, title, msgId:"", startOffset:pos, source:"real" },
+      { openViewer:false });
+    if(linkCinema){
+      linkCinema.paused = paused;
+      linkCinema.positionSec = pos;
+      linkCinema.updatedAt = Date.now();
+      publishCinema();
+    }
+    youtubeRealLastPublish = Date.now();
+    youtubeRealSetStatus("🍿 Rodando pra galera: " + title + " — pausa/adianta aqui no YouTube que todo mundo segue.");
+    return;
+  }
+  if(!linkCinema || linkCinema.videoId !== videoId){
+    startCinema({ videoId, title, msgId:"", startOffset:pos, source:"real" },
+      { openViewer:false });
+    if(linkCinema){
+      linkCinema.paused = paused;
+      linkCinema.positionSec = pos;
+      linkCinema.updatedAt = Date.now();
+      publishCinema();
+    }
+    youtubeRealLastPublish = Date.now();
+    youtubeRealSetStatus("🍿 Rodando pra galera: " + title + " — pausa/adianta aqui no YouTube que todo mundo segue.");
+    return;
+  }
+  linkCinema.source = "real";
+  const expected = cinemaExpectedPos(sanitizeCinema(linkCinema));
+  const changed = linkCinema.paused !== paused || Math.abs(expected - pos) > 4 ||
+    (title && linkCinema.title !== title);
+  if(changed && Date.now() - youtubeRealLastPublish > 1200){
+    linkCinema.title = title;
+    linkCinema.paused = paused;
+    linkCinema.positionSec = pos;
+    linkCinema.updatedAt = Date.now();
+    youtubeRealLastPublish = Date.now();
+    publishCinema();
+  }
+  youtubeRealSetStatus(paused
+    ? "⏸️ Pausado pra todo mundo — retoma aqui no YouTube quando quiser."
+    : "🍿 Rodando pra galera: " + title + " — só você pausa/adianta.");
+  if(st.ended) stopCinema();
+}
+function youtubeRealControl(action){
+  const b = youtubeRealBridge();
+  if(!b || !youtubeRealOpen || typeof b.control !== "function") return;
+  try{ b.control(action); }catch(e){}
+}
+function openYouTubeReal(){
+  if(roomState !== "on" || roomKind !== "grupo" || !roomGroupId){
+    toast("Entra num canal 🔊 Voz do grupo primeiro pra rodar o YouTube de verdade 🍿", true);
+    return;
+  }
+  const entry = cinemaEntry();
+  if(entry && !iAmCinemaHost()){
+    toast("🍿 Já tem cinema rolando neste canal — clica em “ver resenha” no quadradinho de " +
+      ((entry.cinema && entry.cinema.hostName) || "quem abriu") + ". Só o host controla.", true);
+    return;
+  }
+  if(typeof closeCallPanels === "function") closeCallPanels(null);
+  if(typeof closeSoundPanel === "function") closeSoundPanel();
+  closeCinemaViewer();
+  showView("call");
+  youtubeRealOpen = true;
+  const ov = $("#youtubeRealOv");
+  if(ov) ov.classList.add("on");
+  const bridge = youtubeRealBridge();
+  const fallback = $("#youtubeRealFallback");
+  if(fallback) fallback.style.display = bridge ? "none" : "";
+  const fbText = $("#youtubeRealFallbackText");
+  if(fbText && !bridge){
+    fbText.textContent = bnetIsNativeApp()
+      ? "Neste app, o YouTube ainda não abre dentro da BNET. A aba abre o youtube.com de verdade fora daqui: navega, escolhe o vídeo e depois compartilha a tela pra galera ou cola o link escolhido aqui embaixo."
+      : "Neste navegador, o YouTube não deixa o site dele abrir dentro de outra página. A aba abre o youtube.com de verdade: navega, escolhe o vídeo e depois compartilha essa aba/tela pra galera ou cola o link escolhido aqui embaixo.";
+  }
+  youtubeRealSyncChrome();
+  if(bridge){
+    youtubeRealSetStatus("Abrindo youtube.com dentro da BNET… navega e abre um vídeo.");
+    if(typeof bridge.onState === "function"){
+      try{ bridge.onState(handleYouTubeRealState); }catch(e){}
+    }
+    requestAnimationFrame(()=>{
+      youtubeRealSendBounds();
       try{
-        const r = await fetch("https://www.youtube.com/oembed?format=json&url=" +
-          encodeURIComponent("https://www.youtube.com/watch?v=" + it.videoId));
-        if(r.status === 401 || r.status === 403){
-          toast("Esse vídeo não toca fora do YouTube (incorporação bloqueada) 😬 Escolhe outro.", true); return;
-        }
-      }catch(e){}
-      box.classList.remove("on"); box.innerHTML = "";
-      if(typeof closeCallPanels === "function") closeCallPanels(null);
-      startCinemaItem({ videoId:it.videoId, title:it.title, msgId:"", startOffset:0 });
-    };
-    box.appendChild(b);
-  });
+        const r = bridge.open(youtubeRealBounds());
+        if(r && typeof r.catch === "function") r.catch(()=>{
+          if(fallback) fallback.style.display = "";
+          youtubeRealSetStatus("Não consegui abrir o YouTube dentro do programa 😬 Usa o botão pra abrir o youtube.com ou cola o link.");
+        });
+      }catch(e){
+        if(fallback) fallback.style.display = "";
+        youtubeRealSetStatus("Não consegui abrir o YouTube dentro do programa 😬 Usa o botão pra abrir o youtube.com ou cola o link.");
+      }
+    });
+    clearInterval(youtubeRealBoundsTimer);
+    youtubeRealBoundsTimer = setInterval(youtubeRealSendBounds, 700);
+  }else{
+    youtubeRealSetStatus("Abre o youtube.com, escolhe o vídeo navegando e volta aqui pra compartilhar a aba/tela ou colar o link.");
+  }
+}
+function closeYouTubeReal(openViewer){
+  if(!youtubeRealOpen) return;
+  youtubeRealOpen = false;
+  clearInterval(youtubeRealBoundsTimer); youtubeRealBoundsTimer = null;
+  const ov = $("#youtubeRealOv");
+  if(ov) ov.classList.remove("on");
+  const bridge = youtubeRealBridge();
+  if(bridge){ try{ bridge.close(); }catch(e){} }
+  if(openViewer && iAmCinemaHost()) openCinemaViewer();
+}
+function openYouTubeExternal(){
+  try{
+    if(youtubeRealWindow && !youtubeRealWindow.closed){
+      youtubeRealWindow.focus();
+      return;
+    }
+  }catch(e){}
+  youtubeRealWindow = window.open("https://www.youtube.com/", "bnetYoutubeReal");
+  if(!youtubeRealWindow){
+    const a = document.createElement("a");
+    a.href = "https://www.youtube.com/";
+    a.target = "_blank";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  youtubeRealSetStatus("youtube.com aberto de verdade ▶️ Navega, escolhe o vídeo e volta aqui: compartilha a aba/tela ou cola o link escolhido.");
 }
 (function bindCinema(){
   const leave = $("#cinemaLeave"); if(leave) leave.onclick = ()=> closeCinemaViewer();
@@ -5357,16 +5495,44 @@ async function runCinemaSearch(){
   };
   if(start) start.onclick = go;
   if(input) input.onkeydown = e=>{ if(e.key === "Enter"){ e.preventDefault(); go(); } };
-  const sGo = $("#cinemaSearchGo"), sInput = $("#cinemaSearchInput");
-  if(sGo) sGo.onclick = ()=> runCinemaSearch();
-  if(sInput) sInput.onkeydown = e=>{ if(e.key === "Enter"){ e.preventDefault(); runCinemaSearch(); } };
-  const hostSearch = $("#cinemaSearchBtn");
-  if(hostSearch) hostSearch.onclick = ()=>{
+  const realOpen = $("#youtubeRealOpen");
+  if(realOpen) realOpen.onclick = ()=> openYouTubeReal();
+  const hostReal = $("#cinemaRealBtn");
+  if(hostReal) hostReal.onclick = ()=>{
     if(!iAmCinemaHost()){ toast("Só quem abriu o cinema troca o vídeo 😬", true); return; }
-    closeCinemaViewer(); /* cinema continua rolando; host escolhe o próximo no FUN */
-    if(typeof toggleCallPanel === "function") toggleCallPanel("#callFunPanel", "#ctlCallFun");
-    const si = $("#cinemaSearchInput"); if(si) setTimeout(()=>{ try{ si.focus(); }catch(e){} }, 60);
+    openYouTubeReal();
   };
+  const realClose = $("#youtubeRealClose");
+  if(realClose) realClose.onclick = ()=> closeYouTubeReal(true);
+  const external = $("#youtubeRealExternal");
+  if(external) external.onclick = ()=> openYouTubeExternal();
+  const share = $("#youtubeRealShare");
+  if(share) share.onclick = ()=>{
+    closeYouTubeReal(false);
+    toast("🖥️ Escolhe a aba/janela do YouTube no seletor (e marca o áudio, se aparecer) — a galera clica em “ver tela”.");
+    shareScreen();
+  };
+  const realStop = $("#youtubeRealStop");
+  if(realStop) realStop.onclick = ()=>{ cinemaControlStop(); youtubeRealSyncChrome(); };
+  const linkInput = $("#youtubeRealLinkInput");
+  const linkGo = $("#youtubeRealLinkGo");
+  const runLink = ()=>{
+    if(!linkInput || !linkInput.value.trim()){
+      toast("Cola o link do vídeo que você escolheu no YouTube 🍿", true); return;
+    }
+    const v = linkInput.value.trim(); linkInput.value = "";
+    closeYouTubeReal(false);
+    startCinemaFromText(v, "");
+  };
+  if(linkGo) linkGo.onclick = runLink;
+  if(linkInput) linkInput.onkeydown = e=>{ if(e.key === "Enter"){ e.preventDefault(); runLink(); } };
+  const back = $("#youtubeRealBack"), fwd = $("#youtubeRealForward"),
+        reload = $("#youtubeRealReload"), home = $("#youtubeRealHome");
+  if(back) back.onclick = ()=>{ const b = youtubeRealBridge(); if(b && b.back) b.back(); };
+  if(fwd) fwd.onclick = ()=>{ const b = youtubeRealBridge(); if(b && b.forward) b.forward(); };
+  if(reload) reload.onclick = ()=>{ const b = youtubeRealBridge(); if(b && b.reload) b.reload(); };
+  if(home) home.onclick = ()=>{ const b = youtubeRealBridge(); if(b && b.home) b.home(); };
+  window.addEventListener("resize", youtubeRealSendBounds);
 })();
 
 /* Gesto do usuário destrava a música que o autoplay segurou:
@@ -7634,10 +7800,6 @@ $("#ctlHang").onclick = ()=>{
   else endCall(false);
 };
 function closeCallPanels(exceptId){
-  if(exceptId !== "#callFunPanel"){
-    const csr = $("#cinemaSearchResults");
-    if(csr){ csr.classList.remove("on"); csr.innerHTML = ""; cinemaSearchSeq++; }
-  }
   [["#callSettingsPanel","#ctlCallSettings"],["#callFunPanel","#ctlCallFun"],["#shareMenu","#ctlShare"],["#soundPanel","#callMusicInd"]].forEach(([p,b])=>{
     if(p === exceptId) return;
     const panel = $(p); if(panel) panel.classList.remove("on");
@@ -11801,6 +11963,7 @@ document.addEventListener("keydown", e=>{
   const ao = $("#audioOutMenu");
   if(ao && ao.style.display !== "none" && ao.innerHTML){ ao.style.display = "none"; return; }
   if(on("#deviceMenu")){ $("#deviceMenu").classList.remove("on"); return; }
+  if(on("#youtubeRealOv")){ closeYouTubeReal(true); return; }
   if(on("#cinemaOv")){ closeCinemaViewer(); return; }
   if(on("#soundPanel")){ closeSoundPanel(); return; }
   if(on("#callSettingsPanel") || on("#callFunPanel") || on("#shareMenu")){
