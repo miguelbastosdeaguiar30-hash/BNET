@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-28.11">
+<meta name="bnet-version" content="2026-12-28.12">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -2916,7 +2916,7 @@ let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let screenWatchPid = ""; /* tela remota que EU escolhi ver (opcional, igual cinema) */
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-28.11";
+const BNET_VERSION = "2026-12-28.12";
 const BNET_UPDATED = "28/12/2026";
 /* Toque da ligação privada: MP3 do Miguel embutido abaixo
    (1,04s, loop até fechar os 30s da chamada ou atender/recusar).
@@ -12723,7 +12723,7 @@ function quemNameOf(pid){
    joga; quem entra no meio assiste e joga a proxima. Sem
    Firestore: quota intacta. */
 const BARTIC_MODES = [
-  { id:"normal",     emoji:"📞", name:"Normal",        desc:"Escreve, desenha, adivinha — alternando até o álbum voltar." },
+  { id:"normal",     emoji:"📞", name:"Normal",        desc:"Escreve, desenha, adivinha — alternando até o álbum voltar. Com 4+ pessoas tem segunda rodada (8 = 4 voltas, 16 = 8 voltas; partida de até 16 pessoas)." },
   { id:"knockoff",   emoji:"🪞", name:"Cópia (Knock-Off)", desc:"Só desenho: copia o desenho anterior de memória, cada vez mais rápido." },
   { id:"secret",     emoji:"🕵️", name:"Secreto",       desc:"Igual ao Normal, mas a frase fica censurada e o desenho some enquanto desenha." },
   { id:"animation",  emoji:"🎬", name:"Animação",      desc:"Cada um desenha o próximo quadro da animação, por cima do anterior." },
@@ -12778,12 +12778,23 @@ function barticNorm(s){
   return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
     .replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2);
 }
+/* voltas do album por tamanho do grupo: 4->2, 8->4, 16->8
+   (teto de 16 pessoas na partida) */
+const BARTIC_MAX_PLAYERS = 16;
+function barticLaps(n){
+  if(n < 4) return 1;
+  return Math.min(8, Math.pow(2, Math.floor(Math.log2(n/2))));
+}
 /* quantos passos e o tipo de cada passo, por modo */
 function barticPlan(mode, n, custom){
   const alt = t => t % 2 === 0 ? "write" : "draw";
   switch(mode){
     case "normal": case "secret": case "score":
-      return { steps:n, type:alt };
+      /* voltas do album crescem com o grupo (regra do Miguel):
+         4+ = 2 voltas, 8 = 4, 16 = 8 (teto de 16 pessoas).
+         O rodizio garante que quem descreve um desenho nunca e o
+         autor da frase anterior, e outra pessoa desenha a frase */
+      return { steps: n * barticLaps(n), type:alt };
     case "story": return { steps:n, type:()=>"write" };
     case "knockoff": case "animation": case "background":
     case "complement": case "missing":
@@ -12882,13 +12893,25 @@ function openBartic(){
 function barticStartMatch(){
   if(!barticIsMaster() || bartic.phase === "step") return;
   const inCallPids = new Set(quemPlayers().map(p=>p.pid));
-  /* espectadores da partida anterior viram jogadores nesta */
-  (bartic.spectators||[]).forEach(pid=>{
-    if(inCallPids.has(pid) && !bartic.players.some(p=>p.pid===pid))
-      bartic.players.push({ pid, name:quemNameOf(pid) });
-  });
+  /* espectadores da partida anterior viram jogadores nesta,
+     ate o teto de 16 pessoas; quem passar assiste */
+  const waiting = (bartic.spectators||[]).slice();
   bartic.spectators = [];
   bartic.players = bartic.players.filter(p=>inCallPids.has(p.pid));
+  waiting.forEach(pid=>{
+    if(!inCallPids.has(pid) || bartic.players.some(p=>p.pid===pid)) return;
+    if(bartic.players.length < BARTIC_MAX_PLAYERS)
+      bartic.players.push({ pid, name:quemNameOf(pid) });
+    else bartic.spectators.push(pid);
+  });
+  if(bartic.players.length > BARTIC_MAX_PLAYERS){
+    const keep = [bartic.players.find(p=>p.pid===bartic.master)]
+      .concat(bartic.players.filter(p=>p.pid!==bartic.master))
+      .slice(0, BARTIC_MAX_PLAYERS);
+    bartic.spectators = bartic.players.filter(p=>!keep.includes(p)).map(p=>p.pid)
+      .concat(bartic.spectators);
+    bartic.players = keep;
+  }
   const min = (bartic.mode==="solo" || bartic.mode==="masterpiece") ? 1 : 2;
   if(bartic.players.length < min){
     toast("Bartic precisa de pelo menos " + min + " pessoa(s) na call 🎨", true);
@@ -13065,7 +13088,8 @@ function handleBartic(d){
     const already = bartic.players.some(p=>p.pid===from) ||
       (bartic.spectators||[]).includes(from);
     if(!already){
-      if(bartic.phase === "lobby" || bartic.phase === "reveal")
+      if((bartic.phase === "lobby" || bartic.phase === "reveal") &&
+         bartic.players.length < BARTIC_MAX_PLAYERS)
         bartic.players.push({ pid:from, name:String(d.name||quemNameOf(from)).slice(0,40) });
       else{
         /* entrou no meio: assiste esta e joga a proxima */
@@ -13265,6 +13289,8 @@ function barticRender(){
     panel.innerHTML = "<div style='font-size:20px;font-weight:900'>" +
       (barticIsMaster() ? "Escolhe o modo de jogo:" : "Modo: " + mode.emoji + " " + esc(mode.name)) +
       "</div>" + modesHtml + customHtml +
+      "<p style='font-weight:700;color:#b5bac1;margin:4px 0 10px'>Partida de até 16 pessoas" +
+      (bartic.players.length >= BARTIC_MAX_PLAYERS ? " — sala cheia, quem entrar assiste 👀" : "") + "</p>" +
       (barticIsMaster()
         ? "<button class='btn' id='barticStart' type='button' style='font-size:18px;padding:14px 26px'>▶️ Começar — " + mode.emoji + " " + esc(mode.name) + "</button>"
         : "<p>Esperando " + esc(barticName(bartic.master)) + " começar…</p>");
