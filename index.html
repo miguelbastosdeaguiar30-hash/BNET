@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-28.12">
+<meta name="bnet-version" content="2026-12-28.13">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -292,7 +292,7 @@ h3.cardt{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
 @media (min-width:861px){ .callfloat{top:18px} }
 
 /* minigame de pintar em grupo */
-.paintov{position:fixed;inset:0;z-index:80;background:rgba(10,10,14,.72);display:none;align-items:center;justify-content:center;padding:12px}
+.paintov{position:fixed;inset:0;z-index:100001;background:rgba(10,10,14,.72);display:none;align-items:center;justify-content:center;padding:12px}
 .paintov.on{display:flex}
 .paintbox{background:#1e1f22;color:#f2f3f5;border:1px solid rgba(255,255,255,.14);border-radius:18px;width:min(980px,100%);max-height:94dvh;overflow:auto;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
 .painthead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
@@ -345,7 +345,7 @@ h3.cardt{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
 }
 
 /* toasts */
-#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:100000;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,430px);pointer-events:none}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:100010;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,430px);pointer-events:none}
 /* na chamada o aviso vai pro topo: nunca tampa os controles de baixo */
 body[data-view="call"] #toasts{top:calc(14px + env(safe-area-inset-top,0px));bottom:auto}
 .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:8px;background:#241c52;color:#fff;font-weight:700;font-size:13.5px;line-height:1.4;padding:10px 8px 10px 15px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.35);text-align:left;animation:tin .25s ease;transition:opacity .3s ease;max-width:100%}
@@ -2916,7 +2916,7 @@ let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let screenWatchPid = ""; /* tela remota que EU escolhi ver (opcional, igual cinema) */
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-28.12";
+const BNET_VERSION = "2026-12-28.13";
 const BNET_UPDATED = "28/12/2026";
 /* Toque da ligação privada: MP3 do Miguel embutido abaixo
    (1,04s, loop até fechar os 30s da chamada ou atender/recusar).
@@ -12870,6 +12870,7 @@ function openBartic(){
     toast("Bartic é só pra quem tá na call: entra na chamada e toca em 🎮 Minigames.", true);
     return;
   }
+  if(typeof closeYouTubeReal === "function") closeYouTubeReal(false);
   $("#barticOv").classList.add("on");
   barticStartTick();
   if(bartic){
@@ -13376,8 +13377,9 @@ function barticRender(){
   const writeRow = $("#barticWriteRow");
   writeRow.style.display = task && type === "write" ? "flex" : "none";
   const txt = $("#barticText");
-  txt.type = bartic.mode === "secret" ? "password" : "text";
-  txt.disabled = barticSubmittedLocal;
+  const wantType = bartic.mode === "secret" ? "password" : "text";
+  if(txt.type !== wantType) txt.type = wantType;
+  if(txt.disabled !== barticSubmittedLocal) txt.disabled = barticSubmittedLocal;
   txt.placeholder = bartic.step === 0 ? "Escreve sua frase aqui…" : "Escreve o que você acha aqui…";
   $("#barticRandom").style.display = canAct && bartic.step === 0 ? "" : "none";
   $("#barticDone").style.display = canAct ? "" : "none";
@@ -13391,8 +13393,9 @@ function barticRender(){
       : spectating ? "Assistindo o desenho cooperativo 🤝" : "";
   barticRedrawStage();
   /* etapa nova de escrita: ja deixa o campo focado pra digitar */
-  if(canAct && type === "write" && barticFocusStep !== bartic.step &&
-     $("#barticOv").classList.contains("on")){
+  if(canAct && type === "write" && $("#barticOv").classList.contains("on") &&
+     (barticFocusStep !== bartic.step ||
+      !document.activeElement || document.activeElement === document.body)){
     barticFocusStep = bartic.step;
     setTimeout(()=>{ try{ txt.focus({ preventScroll:false }); }catch(e){} }, 60);
   }
@@ -13678,7 +13681,13 @@ function barticStartTick(){
   };
   $("#barticDone").onclick = barticSubmitLocal;
   $("#barticText").addEventListener("keydown", e=>{
+    e.stopPropagation(); /* atalho da call (M, push-to-talk) nao come a digitacao */
     if(e.key === "Enter"){ e.preventDefault(); barticSubmitLocal(); }
+  });
+  $("#barticWriteRow").addEventListener("pointerdown", e=>{
+    const txt = $("#barticText");
+    if(e.target !== txt && !txt.disabled)
+      setTimeout(()=>{ try{ txt.focus(); }catch(err){} }, 0);
   });
   $("#gameBartic").onclick = ()=>{ $("#gamesOv").classList.remove("on"); openBartic(); };
   $("#barticClose").onclick = ()=> $("#barticOv").classList.remove("on");
