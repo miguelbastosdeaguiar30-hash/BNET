@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-28.9">
+<meta name="bnet-version" content="2026-12-28.10">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -305,6 +305,42 @@ h3.cardt{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:9px}
 .painttools input[type=range]{width:110px;accent-color:var(--accent)}
 #paintCanvas{width:100%;aspect-ratio:8/5;background:#fff;border-radius:12px;touch-action:none;cursor:crosshair;display:block}
 .paintnote{font-size:12px;color:#b5bac1;font-weight:600;margin-top:8px}
+
+
+/* minigame Bartic Phone (telefone sem fio desenhado) */
+.barticbox{background:linear-gradient(160deg,#2a1b4d,#1e1f22 55%);width:min(1080px,100%)}
+.bartic-status{text-align:center;font-weight:900;font-size:clamp(17px,3vw,23px);color:#e5dbff;margin:2px 0 8px}
+.bartic-timerbar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:10px}
+.bartic-timerbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#51cf66,#ffd43b,#ff6b6b);border-radius:99px;transition:width .25s linear}
+.bartic-grid{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:start}
+.bartic-players{display:flex;flex-direction:column;gap:7px}
+.bartic-player{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:8px 10px;font-weight:800;font-size:14px}
+.bartic-player.done{border-color:#51cf66;background:rgba(81,207,102,.14)}
+.bartic-player .pts{margin-left:auto;color:#ffd43b}
+.bartic-modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0;text-align:left}
+.bartic-mode{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);border-radius:14px;padding:10px;color:#f2f3f5;cursor:pointer;font-weight:800}
+.bartic-mode small{display:block;font-weight:600;opacity:.8;margin-top:3px;line-height:1.35}
+.bartic-mode.on{border-color:#ffd43b;background:rgba(255,212,59,.15)}
+.bartic-mode:disabled{cursor:default;opacity:.85}
+.bartic-prompt{background:rgba(255,212,59,.14);border:1px solid rgba(255,212,59,.45);border-radius:13px;padding:10px 14px;font-size:19px;font-weight:900;text-align:center;margin-bottom:10px}
+.bartic-canvaswrap{position:relative;background:#fff;border-radius:14px;overflow:hidden;aspect-ratio:8/5}
+.bartic-canvaswrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#barticCanvas{touch-action:none}
+#barticCanvas.drawing{cursor:crosshair}
+.bartic-writerow{display:flex;gap:8px;margin-top:10px}
+.bartic-writerow input{flex:1;min-width:0;padding:13px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#2b2d31;color:#fff;font-size:17px}
+.bartic-center-panel{text-align:center;padding:20px 14px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25);border-radius:14px}
+.bartic-reveal-text{font-size:clamp(20px,4vw,30px);font-weight:900;text-align:center;padding:26px 12px}
+.bartic-reveal-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.bartic-custom{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.bartic-custom label{font-weight:800;font-size:13px;display:flex;gap:6px;align-items:center}
+.bartic-custom select{padding:8px;border-radius:10px;background:#2b2d31;color:#fff;border:1px solid rgba(255,255,255,.3);font-weight:700}
+@media (max-width:820px){
+  .bartic-grid{grid-template-columns:1fr}
+  .bartic-players{flex-direction:row;flex-wrap:wrap}
+  .bartic-player{flex:1 1 42%}
+  .bartic-modes{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+}
 
 /* toasts */
 #toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:100000;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,430px);pointer-events:none}
@@ -1702,6 +1738,7 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <li><b>Aparelhos:</b> trocar câmera, microfone ou saída vale na hora, sem sair da chamada, e a escolha fica salva neste aparelho (PC e celular têm escolhas separadas).</li>
             <li><b>📎 Arquivos:</b> no botão Arquivo do chat (grupo e privada) dá pra mandar qualquer arquivo — PDF, ZIP, MP3, documento — de até <b>600 KB</b>. Quem recebe toca em Baixar e o arquivo desce de verdade, com o nome original. Maior que isso não vai (o banco da BNET não é lugar de arquivo grande).</li>
             <li><b>✏️ Editar e apagar:</b> passa o mouse/toca na tua mensagem: ✏️ edita (fica marcado “editada”) e 🗑️ apaga pra todo mundo (fica “Mensagem apagada” no lugar). Dono/mod continua podendo apagar mensagem dos outros no grupo.</li>
+            <li><b>🎨 Bartic Phone:</b> telefone sem fio desenhado dentro da call (🎉 FUN → 🎮 Minigames). Cada um escreve uma frase, passa pro próximo desenhar, passa pro próximo escrever o que acha que é — no fim revela cada álbum inteiro pra galera rir da bagunça. Quem cria a partida escolhe o modo na sala de espera: Normal, Cópia, Secreto, Animação, Fundo, Quebra-gelo, Pontos, Sanduíche, História, Cadáver Esquisito, Complemento, Peça Faltando, Cooperativo, Obra-prima, Solo e Personalizado — todos funcionando. Ferramentas completas: cores, espessura, balde, formas, borracha, desfazer e limpar, com tempo por etapa (acabou o tempo, entrega o que tiver). É <b>1 partida por call</b>: abrir o Bartic entra na que já tá rolando; quem entra no meio assiste e joga a próxima. Quem tá jogando ganha um 🎮 discreto do lado do nome na call.</li>
             <li><b>Figurinhas:</b> cria de uma imagem do aparelho; fica salva neste aparelho pra reusar. Toca numa figurinha pra enviar, ✕ apaga da coleção.</li>
             <li><b>Popup:</b> o popup da call sai da janela do app (Android: overlay por cima dos outros apps; PC: janela do programa; navegador Chrome/Edge: PiP). Fechar o popup não sai da call.</li>
             <li><b>⚽ Time:</b> em Editar perfil, “Que time você torce?” tem os 156 clubes das Séries A, B, C e D do Brasileirão com o escudo real — busca pelo nome. O escudinho aparece do lado do seu nome no chat, nos membros e na call.</li>
@@ -2603,14 +2640,18 @@ service cloud.firestore {
   </div>
 </div>
 
-<!-- seletor de minigames da chamada: por enquanto so Pintar junto; Quem e/Serrados/Desenhadivinha guardados (ocultos) -->
+<!-- seletor de minigames da chamada: so o Bartic; Pintar junto/Quem e/Serrados/Desenhadivinha guardados (ocultos) -->
 <div id="gamesOv" class="paintov" role="dialog" aria-modal="true" aria-label="Minigames da chamada">
   <div class="paintbox" style="width:min(460px,100%)">
     <div class="painthead">
       <h3>🎮 Minigames</h3>
       <button class="btn danger small" id="gamesClose" type="button" aria-label="Fechar os minigames">✕ Fechar</button>
     </div>
-    <button class="btn" id="gamePaint" type="button" style="width:100%;text-align:left;padding:14px">
+    <button class="btn" id="gameBartic" type="button" style="width:100%;text-align:left;padding:14px">
+      🎨 Bartic Phone<br>
+      <small style="font-weight:600;opacity:.85">Telefone sem fio desenhado: escreve uma frase, o próximo desenha, o outro adivinha — e no fim revela os álbuns. Todos os modos, 1 partida por call.</small>
+    </button>
+    <button class="btn" id="gamePaint" type="button" style="display:none;width:100%;text-align:left;padding:14px">
       🎨 Pintar junto<br>
       <small style="font-weight:600;opacity:.85">Quadro compartilhado: todo mundo no canal pinta e apaga junto, em tempo real.</small>
     </button>
@@ -2627,6 +2668,65 @@ service cloud.firestore {
       <small style="font-weight:600;opacity:.85">Sala de espera com rei: 20s pra entitular, 1min30 pra desenhar, a galera chuta o que é e no final revela tudo.</small>
     </button>
     <div class="paintnote">Pra passar o tempo durante a chamada. Só quem tá na call joga.</div>
+  </div>
+</div>
+
+<!-- minigame Bartic Phone: telefone sem fio desenhado, 1 partida por call -->
+<div id="barticOv" class="paintov" role="dialog" aria-modal="true" aria-label="Minigame Bartic Phone">
+  <div class="paintbox barticbox">
+    <div class="painthead">
+      <h3>🎨 Bartic Phone</h3>
+      <span id="barticClock" style="font-weight:900;font-size:18px"></span>
+      <button class="btn danger small" id="barticClose" type="button" aria-label="Fechar o Bartic">✕ Fechar</button>
+    </div>
+    <div class="bartic-status" id="barticStatus"></div>
+    <div class="bartic-timerbar"><i id="barticTimerFill"></i></div>
+    <div class="bartic-grid">
+      <div class="bartic-players" id="barticPlayers"></div>
+      <div>
+        <div class="bartic-center-panel" id="barticPanel"></div>
+        <div id="barticStage" style="display:none">
+          <div class="bartic-prompt" id="barticPrompt" style="display:none"></div>
+          <div class="painttools" id="barticTools" style="display:none">
+            <div class="palette" id="barticPalette" aria-label="Paleta de cores do Bartic"></div>
+            <label style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px">Cor livre
+              <input type="color" id="barticColor" value="#000000" aria-label="Escolher qualquer cor">
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px">Pincel
+              <input type="range" id="barticSize" min="2" max="42" value="7" aria-label="Tamanho do pincel">
+            </label>
+            <button class="btn ghost small" data-bartic-tool="pen" type="button">✏️ Caneta</button>
+            <button class="btn ghost small" data-bartic-tool="fill" type="button">🪣 Balde</button>
+            <button class="btn ghost small" data-bartic-tool="line" type="button">📏 Linha</button>
+            <button class="btn ghost small" data-bartic-tool="rect" type="button">⬛ Retângulo</button>
+            <button class="btn ghost small" data-bartic-tool="circle" type="button">⭕ Círculo</button>
+            <button class="btn ghost small" data-bartic-tool="eraser" type="button">🧽 Borracha</button>
+            <button class="btn ghost small" id="barticUndo" type="button">↩️ Desfazer</button>
+            <button class="btn ghost small" id="barticClear" type="button">🧹 Limpar</button>
+          </div>
+          <div class="bartic-canvaswrap" id="barticCanvasWrap">
+            <canvas id="barticPrev" width="960" height="600"></canvas>
+            <canvas id="barticCanvas" width="960" height="600"></canvas>
+          </div>
+          <div class="bartic-writerow" id="barticWriteRow" style="display:none">
+            <input id="barticText" maxlength="120" placeholder="Escreve aqui…" autocomplete="off" aria-label="Sua frase">
+            <button class="btn ghost" id="barticRandom" type="button" title="Frase aleatória">🎲</button>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+            <button class="btn" id="barticDone" type="button" style="font-size:17px;padding:12px 28px">✅ Pronto!</button>
+          </div>
+          <div class="paintnote" id="barticWaitNote" style="text-align:center"></div>
+        </div>
+        <div id="barticReveal" style="display:none">
+          <div class="bartic-reveal-text" id="barticRevealText"></div>
+          <div class="bartic-canvaswrap" id="barticRevealWrap">
+            <canvas id="barticRevealCanvas" width="960" height="600"></canvas>
+          </div>
+          <div class="bartic-reveal-nav" id="barticRevealNav"></div>
+        </div>
+      </div>
+    </div>
+    <div class="paintnote">Uma partida de Bartic por call: quem abrir entra na que já tá rolando. Só quem tá na call joga — fechar a janelinha não sai da partida.</div>
   </div>
 </div>
 
@@ -2813,7 +2913,7 @@ let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let screenWatchPid = ""; /* tela remota que EU escolhi ver (opcional, igual cinema) */
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-28.9";
+const BNET_VERSION = "2026-12-28.10";
 const BNET_UPDATED = "28/12/2026";
 /* Toque da ligação privada: MP3 do Miguel embutido abaixo
    (1,04s, loop até fechar os 30s da chamada ou atender/recusar).
@@ -4322,7 +4422,7 @@ function renderSideChannels(){
                 const st = m.self ? myMediaState() : sanitizeMediaState(m.state);
                 const kickBtn = (canModerateGroup(g) && !m.self && m.uid && m.uid !== g.ownerUid)
                   ? '<button class="kickbtn" type="button" data-kickuid="'+esc(m.uid)+'" data-kickname="'+esc(m.profile.name)+'" data-kickchan="'+n+'" title="Remover do canal (dono/mod)" aria-label="Remover '+esc(m.profile.name)+' do canal">👢</button>' : "";
-                return '<div class="voicemember" data-vmember="'+esc(pid)+'">' + avatarHTML(m.profile) + '<span class="nm">'+esc(m.profile.name)+(m.self?" (você)":"")+teamBadgeHTML(m.profile)+'</span>' +
+                return '<div class="voicemember" data-vmember="'+esc(pid)+'">' + avatarHTML(m.profile) + '<span class="nm">'+esc(m.profile.name)+(m.self?" (você)":"")+teamBadgeHTML(m.profile)+((typeof barticPlayingPids !== "undefined" && barticPlayingPids.has(pid)) ? ' <span title="Jogando Bartic">🎮</span>' : "")+'</span>' +
                 (st.screen ? '<span title="Compartilhando a tela">'+IC.screen+'</span>' : "") +
                 (st.cam ? '<span title="Câmera ligada">'+IC.video+'</span>' : "") +
                 (!st.mic || (m.self && mutedSelf) ? '<span class="muted-ic" title="Microfone mutado">'+IC.micOff+'</span>' : IC.mic) + kickBtn + "</div>";
@@ -4423,7 +4523,7 @@ function closeCallChildren(){
   const ao = $("#audioOutMenu"); if(ao) ao.style.display = "none";
   const dp = $("#diagPanel"); if(dp) dp.style.display = "none";
   if(typeof diagOpen !== "undefined") diagOpen = false;
-  ["#gamesOv","#paintOv","#quemOv","#serrOv","#dgaOv"].forEach(sel=>{
+  ["#gamesOv","#paintOv","#quemOv","#serrOv","#dgaOv","#barticOv"].forEach(sel=>{
     const el = $(sel); if(el) el.classList.remove("on");
   });
   if(typeof fitTiles === "function") fitTiles();
@@ -6488,6 +6588,10 @@ function handleData(d, fromPeer, conn){
       handleSecretMusic(d);
       break;
     }
+    case "bartic": {
+      handleBartic(d);
+      break;
+    }
     case "desenha": {
       handleDesenha(d);
       break;
@@ -7726,7 +7830,7 @@ function renderTiles(){
   const cinKey = cinEntry && cinEntry.cinema ? cinEntry.uid + ":" + cinEntry.cinema.videoId + "@" + cinEntry.cinema.startedAt : "";
   const sig = list.map(([pid,m])=>{
     const st = m.self ? myMediaState() : sanitizeMediaState(m.state);
-    return pid + ":" + m.profile.name + ":" + (m.profile.team||"") + ":" + (st.cam?1:0) + (st.mic?1:0) + (st.screen?1:0) + ":" + (mediaCalls.has(pid)?1:0) + ":" + (inCall?1:0) + ":" + (remoteScreens.has(pid)?1:0);
+    return pid + ":" + m.profile.name + ":" + (m.profile.team||"") + ":" + (st.cam?1:0) + (st.mic?1:0) + (st.screen?1:0) + ":" + (mediaCalls.has(pid)?1:0) + ":" + (inCall?1:0) + ":" + (remoteScreens.has(pid)?1:0) + ":bt" + ((typeof barticPlayingPids !== "undefined" && barticPlayingPids.has(pid))?1:0);
   }).join("|") + "|cin:" + cinKey + "|watch:" + screenWatchPid;
   if(sig === tilesSig && box.querySelector("[data-tile]")){
     list.forEach(([pid,m])=> attachTileVideo(pid, m));
@@ -7748,7 +7852,7 @@ function renderTiles(){
       (!m.self && (st.screen || remoteScreens.has(pid)) && screenWatchPid !== pid ? '<button type="button" class="screenbtn" data-screenwatch="'+esc(pid)+'" aria-label="Ver a tela de '+esc(p.name)+'">🖥️ ver tela</button>' : "")+
       "</div>"+
       '<video autoplay playsinline muted></video>'+
-      '<span class="tag">'+esc(m.self ? "Você" : p.name)+teamBadgeHTML(p)+(!st.mic ? ' <span class="muted-ic">'+IC.micOff+"</span>" : "")+"</span></div>";
+      '<span class="tag">'+esc(m.self ? "Você" : p.name)+teamBadgeHTML(p)+((typeof barticPlayingPids !== "undefined" && barticPlayingPids.has(pid)) ? ' <span title="Jogando Bartic">🎮</span>' : "")+(!st.mic ? ' <span class="muted-ic">'+IC.micOff+"</span>" : "")+"</span></div>";
   }).join("");
   list.forEach(([pid,m])=> attachTileVideo(pid, m));
   box.querySelectorAll("[data-cinemawatch]").forEach(b=> b.onclick = ()=> openCinemaViewer());
@@ -12048,7 +12152,7 @@ document.addEventListener("keydown", e=>{
   if(on("#callSettingsPanel") || on("#callFunPanel") || on("#shareMenu")){
     closeCallPanels(null); if(typeof fitTiles === "function") fitTiles(); return;
   }
-  for(const sel of ["#paintOv","#quemOv","#serrOv","#dgaOv","#gamesOv"]){
+  for(const sel of ["#barticOv","#paintOv","#quemOv","#serrOv","#dgaOv","#gamesOv"]){
     if(on(sel)){ $(sel).classList.remove("on"); return; }
   }
   if(on("#channelFormOv")){ closeChannelForm(); return; }
@@ -12603,6 +12707,869 @@ function quemNameOf(pid){
   const m = members.get(pid);
   return m ? m.profile.name : "alguém";
 }
+
+
+/* ================= minigame Bartic Phone =================
+   Telefone sem fio desenhado (estilo Gartic Phone), dentro do
+   app, sem site: cada um escreve uma frase, passa pro proximo
+   desenhar, passa pro proximo escrever o que acha que e, e no
+   fim revela cada album inteiro. Todos os modos classicos.
+   1 partida por call: quem coordena (master) guarda os albuns
+   e distribui pelo canal de dados que ja existe; quem abrir
+   entra na partida que ja esta rolando. So quem ta na call
+   joga; quem entra no meio assiste e joga a proxima. Sem
+   Firestore: quota intacta. */
+const BARTIC_MODES = [
+  { id:"normal",     emoji:"📞", name:"Normal",        desc:"Escreve, desenha, adivinha — alternando até o álbum voltar." },
+  { id:"knockoff",   emoji:"🪞", name:"Cópia (Knock-Off)", desc:"Só desenho: copia o desenho anterior de memória, cada vez mais rápido." },
+  { id:"secret",     emoji:"🕵️", name:"Secreto",       desc:"Igual ao Normal, mas a frase fica censurada e o desenho some enquanto desenha." },
+  { id:"animation",  emoji:"🎬", name:"Animação",      desc:"Cada um desenha o próximo quadro da animação, por cima do anterior." },
+  { id:"background", emoji:"🖼️", name:"Fundo (Background)", desc:"Primeiro um fundo fixo, depois anima por cima dele." },
+  { id:"icebreaker", emoji:"🧊", name:"Quebra-gelo",   desc:"Uma pergunta pra galera toda: todo mundo desenha a mesma coisa." },
+  { id:"score",      emoji:"🏆", name:"Pontos (Score)", desc:"Normal valendo ponto: manter o sentido da frase/desenho pontua." },
+  { id:"sandwich",   emoji:"🥪", name:"Sanduíche",     desc:"Escreve uma vez, desenha até o fim e só no final descrevem." },
+  { id:"story",      emoji:"📖", name:"História",      desc:"Só escrita: continua a história vendo só a frase anterior." },
+  { id:"corpse",     emoji:"🧟", name:"Cadáver Esquisito", desc:"Cada um desenha uma parte do personagem: cabeça, corpo e pernas." },
+  { id:"complement", emoji:"✨", name:"Complemento",   desc:"Começa com umas linhas simples e os outros completam o desenho." },
+  { id:"missing",    emoji:"🧩", name:"Peça Faltando", desc:"Cada vez adiciona uma parte do desenho… e outra some." },
+  { id:"coop",       emoji:"🤝", name:"Cooperativo",   desc:"Uma frase só e todo mundo adiciona no mesmo desenho, um por vez." },
+  { id:"masterpiece",emoji:"🎨", name:"Obra-prima",    desc:"Um desenho só, sem tempo: capricha e aperta Pronto." },
+  { id:"solo",       emoji:"🧍", name:"Solo",          desc:"Sua própria animação de 5 quadros, sozinho ou junto da galera." },
+  { id:"custom",     emoji:"🛠️", name:"Personalizado", desc:"Você monta: ordem das tarefas, tempo e número de voltas." }
+];
+const BARTIC_SENTENCES = [
+  "Um gato pilotando um foguete","A pantera negra de óculos de sol","Um pinguim tomando sorvete na praia",
+  "Um robô fazendo brigadeiro","Uma girafa andando de bicicleta","Um peixe com guarda-chuva",
+  "Um dragão escovando os dentes","Uma capivara jogando futebol","Um astronauta plantando feijão na lua",
+  "Um cachorro dirigindo um ônibus","Uma galinha fazendo academia","Um polvo tocando bateria",
+  "Um urso tomando banho de banheira","Uma tartaruga correndo uma maratona","Um macaco comendo pizza no telhado",
+  "Um tubarão de dentista","Uma coruja estudando pra prova","Um sapo cantando no chuveiro",
+  "Uma abelha entregando encomendas","Um elefante equilibrando xícaras","Um pirata procurando Wi-Fi",
+  "Uma bruxa fazendo miojo","Um dinossauro andando de skate","Um coelho mágico tirando um homem da cartola"
+];
+const BARTIC_QUESTIONS = [
+  "Qual seu filme favorito?","O que você faria com um milhão?","Qual seu maior medo?",
+  "Desenha seu fim de semana perfeito","Qual animal você seria?","O que tem na sua geladeira agora?",
+  "Desenha a gente daqui a 10 anos","Qual seu talento escondido?","Desenha seu quarto dos sonhos"
+];
+let bartic = null; /* estado da partida (master manda, resto espelha) */
+let barticSearching = 0, barticTickTimer = null;
+var barticPlayingPids = new Set(); /* 🎮 do lado do nome de quem joga */
+let barticLastSync = 0;
+let barticTool = "pen", barticColor = "#000000", barticSize = 7;
+let barticMyStrokes = [], barticDrawing = null, barticGroupSeq = 0;
+let barticSubmittedLocal = false, barticStepSeen = -1, barticPrevHideAt = 0;
+let barticRevealAnim = null;
+function barticModeInfo(id){ return BARTIC_MODES.find(m=>m.id===id) || BARTIC_MODES[0]; }
+function barticMe(){ return bartic && bartic.players.find(p=>p.pid===myPeerId); }
+function barticIsMaster(){ return !!(bartic && bartic.master===myPeerId); }
+function barticName(pid){
+  const p = bartic && bartic.players.find(x=>x.pid===pid);
+  return p ? p.name : quemNameOf(pid);
+}
+function barticNorm(s){
+  return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>2);
+}
+/* quantos passos e o tipo de cada passo, por modo */
+function barticPlan(mode, n, custom){
+  const alt = t => t % 2 === 0 ? "write" : "draw";
+  switch(mode){
+    case "normal": case "secret": case "score":
+      return { steps:n, type:alt };
+    case "story": return { steps:n, type:()=>"write" };
+    case "knockoff": case "animation": case "background":
+    case "complement": case "missing":
+      return { steps:n, type:()=>"draw" };
+    case "sandwich":
+      return { steps:n+1, type:t=> (t===0 || t===n) ? "write" : "draw" };
+    case "corpse": return { steps:3, type:()=>"draw" };
+    case "solo": return { steps:5, type:()=>"draw" };
+    case "masterpiece": return { steps:1, type:()=>"draw" };
+    case "icebreaker": return { steps:2, type:t=> t===0 ? "write" : "draw" };
+    case "coop": return { steps:n+1, type:t=> t===0 ? "write" : "draw" };
+    case "custom": {
+      const base = custom.turns === "half" ? Math.max(2, Math.ceil(n/2))
+        : custom.turns === "double" ? n*2 : n;
+      const type = custom.order === "draw" ? ()=>"draw"
+        : custom.order === "write" ? ()=>"write" : alt;
+      return { steps:base, type };
+    }
+  }
+  return { steps:n, type:alt };
+}
+function barticStepMs(mode, step, type, custom){
+  if(mode === "masterpiece") return 0;
+  if(mode === "custom" && custom.time === "none") return 0;
+  let ms = type === "write" ? 60000 : 90000;
+  if(mode === "knockoff") ms = Math.max(25000, 75000 - step*10000);
+  if(mode === "custom"){
+    if(custom.time === "fast") ms = Math.round(ms*.5);
+    if(custom.time === "slow") ms = Math.round(ms*1.6);
+  }
+  return ms;
+}
+/* album que o jogador de indice p faz no passo t */
+function barticAlbumFor(pIdx, step){
+  const n = bartic.players.length;
+  if(bartic.mode === "solo" || bartic.mode === "masterpiece" || bartic.mode === "icebreaker")
+    return 0;
+  if(bartic.mode === "coop") return 0;
+  return ((pIdx - step) % n + n) % n;
+}
+function barticMyAlbumIdx(){
+  const idx = bartic.players.findIndex(p=>p.pid===myPeerId);
+  return idx < 0 ? -1 : barticAlbumFor(idx, bartic.step);
+}
+function barticPayload(){
+  return { id:bartic.id, master:bartic.master, mode:bartic.mode, custom:bartic.custom,
+    phase:bartic.phase, players:bartic.players, spectators:bartic.spectators,
+    step:bartic.step, totalSteps:bartic.totalSteps, deadline:bartic.deadline,
+    albums:bartic.albums, submitted:bartic.submitted, prompts:bartic.prompts,
+    revealAlbum:bartic.revealAlbum, revealStep:bartic.revealStep, scores:bartic.scores };
+}
+function barticSendState(){
+  if(!barticIsMaster()) return;
+  barticLastSync = Date.now();
+  broadcast({ type:"bartic", act:"state", state:barticPayload() });
+  barticRender();
+}
+function barticNewLobby(){
+  bartic = { id:uid(), master:myPeerId, mode:"normal",
+    custom:{ order:"alt", time:"normal", turns:"all" },
+    phase:"lobby",
+    players:[{ pid:myPeerId, name:quemNameOf(myPeerId) }], spectators:[],
+    step:0, totalSteps:0, deadline:0, albums:[], submitted:{}, prompts:{},
+    revealAlbum:0, revealStep:0, scores:{} };
+  barticSendState();
+}
+function openBartic(){
+  if(!inCall || roomState !== "on" || (roomKind !== "grupo" && roomKind !== "dm")){
+    toast("Bartic é só pra quem tá na call: entra na chamada e toca em 🎮 Minigames.", true);
+    return;
+  }
+  $("#barticOv").classList.add("on");
+  barticStartTick();
+  if(bartic){
+    /* ja tem partida nesta call: entra nela, nao cria outra */
+    if(!barticMe() && !(bartic.spectators||[]).includes(myPeerId))
+      broadcast({ type:"bartic", act:"join", name:quemNameOf(myPeerId) });
+    else if(!barticIsMaster()) broadcast({ type:"bartic", act:"sync-req" });
+    barticRender();
+    return;
+  }
+  barticSearching = Date.now();
+  broadcast({ type:"bartic", act:"sync-req" });
+  barticRender();
+  const at = barticSearching;
+  setTimeout(()=>{
+    if(bartic || barticSearching !== at) return;
+    if(!$("#barticOv").classList.contains("on")) return;
+    barticNewLobby();
+  }, 900);
+}
+function barticStartMatch(){
+  if(!barticIsMaster() || bartic.phase === "step") return;
+  const inCallPids = new Set(quemPlayers().map(p=>p.pid));
+  /* espectadores da partida anterior viram jogadores nesta */
+  (bartic.spectators||[]).forEach(pid=>{
+    if(inCallPids.has(pid) && !bartic.players.some(p=>p.pid===pid))
+      bartic.players.push({ pid, name:quemNameOf(pid) });
+  });
+  bartic.spectators = [];
+  bartic.players = bartic.players.filter(p=>inCallPids.has(p.pid));
+  const min = (bartic.mode==="solo" || bartic.mode==="masterpiece") ? 1 : 2;
+  if(bartic.players.length < min){
+    toast("Bartic precisa de pelo menos " + min + " pessoa(s) na call 🎨", true);
+    barticSendState(); return;
+  }
+  const n = bartic.players.length;
+  const plan = barticPlan(bartic.mode, n, bartic.custom);
+  bartic.totalSteps = plan.steps;
+  bartic.step = 0;
+  bartic.scores = {};
+  bartic.prompts = {};
+  const single = ["icebreaker","coop","masterpiece"].includes(bartic.mode);
+  bartic.albums = single
+    ? [{ owner:bartic.master, entries:[] }]
+    : bartic.players.map(p=>({ owner:p.pid, entries:[] }));
+  if(bartic.mode === "masterpiece")
+    bartic.players.forEach(p=>{
+      bartic.prompts[p.pid] = BARTIC_SENTENCES[Math.floor(Math.random()*BARTIC_SENTENCES.length)];
+    });
+  barticBeginStep();
+}
+function barticStepType(step){
+  return barticPlan(bartic.mode, bartic.players.length, bartic.custom).type(step);
+}
+function barticBeginStep(){
+  bartic.phase = "step";
+  bartic.submitted = {};
+  const type = barticStepType(bartic.step);
+  const ms = barticStepMs(bartic.mode, bartic.step, type, bartic.custom);
+  bartic.deadline = ms ? Date.now() + ms : 0;
+  barticSendState();
+}
+/* quem precisa entregar neste passo */
+function barticExpectedPids(){
+  if((bartic.mode === "icebreaker" || bartic.mode === "coop") && bartic.step === 0) return [bartic.master];
+  if(bartic.mode === "coop" && bartic.step > 0)
+    return [bartic.players[(bartic.step-1) % bartic.players.length].pid];
+  return bartic.players.map(p=>p.pid);
+}
+function barticSubmit(entry, fromPid){
+  if(!barticIsMaster() || bartic.phase !== "step") return;
+  if(!barticExpectedPids().includes(fromPid) || bartic.submitted[fromPid]) return;
+  const type = barticStepType(bartic.step);
+  const clean = { pid:fromPid, type,
+    text: type === "write" ? String(entry.text||"").trim().slice(0,120) : "",
+    strokes: type === "draw" && Array.isArray(entry.strokes) ? entry.strokes.slice(0,3000) : [] };
+  if(bartic.mode === "icebreaker" || bartic.mode === "masterpiece" || bartic.mode === "coop"){
+    bartic.albums[0].entries.push(clean);
+  }else{
+    const pIdx = bartic.players.findIndex(p=>p.pid===fromPid);
+    const aIdx = barticAlbumFor(pIdx, bartic.step);
+    bartic.albums[aIdx].entries[bartic.step] = clean;
+  }
+  bartic.submitted[fromPid] = true;
+  if(barticExpectedPids().every(pid=>bartic.submitted[pid])) barticAdvance();
+  else barticSendState();
+}
+function barticAdvance(){
+  if(!barticIsMaster()) return;
+  /* preenche quem nao entregou (saiu/caiu) com vazio */
+  barticExpectedPids().forEach(pid=>{
+    if(!bartic.submitted[pid]){
+      const type = barticStepType(bartic.step);
+      const blank = { pid, type, text:"", strokes:[] };
+      if(bartic.mode === "icebreaker" || bartic.mode === "masterpiece" || bartic.mode === "coop")
+        bartic.albums[0].entries.push(blank);
+      else{
+        const pIdx = bartic.players.findIndex(p=>p.pid===pid);
+        bartic.albums[barticAlbumFor(pIdx, bartic.step)].entries[bartic.step] = blank;
+      }
+      bartic.submitted[pid] = true;
+    }
+  });
+  bartic.step++;
+  if(bartic.step >= bartic.totalSteps) barticBeginReveal();
+  else barticBeginStep();
+}
+function barticComputeScores(){
+  const scores = {};
+  bartic.players.forEach(p=> scores[p.pid] = 0);
+  bartic.albums.forEach(album=>{
+    let lastText = "";
+    album.entries.forEach((e,i)=>{
+      if(!e) return;
+      if(e.type === "write"){
+        if(i > 0 && lastText){
+          const a = new Set(barticNorm(lastText)), b = barticNorm(e.text);
+          const hits = b.filter(w=>a.has(w)).length;
+          if(hits > 0) scores[e.pid] = (scores[e.pid]||0) + 1;
+        }
+        lastText = e.text;
+      }else if(e.type === "draw"){
+        const next = album.entries[i+1];
+        if(next && next.type === "write" && lastText){
+          const a = new Set(barticNorm(lastText)), b = barticNorm(next.text);
+          if(b.some(w=>a.has(w))) scores[e.pid] = (scores[e.pid]||0) + 1;
+        }
+      }
+    });
+  });
+  return scores;
+}
+function barticBeginReveal(){
+  bartic.phase = "reveal";
+  bartic.deadline = 0;
+  bartic.revealAlbum = 0; bartic.revealStep = 0;
+  if(bartic.mode === "score") bartic.scores = barticComputeScores();
+  barticSendState();
+}
+function handleBartic(d){
+  if(!d || !inCall) return;
+  const from = d._from;
+  if(d.act === "state" && d.state && d.state.id){
+    const s = d.state;
+    if(bartic && bartic.id !== s.id){
+      const minePlaying = bartic.phase === "step";
+      const theirsPlaying = s.phase === "step";
+      if(minePlaying && !theirsPlaying) return;
+      if(!minePlaying && !theirsPlaying && String(bartic.master) < String(s.master)) return;
+    }
+    bartic = s;
+    barticSearching = 0;
+    /* sem anuncio: quem ta jogando ganha so um 🎮 discreto do
+       lado do nome na call (pedido do Miguel) */
+    if(!barticMe() && !(bartic.spectators||[]).includes(myPeerId) &&
+       $("#barticOv").classList.contains("on"))
+      broadcast({ type:"bartic", act:"join", name:quemNameOf(myPeerId) });
+    barticStartTick();
+    barticRender();
+    return;
+  }
+  if(d.act === "sync-req"){
+    if(barticIsMaster()) barticSendState();
+    return;
+  }
+  if(d.act === "coop-stroke"){
+    /* cooperativo: galera assiste o desenho ao vivo */
+    if(bartic && bartic.mode === "coop" && bartic.phase === "step" && d.stroke)
+      barticDrawStroke($("#barticCanvas"), d.stroke);
+    return;
+  }
+  if(!barticIsMaster()) return;
+  if(d.act === "join"){
+    const already = bartic.players.some(p=>p.pid===from) ||
+      (bartic.spectators||[]).includes(from);
+    if(!already){
+      if(bartic.phase === "lobby" || bartic.phase === "reveal")
+        bartic.players.push({ pid:from, name:String(d.name||quemNameOf(from)).slice(0,40) });
+      else{
+        /* entrou no meio: assiste esta e joga a proxima */
+        bartic.spectators = bartic.spectators || [];
+        bartic.spectators.push(from);
+      }
+    }
+    barticSendState();
+  }
+  else if(d.act === "submit" && d.step === bartic.step) barticSubmit(d.entry||{}, from);
+  else if(d.act === "mode" && from === bartic.master && bartic.phase === "lobby"){
+    bartic.mode = String(d.mode||"normal");
+    if(d.custom) bartic.custom = d.custom;
+    barticSendState();
+  }
+  else if(d.act === "reveal" && from === bartic.master && bartic.phase === "reveal"){
+    bartic.revealAlbum = Math.max(0, Math.min(bartic.albums.length-1, Number(d.album)||0));
+    bartic.revealStep = Math.max(0, Number(d.step)||0);
+    barticSendState();
+  }
+}
+
+/* ---------- desenho: tracos, balde, formas ---------- */
+function barticDrawStroke(cv, st){
+  if(!cv || !st || !Array.isArray(st.points) || !st.points.length) return;
+  const c = cv.getContext("2d");
+  const color = st.erase ? "#ffffff"
+    : (/^#[0-9a-fA-F]{6}$/.test(st.color||"") ? st.color : "#000000");
+  if(st.fill){
+    barticFloodFill(cv, st.points[0][0]*960, st.points[0][1]*600, color);
+    return;
+  }
+  const size = Math.min(60, Math.max(1, Number(st.size) || 6));
+  const pts = st.points.slice(0,300).map(pt=>[
+    Math.min(1, Math.max(0, Number(pt[0])||0)) * 960,
+    Math.min(1, Math.max(0, Number(pt[1])||0)) * 600 ]);
+  c.strokeStyle = color; c.fillStyle = color;
+  c.lineWidth = size; c.lineCap = "round"; c.lineJoin = "round";
+  if(st.shape && pts.length >= 2){
+    const [x1,y1] = pts[0], [x2,y2] = pts[pts.length-1];
+    c.beginPath();
+    if(st.shape === "line"){ c.moveTo(x1,y1); c.lineTo(x2,y2); }
+    else if(st.shape === "rect") c.rect(Math.min(x1,x2), Math.min(y1,y2), Math.abs(x2-x1), Math.abs(y2-y1));
+    else if(st.shape === "circle")
+      c.ellipse((x1+x2)/2, (y1+y2)/2, Math.abs(x2-x1)/2, Math.abs(y2-y1)/2, 0, 0, Math.PI*2);
+    c.stroke(); return;
+  }
+  if(pts.length === 1){
+    c.beginPath(); c.arc(pts[0][0], pts[0][1], size/2, 0, Math.PI*2); c.fill(); return;
+  }
+  c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+  for(let i=1;i<pts.length;i++) c.lineTo(pts[i][0], pts[i][1]);
+  c.stroke();
+}
+function barticFloodFill(cv, sx, sy, hex){
+  const c = cv.getContext("2d");
+  const W = 960, H = 600;
+  sx = Math.floor(sx); sy = Math.floor(sy);
+  if(sx<0||sy<0||sx>=W||sy>=H) return;
+  const img = c.getImageData(0,0,W,H), data = img.data;
+  const idx = (x,y)=>(y*W+x)*4;
+  const start = idx(sx,sy);
+  const target = [data[start],data[start+1],data[start+2],data[start+3]];
+  const fill = [parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16),255];
+  if(target.every((v,i)=>Math.abs(v-fill[i])<8)) return;
+  const match = i => Math.abs(data[i]-target[0])<32 && Math.abs(data[i+1]-target[1])<32 &&
+                     Math.abs(data[i+2]-target[2])<32 && Math.abs(data[i+3]-target[3])<32;
+  const stack = [[sx,sy]], seen = new Uint8Array(W*H);
+  while(stack.length){
+    const [x,y] = stack.pop();
+    if(x<0||y<0||x>=W||y>=H || seen[y*W+x]) continue;
+    seen[y*W+x] = 1;
+    const i = idx(x,y);
+    if(!match(i)) continue;
+    data[i]=fill[0]; data[i+1]=fill[1]; data[i+2]=fill[2]; data[i+3]=255;
+    stack.push([x+1,y],[x-1,y],[x,y+1],[x,y-1]);
+  }
+  c.putImageData(img,0,0);
+}
+function barticPaintEntries(cv, entries, alpha){
+  const c = cv.getContext("2d");
+  c.save(); c.globalAlpha = alpha == null ? 1 : alpha;
+  (entries||[]).forEach(e=>{ if(e) (e.strokes||[]).forEach(st=>barticDrawStroke(cv, st)); });
+  c.restore();
+}
+function barticClearCv(cv){
+  const c = cv.getContext("2d");
+  c.clearRect(0,0,960,600);
+}
+/* o que eu recebo neste passo (frase pra desenhar / desenho pra descrever) */
+function barticMyTask(){
+  if(!bartic || bartic.phase !== "step" || !barticMe()) return null;
+  if(!barticExpectedPids().includes(myPeerId)) return null;
+  const type = barticStepType(bartic.step);
+  const aIdx = barticMyAlbumIdx();
+  const album = bartic.albums[aIdx];
+  const prev = album && bartic.step > 0 ? album.entries[bartic.step-1] : null;
+  return { type, album, prev, aIdx };
+}
+function barticPrevEntries(task){
+  /* desenho anterior conforme o modo */
+  if(!task || !task.album) return [];
+  const entries = task.album.entries.slice(0, bartic.step).filter(Boolean);
+  switch(bartic.mode){
+    case "complement": return entries.filter(e=>e.type==="draw");
+    case "missing": {
+      const draws = entries.filter(e=>e.type==="draw");
+      return draws.slice(1); /* a parte mais antiga some */
+    }
+    case "coop": return entries.filter(e=>e.type==="draw");
+    case "background": return entries.slice(0,1).concat(entries.slice(-1));
+    default: return task.prev && task.prev.type === "draw" ? [task.prev] : [];
+  }
+}
+function barticRedrawStage(){
+  const prevCv = $("#barticPrev"), cv = $("#barticCanvas");
+  barticClearCv(prevCv); barticClearCv(cv);
+  const task = barticMyTask();
+  if(bartic && bartic.mode === "coop" && bartic.phase === "step" && !task){
+    /* espectador do cooperativo ve o desenho acumulado */
+    barticPaintEntries(prevCv, (bartic.albums[0].entries||[]).filter(e=>e && e.type==="draw"), 1);
+    return;
+  }
+  if(!task) return;
+  const now = Date.now();
+  if(bartic.mode === "knockoff" && bartic.step > 0 && now > barticPrevHideAt){
+    /* copia de memoria: o anterior ja sumiu */
+  }else if(task.type === "draw" || task.type === "write"){
+    const alpha = (bartic.mode === "animation" || bartic.mode === "solo") ? .35
+      : bartic.mode === "corpse" ? .5 : 1;
+    barticPaintEntries(prevCv, barticPrevEntries(task), alpha);
+  }
+  if(bartic.mode !== "secret" || barticSubmittedLocal)
+    barticMyStrokes.forEach(st=>barticDrawStroke(cv, st));
+}
+function barticRefreshPlayingIcon(){
+  const active = bartic && bartic.phase !== "reveal";
+  const pids = active ? bartic.players.map(p=>p.pid).concat(bartic.spectators||[]) : [];
+  barticPlayingPids = new Set(pids);
+  if(typeof renderTiles === "function") renderTiles();
+  if(typeof renderSideChannels === "function") renderSideChannels();
+}
+function barticRender(){
+  const ov = $("#barticOv"); if(!ov) return;
+  barticRefreshPlayingIcon();
+  const panel = $("#barticPanel"), stage = $("#barticStage"), reveal = $("#barticReveal");
+  if(!bartic){
+    $("#barticStatus").textContent = "Procurando partida de Bartic nesta call…";
+    $("#barticPlayers").innerHTML = "";
+    panel.style.display = ""; stage.style.display = "none"; reveal.style.display = "none";
+    panel.innerHTML = "<div style='font-size:22px;font-weight:900'>🎨 Bartic Phone</div>" +
+      "<p>Se já tiver partida rolando, você entra nela. Se não, a sala abre pra galera.</p>";
+    return;
+  }
+  const mode = barticModeInfo(bartic.mode);
+  $("#barticPlayers").innerHTML = bartic.players.map(p=>{
+    const done = bartic.phase === "step" && bartic.submitted[p.pid];
+    const pts = bartic.mode === "score" && bartic.phase === "reveal"
+      ? "<span class='pts'>" + (bartic.scores[p.pid]||0) + " ⭐</span>" : "";
+    return "<div class='bartic-player" + (done ? " done" : "") + "'><span>" +
+      (done ? "✅ " : "🎨 ") + esc(p.name) + (p.pid===myPeerId?" (você)":"") +
+      "</span>" + pts + "</div>";
+  }).join("") + (bartic.spectators||[]).map(pid=>
+    "<div class='bartic-player'><span>👀 " + esc(quemNameOf(pid)) + " (assistindo)</span></div>").join("");
+  if(bartic.phase === "lobby"){
+    stage.style.display = "none"; reveal.style.display = "none"; panel.style.display = "";
+    $("#barticStatus").textContent = "Sala de espera — " + bartic.players.length + " na partida";
+    const modesHtml = "<div class='bartic-modes'>" + BARTIC_MODES.map(m=>
+      "<button type='button' class='bartic-mode" + (m.id===bartic.mode ? " on" : "") +
+      "' data-bartic-mode='" + m.id + "'" + (barticIsMaster() ? "" : " disabled") + ">" +
+      m.emoji + " " + esc(m.name) + "<small>" + esc(m.desc) + "</small></button>").join("") + "</div>";
+    const customHtml = bartic.mode === "custom" && barticIsMaster()
+      ? "<div class='bartic-custom'>" +
+        "<label>Tarefas <select id='barticCustomOrder'>" +
+          "<option value='alt'>Alternando</option><option value='draw'>Só desenho</option><option value='write'>Só escrita</option></select></label>" +
+        "<label>Tempo <select id='barticCustomTime'>" +
+          "<option value='fast'>Rápido</option><option value='normal'>Normal</option><option value='slow'>Devagar</option><option value='none'>Sem tempo</option></select></label>" +
+        "<label>Voltas <select id='barticCustomTurns'>" +
+          "<option value='half'>Metade</option><option value='all'>Todos</option><option value='double'>Dobro</option></select></label></div>"
+      : "";
+    panel.innerHTML = "<div style='font-size:20px;font-weight:900'>" +
+      (barticIsMaster() ? "Escolhe o modo de jogo:" : "Modo: " + mode.emoji + " " + esc(mode.name)) +
+      "</div>" + modesHtml + customHtml +
+      (barticIsMaster()
+        ? "<button class='btn' id='barticStart' type='button' style='font-size:18px;padding:14px 26px'>▶️ Começar — " + mode.emoji + " " + esc(mode.name) + "</button>"
+        : "<p>Esperando " + esc(barticName(bartic.master)) + " começar…</p>");
+    panel.querySelectorAll("[data-bartic-mode]").forEach(b=> b.onclick = ()=>{
+      bartic.mode = b.dataset.barticMode;
+      barticSendState();
+    });
+    const bindCustom = (id,key)=>{
+      const el = $(id); if(!el) return;
+      el.value = bartic.custom[key];
+      el.onchange = ()=>{ bartic.custom[key] = el.value; barticSendState(); };
+    };
+    bindCustom("#barticCustomOrder","order");
+    bindCustom("#barticCustomTime","time");
+    bindCustom("#barticCustomTurns","turns");
+    const sb = $("#barticStart");
+    if(sb) sb.onclick = barticStartMatch;
+    return;
+  }
+  if(bartic.phase === "reveal"){ barticRenderReveal(); return; }
+  /* fase de passo */
+  panel.style.display = "none"; reveal.style.display = "none"; stage.style.display = "";
+  if(barticStepSeen !== bartic.step){
+    barticStepSeen = bartic.step;
+    barticMyStrokes = []; barticSubmittedLocal = false;
+    $("#barticText").value = "";
+    barticPrevHideAt = Date.now() + 5000; /* knock-off: 5s pra memorizar */
+  }
+  const task = barticMyTask();
+  const spectating = !task;
+  const type = barticStepType(bartic.step);
+  $("#barticStatus").textContent = mode.emoji + " " + mode.name +
+    " · passo " + (bartic.step+1) + "/" + bartic.totalSteps +
+    (spectating ? " · você tá assistindo 👀" : "");
+  const prompt = $("#barticPrompt");
+  let promptText = "";
+  if(task && type === "draw"){
+    if(bartic.mode === "masterpiece") promptText = "Desenha: " + (bartic.prompts[myPeerId]||"");
+    else if(bartic.step === 0 && bartic.mode === "icebreaker") promptText = "";
+    else if(bartic.step === 0) promptText = bartic.mode === "background"
+      ? "Desenha o fundo da animação 🖼️"
+      : bartic.mode === "complement" ? "Começa com umas linhas simples ✨"
+      : bartic.mode === "corpse" ? "Desenha a CABEÇA do personagem 🧟"
+      : "Desenha o que você quiser — é o primeiro quadro!";
+    else if(bartic.mode === "icebreaker")
+      promptText = "Pergunta: " + ((bartic.albums[0].entries[0]||{}).text || "");
+    else if(bartic.mode === "coop")
+      promptText = "Adiciona no desenho: " + ((bartic.albums[0].entries[0]||{}).text || "");
+    else if(bartic.mode === "corpse")
+      promptText = "Desenha " + (bartic.step === 1 ? "o CORPO" : "as PERNAS") + " do personagem 🧟";
+    else if(task.prev && task.prev.type === "write")
+      promptText = "Desenha: " + task.prev.text;
+    else if(bartic.mode === "knockoff")
+      promptText = Date.now() < barticPrevHideAt
+        ? "Memoriza o desenho… ele some em 5 segundos! 🪞"
+        : "Agora copia de memória! 🪞";
+    else if(bartic.mode === "animation" || bartic.mode === "solo" || bartic.mode === "background")
+      promptText = "Desenha o próximo quadro da animação 🎬";
+    else if(bartic.mode === "complement") promptText = "Completa o desenho ✨";
+    else if(bartic.mode === "missing") promptText = "Adiciona uma parte — outra sumiu 🧩";
+  }else if(task && type === "write"){
+    promptText = bartic.step === 0
+      ? (bartic.mode === "icebreaker" ? "Escreve a pergunta pra galera toda 🧊"
+         : bartic.mode === "story" ? "Começa a história 📖"
+         : "Escreve uma frase pra alguém desenhar ✍️")
+      : bartic.mode === "story" ? "Continua a história vendo só a frase anterior 📖"
+      : "O que é esse desenho? Escreve o que você acha 🤔";
+    if(bartic.mode === "story" && task.prev && task.prev.text)
+      promptText += " — “" + task.prev.text + "”";
+  }
+  prompt.style.display = promptText ? "" : "none";
+  prompt.textContent = promptText;
+  const canAct = !!task && !barticSubmittedLocal;
+  $("#barticTools").style.display = canAct && type === "draw" ? "flex" : "none";
+  $("#barticCanvas").classList.toggle("drawing", canAct && type === "draw");
+  $("#barticWriteRow").style.display = canAct && type === "write" ? "flex" : "none";
+  $("#barticText").type = bartic.mode === "secret" ? "password" : "text";
+  $("#barticRandom").style.display = bartic.step === 0 ? "" : "none";
+  $("#barticDone").style.display = canAct ? "" : "none";
+  const waiting = barticExpectedPids().filter(pid=>!bartic.submitted[pid]);
+  $("#barticWaitNote").textContent = barticSubmittedLocal
+    ? "✅ Entregue! Esperando: " + waiting.map(barticName).join(", ")
+    : spectating && bartic.mode !== "coop"
+      ? "Você entrou no meio: assiste esta partida e joga a próxima 👀"
+      : spectating ? "Assistindo o desenho cooperativo 🤝" : "";
+  barticRedrawStage();
+}
+function barticRevealEntries(){
+  const album = bartic.albums[bartic.revealAlbum];
+  return album ? album.entries.filter(Boolean) : [];
+}
+function barticRenderReveal(){
+  const panel = $("#barticPanel"), stage = $("#barticStage"), reveal = $("#barticReveal");
+  panel.style.display = "none"; stage.style.display = "none"; reveal.style.display = "";
+  const mode = barticModeInfo(bartic.mode);
+  const entries = barticRevealEntries();
+  const totalAlbums = bartic.albums.length;
+  const isAnim = ["animation","background","solo"].includes(bartic.mode);
+  $("#barticStatus").textContent = "🎉 Revelação — " + mode.emoji + " " + mode.name +
+    (totalAlbums > 1 ? " · álbum " + (bartic.revealAlbum+1) + "/" + totalAlbums +
+      " (começou com " + barticName(bartic.albums[bartic.revealAlbum].owner) + ")" : "");
+  const textEl = $("#barticRevealText"), wrap = $("#barticRevealWrap");
+  const cv = $("#barticRevealCanvas");
+  barticClearCv(cv);
+  clearInterval(barticRevealAnim); barticRevealAnim = null;
+  const showEntry = idx=>{
+    const e = entries[idx];
+    barticClearCv(cv);
+    if(!e){ textEl.textContent = ""; wrap.style.display = "none"; return; }
+    if(e.type === "write"){
+      textEl.textContent = "✍️ " + barticName(e.pid) + ": “" + (e.text || "(em branco)") + "”";
+      wrap.style.display = "none";
+    }else{
+      textEl.textContent = "🎨 Desenho de " + barticName(e.pid);
+      wrap.style.display = "";
+      if(bartic.mode === "complement" || bartic.mode === "missing" || bartic.mode === "coop")
+        barticPaintEntries(cv, entries.slice(0, idx+1).filter(x=>x.type==="draw"), 1);
+      else if(bartic.mode === "corpse")
+        barticPaintEntries(cv, entries.slice(0, idx+1).filter(x=>x.type==="draw"), 1);
+      else if(bartic.mode === "background")
+        barticPaintEntries(cv, [entries[0], e].filter(Boolean), 1);
+      else barticPaintEntries(cv, [e], 1);
+    }
+  };
+  if(isAnim){
+    /* toca a animacao do album em loop */
+    const frames = entries.filter(e=>e.type==="draw");
+    textEl.textContent = "🎬 Animação do álbum " + (bartic.revealAlbum+1) +
+      " — " + frames.length + " quadros";
+    wrap.style.display = "";
+    let f = 0;
+    const playFrame = ()=>{
+      if(!frames.length) return;
+      barticClearCv(cv);
+      if(bartic.mode === "background")
+        barticPaintEntries(cv, [entries[0], frames[f % frames.length]].filter(Boolean), 1);
+      else barticPaintEntries(cv, [frames[f % frames.length]], 1);
+      f++;
+    };
+    playFrame();
+    barticRevealAnim = setInterval(playFrame, 450);
+  }else{
+    const idx = Math.min(bartic.revealStep, Math.max(0, entries.length-1));
+    showEntry(idx);
+  }
+  const nav = $("#barticRevealNav");
+  let scoreHtml = "";
+  if(bartic.mode === "score"){
+    const sorted = [...bartic.players].sort((a,b)=>(bartic.scores[b.pid]||0)-(bartic.scores[a.pid]||0));
+    scoreHtml = "<div style='width:100%;text-align:center;font-weight:900;font-size:18px'>" +
+      sorted.map((p,i)=>["🥇","🥈","🥉"][i] || "🎨").join(" ") + " " +
+      sorted.map(p=>esc(p.name) + " " + (bartic.scores[p.pid]||0) + "⭐").join(" · ") + "</div>";
+  }
+  nav.innerHTML = scoreHtml + (barticIsMaster()
+    ? "<button class='btn ghost' id='barticRevPrev' type='button'>⬅️ Anterior</button>" +
+      "<button class='btn' id='barticRevNext' type='button'>Próximo ➡️</button>" +
+      "<button class='btn ghost' id='barticRevLobby' type='button'>🔁 Nova partida</button>"
+    : "<span style='font-weight:800;color:#b5bac1'>" + esc(barticName(bartic.master)) +
+      " tá apresentando os álbuns…</span>");
+  const go = (album, step)=>{
+    bartic.revealAlbum = album; bartic.revealStep = step;
+    barticSendState();
+  };
+  const prevBtn = $("#barticRevPrev"), nextBtn = $("#barticRevNext"), lobbyBtn = $("#barticRevLobby");
+  if(prevBtn) prevBtn.onclick = ()=>{
+    if(bartic.revealStep > 0) go(bartic.revealAlbum, bartic.revealStep-1);
+    else if(bartic.revealAlbum > 0)
+      go(bartic.revealAlbum-1, bartic.albums[bartic.revealAlbum-1].entries.filter(Boolean).length-1);
+  };
+  if(nextBtn) nextBtn.onclick = ()=>{
+    if(bartic.revealStep < entries.length-1) go(bartic.revealAlbum, bartic.revealStep+1);
+    else if(bartic.revealAlbum < totalAlbums-1) go(bartic.revealAlbum+1, 0);
+  };
+  if(lobbyBtn) lobbyBtn.onclick = ()=>{
+    bartic.phase = "lobby"; bartic.albums = []; bartic.step = 0;
+    barticSendState();
+  };
+}
+function barticSubmitLocal(){
+  if(!bartic || bartic.phase !== "step" || barticSubmittedLocal) return;
+  const task = barticMyTask();
+  if(!task) return;
+  barticSubmittedLocal = true;
+  const entry = { type:task.type,
+    text: $("#barticText").value.trim(),
+    strokes: barticMyStrokes };
+  if(barticIsMaster()) barticSubmit(entry, myPeerId);
+  else broadcast({ type:"bartic", act:"submit", step:bartic.step, entry });
+  barticRender();
+}
+function barticTick(){
+  if(!bartic) return;
+  const now = Date.now();
+  const remain = bartic.deadline ? Math.max(0, bartic.deadline - now) : 0;
+  const type = bartic.phase === "step" ? barticStepType(bartic.step) : "";
+  const total = bartic.phase === "step"
+    ? barticStepMs(bartic.mode, bartic.step, type, bartic.custom) : 0;
+  $("#barticClock").textContent = total ? Math.ceil(remain/1000) + "s" : "";
+  $("#barticTimerFill").style.width = total ? (remain/total*100) + "%" : "0%";
+  /* knock-off: some o desenho anterior depois de memorizar */
+  if(bartic.mode === "knockoff" && bartic.phase === "step" &&
+     barticPrevHideAt && now > barticPrevHideAt && now < barticPrevHideAt + 300)
+    barticRender();
+  /* acabou meu tempo: entrega o que tiver (igual Gartic Phone) */
+  if(bartic.phase === "step" && bartic.deadline && now >= bartic.deadline &&
+     !barticSubmittedLocal && barticMyTask())
+    barticSubmitLocal();
+  /* master saiu da call: primeiro jogador presente assume */
+  const present = new Set(quemPlayers().map(p=>p.pid));
+  if(!present.has(bartic.master) && barticMe() &&
+     bartic.players.find(p=>present.has(p.pid)) &&
+     bartic.players.find(p=>present.has(p.pid)).pid === myPeerId){
+    bartic.master = myPeerId;
+    barticSendState();
+  }
+  if(!barticIsMaster()) return;
+  /* reenvia estado de tempos em tempos: quem entrou depois na
+     call enxerga o 🎮 sem precisar abrir o Bartic */
+  if(now - barticLastSync > 10000 && bartic.phase === "step"){
+    barticLastSync = now;
+    broadcast({ type:"bartic", act:"state", state:barticPayload() });
+  }
+  /* passo vencido com folga: avanca mesmo se alguem caiu */
+  if(bartic.phase === "step" && bartic.deadline && now >= bartic.deadline + 3000)
+    barticAdvance();
+}
+function barticStartTick(){
+  if(barticTickTimer) return;
+  barticTickTimer = setInterval(barticTick, 250);
+}
+(function initBartic(){
+  const cv = $("#barticCanvas"); if(!cv) return;
+  const pal = $("#barticPalette");
+  pal.innerHTML = PAINT_COLORS.map(col=>
+    '<button type="button" class="swatch" data-barticcolor="' + col + '" style="background:' + col + '" aria-label="Cor ' + col + '"></button>').join("");
+  const syncTools = ()=>{
+    pal.querySelectorAll("[data-barticcolor]").forEach(b=>
+      b.classList.toggle("on", barticTool !== "eraser" && b.dataset.barticcolor === barticColor));
+    document.querySelectorAll("[data-bartic-tool]").forEach(b=>{
+      b.classList.toggle("off", b.dataset.barticTool === barticTool);
+      b.setAttribute("aria-pressed", b.dataset.barticTool === barticTool ? "true" : "false");
+    });
+  };
+  pal.querySelectorAll("[data-barticcolor]").forEach(b=> b.onclick = ()=>{
+    barticColor = b.dataset.barticcolor;
+    if(barticTool === "eraser") barticTool = "pen";
+    $("#barticColor").value = barticColor; syncTools();
+  });
+  $("#barticColor").addEventListener("input", e=>{
+    barticColor = e.target.value;
+    if(barticTool === "eraser") barticTool = "pen";
+    syncTools();
+  });
+  $("#barticSize").addEventListener("input", e=>{ barticSize = Number(e.target.value) || 7; });
+  document.querySelectorAll("[data-bartic-tool]").forEach(b=> b.onclick = ()=>{
+    barticTool = b.dataset.barticTool; syncTools();
+  });
+  syncTools();
+  const canDraw = ()=>{
+    const task = bartic && bartic.phase === "step" ? barticMyTask() : null;
+    return !!(task && task.type === "draw" && !barticSubmittedLocal);
+  };
+  const posOf = e=>{
+    const r = cv.getBoundingClientRect();
+    let x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    let y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    if(bartic && bartic.mode === "corpse"){
+      const band = Math.min(2, bartic.step);
+      y = Math.min((band+1)/3 - .001, Math.max(band/3, y));
+    }
+    return [Math.round(x*1000)/1000, Math.round(y*1000)/1000];
+  };
+  const strokeNow = points=>({
+    color:barticColor,
+    size:barticTool === "eraser" ? barticSize*3 : barticSize,
+    erase:barticTool === "eraser",
+    fill:barticTool === "fill",
+    shape:["line","rect","circle"].includes(barticTool) ? barticTool : "",
+    group:barticGroupSeq, points });
+  cv.addEventListener("pointerdown", e=>{
+    if(!canDraw()) return;
+    e.preventDefault();
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    barticGroupSeq++;
+    const pt = posOf(e);
+    if(barticTool === "fill"){
+      const st = strokeNow([pt]);
+      barticMyStrokes.push(st);
+      barticRedrawStage();
+      return;
+    }
+    barticDrawing = { points:[pt], lastSent:0 };
+    barticDrawStroke(cv, strokeNow(barticDrawing.points));
+  });
+  cv.addEventListener("pointermove", e=>{
+    if(!barticDrawing || !canDraw()) return;
+    e.preventDefault();
+    const pt = posOf(e);
+    const prev = barticDrawing.points[barticDrawing.points.length-1];
+    if(Math.abs(pt[0]-prev[0]) + Math.abs(pt[1]-prev[1]) < .002) return;
+    barticDrawing.points.push(pt);
+    if(["line","rect","circle"].includes(barticTool)){
+      barticRedrawStage();
+      barticDrawStroke(cv, strokeNow([barticDrawing.points[0], pt]));
+    }else{
+      barticDrawStroke(cv, strokeNow([prev, pt]));
+    }
+    /* cooperativo: galera assiste ao vivo */
+    if(bartic.mode === "coop"){
+      const now = Date.now();
+      if(now - barticDrawing.lastSent > 60){
+        barticDrawing.lastSent = now;
+        broadcast({ type:"bartic", act:"coop-stroke",
+          stroke:strokeNow(barticDrawing.points.slice(-8)) });
+      }
+    }
+  });
+  const endDraw = ()=>{
+    if(!barticDrawing) return;
+    const pts = barticDrawing.points;
+    barticDrawing = null;
+    if(["line","rect","circle"].includes(barticTool))
+      barticMyStrokes.push(strokeNow([pts[0], pts[pts.length-1]]));
+    else{
+      /* guarda em pedacos pra nao estourar o canal */
+      for(let i=0;i<pts.length;i+=120)
+        barticMyStrokes.push(strokeNow(pts.slice(i, i+121)));
+    }
+    if(bartic.mode === "secret"){
+      /* desenho some: so fica guardado pro album */
+      setTimeout(barticRedrawStage, 900);
+    }
+    barticRedrawStage();
+  };
+  cv.addEventListener("pointerup", endDraw);
+  cv.addEventListener("pointercancel", endDraw);
+  $("#barticUndo").onclick = ()=>{
+    if(!canDraw() || !barticMyStrokes.length) return;
+    const lastGroup = barticMyStrokes[barticMyStrokes.length-1].group;
+    barticMyStrokes = barticMyStrokes.filter(st=>st.group !== lastGroup);
+    barticRedrawStage();
+  };
+  $("#barticClear").onclick = ()=>{
+    if(!canDraw()) return;
+    barticMyStrokes = [];
+    barticRedrawStage();
+  };
+  $("#barticRandom").onclick = ()=>{
+    const list = bartic && bartic.mode === "icebreaker" ? BARTIC_QUESTIONS : BARTIC_SENTENCES;
+    $("#barticText").value = list[Math.floor(Math.random()*list.length)];
+  };
+  $("#barticDone").onclick = barticSubmitLocal;
+  $("#barticText").addEventListener("keydown", e=>{
+    if(e.key === "Enter"){ e.preventDefault(); barticSubmitLocal(); }
+  });
+  $("#gameBartic").onclick = ()=>{ $("#gamesOv").classList.remove("on"); openBartic(); };
+  $("#barticClose").onclick = ()=> $("#barticOv").classList.remove("on");
+  $("#barticOv").addEventListener("pointerdown", e=>{
+    if(e.target.id === "barticOv") $("#barticOv").classList.remove("on");
+  });
+})();
+
 function startQuem(){
   if(!MINIGAMES_GUARDADOS_ATIVOS) return; /* guardado por enquanto */
   if(!inCall || roomState !== "on" || (roomKind !== "grupo" && roomKind !== "dm")){
