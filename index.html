@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-28.1">
+<meta name="bnet-version" content="2026-12-28.2">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -1319,43 +1319,12 @@ body:not([data-view="grupo"]):not([data-view="call"]) .right{transform:translate
 .hometabs button svg.ic{width:18px;height:18px}
 .hometabs .badge{background:var(--coral);color:#fff;font-size:11px;border-radius:99px;padding:1px 7px}
 
-/* ===== 28/12: XP por grupo, enfeites, conquistas e fonte ===== */
+/* ===== 28/12: fonte do app ===== */
 body{font-family:var(--bnet-font,"gg sans","Noto Sans","Helvetica Neue",Helvetica,Arial,sans-serif)}
 h1,h2,h3,.sora,.brand,.bigcode,.invitecode,.codeinput input,.joinrow input,.railbtn.home{font-family:var(--bnet-font-head,var(--bnet-font,"gg sans","Noto Sans","Helvetica Neue",Helvetica,Arial,sans-serif))}
 .fontpick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .fontbtn{border:2px solid var(--line);background:var(--surface2);color:inherit;border-radius:12px;padding:10px 14px;font-size:16px;font-weight:800;cursor:pointer;min-height:46px}
 .fontbtn.on{border-color:var(--accent);background:var(--hover)}
-.xpcard{margin-top:16px;background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:14px}
-.xpcard h3{margin:0 0 4px;font-size:17px}
-.xpbar{height:12px;border-radius:99px;background:rgba(127,127,160,.25);overflow:hidden;margin:10px 0 6px}
-.xpbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8a5cf6,#e05a7a,#f5a623);transition:width .3s}
-.xpcat{font-weight:900;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
-.xpitems{display:flex;gap:8px;flex-wrap:wrap}
-.xpitem{border:2px solid var(--line);background:var(--surface);color:inherit;border-radius:12px;padding:9px 12px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
-.xpitem.on{border-color:var(--accent);background:var(--hover)}
-.xpitem:disabled{opacity:.45;cursor:default}
-.xpitem small{display:block;font-size:11px;color:var(--muted);font-weight:800}
-.xpbadge{display:inline-block;background:rgba(138,92,246,.22);color:#c4b0ff;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:900;margin-left:6px;vertical-align:1px}
-.xptitle{display:inline-block;background:rgba(245,166,35,.18);color:#ffcf7d;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:900;margin-left:6px;vertical-align:1px}
-.xpicon{margin-left:5px}
-.xpeffect-glow{text-shadow:0 0 8px currentColor}
-.xpeffect-neon{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-shadow:0 0 7px currentColor}
-.xpeffect-rainbow{background:linear-gradient(90deg,#ff6b6b,#f5a623,#34d399,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent!important}
-.xpeffect-pulse{animation:xpPulse 1.6s ease-in-out infinite}
-@keyframes xpPulse{0%,100%{opacity:1}50%{opacity:.55}}
-@media (prefers-reduced-motion:reduce){.xpeffect-pulse{animation:none}}
-.av.xpframe-bronze{box-shadow:0 0 0 3px #cd7f32}
-.av.xpframe-prata{box-shadow:0 0 0 3px #c0c6d4}
-.av.xpframe-ouro{box-shadow:0 0 0 3px #f5c542,0 0 10px rgba(245,197,66,.7)}
-.av.xpframe-neon{box-shadow:0 0 0 3px #a78bfa,0 0 12px #8a5cf6}
-.av.xpframe-fogo{box-shadow:0 0 0 3px #ff6b35,0 0 14px rgba(255,80,0,.85)}
-.av.xpframe-diamante{box-shadow:0 0 0 3px #7dd3fc,0 0 16px rgba(125,211,252,.95)}
-.achgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
-.ach{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-.ach .ai{font-size:30px;display:block}
-.ach .an{font-weight:900;margin-top:4px}
-.ach .ad{font-size:12px;color:var(--muted);font-weight:700;margin-top:2px}
-.ach.locked{opacity:.45;filter:grayscale(.7)}
 </style>
 <script>/* Onda 1: tema/streamer antes de pintar (sem piscar) */
 try{var __o1=JSON.parse(localStorage.getItem("bnet-onda1")||"{}");
@@ -1636,10 +1605,6 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
           <p class="note" style="margin:0">A cor da BNET neste aparelho — cada um escolhe a sua, fica salva aqui.</p>
           <div class="themepick" id="themePick"></div>
         </div>
-        <div class="settings-sec" id="achievementsSettings">
-          <h3>🏅 Conquistas</h3>
-          <div id="achievementsList"></div>
-        </div>
         <div class="settings-sec" id="fontSettings">
           <h3>🔤 Fonte do app</h3>
           <div class="fontpick" id="fontPick"></div>
@@ -1694,8 +1659,6 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
             <li><b>⚽ Time:</b> em Editar perfil, “Que time você torce?” tem os 156 clubes das Séries A, B, C e D do Brasileirão com o escudo real — busca pelo nome. O escudinho aparece do lado do seu nome no chat, nos membros e na call.</li>
             <li><b>🔊 Volume de usuários:</b> na call, ⚙️ Config. → Volume de usuários. A barrinha de cada pessoa vale só pra você neste aparelho (0% mudo, 100% normal, até 200% bem alto) e fica salva por pessoa pra próxima call.</li>
 <li><b>📞 Toque e vibração:</b> ligação privada toca por 30 segundos no total (toque de 1s, espera 3s, repete) vibrando 1 segundo, esperando 1 segundo, até atender/recusar ou dar os 30s — parou de vibrar, acabou a chamada. Canal de voz de grupo não vibra. A musiquinha do toque (quando ligam pra você e quando você liga) fica nas configurações, em “Toque da ligação privada”, com volume.</li>
-            <li><b>⭐ XP e nível por grupo:</b> cada grupo tem seu próprio XP e enfeites — nada passa de um grupo pro outro. A cada 20 mensagens válidas naquele grupo você sobe 1 nível. Spam não conta: mensagem repetida, flood muito rápido (menos de 3s entre uma e outra), texto lixo (uma letra só, "aaaaa", só pontuação) e enquete/áudio/figurinha não dão XP. Nas configurações do grupo (nome/setinha ou engrenagem) você vê seu nível, a barrinha de progresso e os enfeites desbloqueados — cor do nome, moldura do avatar, ícone, título e efeito — e escolhe o que equipar naquele grupo; a galera vê equipado no chat e nos membros.</li>
-            <li><b>🏅 Conquistas:</b> medalhas no seu perfil (configurações) por mensagens válidas, nível alto em algum grupo, tempo de call e dias seguidos entrando na BNET.</li>
             <li><b>🔤 Fonte do app:</b> nas configurações dá pra trocar a fonte da BNET inteira; a escolha fica salva neste aparelho.</li>
             <li><b>Conta:</b> com conta, perfil, feed e grupos ficam salvos no Firebase. O código de backup continua funcionando como reserva — guarda ele em lugar seguro.</li>
           </ul>
@@ -2155,7 +2118,6 @@ if(__o1.streamer)document.documentElement.classList.add("bnet-streamer");}catch(
       <button class="iconbtn" id="groupSettingsClose" type="button" aria-label="Fechar configurações do grupo" title="Fechar">✕</button>
     </div>
     <div id="groupInfo"></div>
-    <div id="groupXpCard"></div>
     <div id="groupEventsCard"></div>
     <div id="groupMembersCard"></div>
   </div>
@@ -2435,20 +2397,10 @@ service cloud.firestore {
                .affectedKeys().hasOnly([&#x27;name&#x27;, &#x27;description&#x27;, &#x27;emoji&#x27;,
                  &#x27;color&#x27;, &#x27;photo&#x27;, &#x27;banner&#x27;, &#x27;customChannels&#x27;,
                  &#x27;customTopics&#x27;, &#x27;channelTopics&#x27;, &#x27;updatedAt&#x27;])) ||
-        // membro atualiza a última mensagem ao enviar e o próprio
-        // XP/enfeites do grupo (xpMembers: só a própria chave muda;
-        // cada grupo tem seu XP, nada vaza pro outro)
+        // membro atualiza a última mensagem ao enviar
         (request.auth.uid in resource.data.memberUids
           &amp;&amp; request.resource.data.diff(resource.data)
-               .affectedKeys().hasOnly([&#x27;lastMessage&#x27;, &#x27;xpMembers&#x27;, &#x27;updatedAt&#x27;])
-          &amp;&amp; (!(&#x27;xpMembers&#x27; in request.resource.data)
-              || ((!(&#x27;xpMembers&#x27; in resource.data)
-                   &amp;&amp; request.resource.data.xpMembers.keys()
-                        .hasOnly([request.auth.uid]))
-                  || (&#x27;xpMembers&#x27; in resource.data
-                      &amp;&amp; request.resource.data.xpMembers
-                           .diff(resource.data.xpMembers)
-                           .affectedKeys().hasOnly([request.auth.uid])))))
+               .affectedKeys().hasOnly([&#x27;lastMessage&#x27;, &#x27;updatedAt&#x27;]))
       );
       allow delete: if signedIn()
         &amp;&amp; resource.data.ownerUid == request.auth.uid;
@@ -2772,7 +2724,7 @@ let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let screenWatchPid = ""; /* tela remota que EU escolhi ver (opcional, igual cinema) */
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-28.1";
+const BNET_VERSION = "2026-12-28.2";
 const BNET_UPDATED = "28/12/2026";
 /* Toque da ligação privada: MP3 do Miguel embutido abaixo
    (1,04s, loop até fechar os 30s da chamada ou atender/recusar).
@@ -3776,12 +3728,12 @@ function sanitizeMsg(m){
   return { id: cleanId(m.id), author: sanitizeProfile(m.author),
            text: cleanStr(m.text, 500), time: Number(m.time) || Date.now(), reactions };
 }
-function avatarHTML(p, cls, dot, frame){
+function avatarHTML(p, cls, dot){
   if(!p) p = {name:"?", color:COLORS[0], avatar:"⭐"};
   const photo = safeImg(p.photo);
   const inner = photo ? '<img src="'+photo+'" alt="">' : esc(p.avatar || (p.name||"?").slice(0,1).toUpperCase());
   const dotSt = dot === true ? "online" : (typeof dot === "string" && dot ? dot : "");
-  return '<div class="av '+(cls||"")+(frame?' xpframe-'+frame:'')+'" style="background:'+(/^#[0-9a-fA-F]{6}$/.test(p.color||"") ? p.color : COLORS[0])+'">'+inner+(dotSt?'<span class="dot st-'+dotSt+'" title="'+esc(statusLabel(dotSt))+'"></span>':"")+'</div>';
+  return '<div class="av '+(cls||"")+'" style="background:'+(/^#[0-9a-fA-F]{6}$/.test(p.color||"") ? p.color : COLORS[0])+'">'+inner+(dotSt?'<span class="dot st-'+dotSt+'" title="'+esc(statusLabel(dotSt))+'"></span>':"")+'</div>';
 }
 function showApp(){
   $("#app").style.display = "";
@@ -8171,7 +8123,6 @@ async function onFbUser(user){
     if(snap.exists()){
       const data = snap.data() || {};
       myStatus = cleanStatus(data.status); myStatusAuto = !!data.statusAuto; myStatusAt = Number(data.statusAt) || 0;
-      myAchStats = sanitizeAchStats(data.achStats); touchAchStreak();
       applyDevicePrefs(data.devicePrefs);
       enterWithProfile(sanitizeProfile(data), false);
       startCloudListeners();
@@ -8264,11 +8215,10 @@ function startCloudListeners(){
   const usersQ = FB.query(FB.collection(fbDb, "users"), FB.limit(60));
   unsubUsers = FB.onSnapshot(usersQ, snap=>{
     cloudUsers = snap.docs.map(d=> Object.assign({ uid:d.id, lastSeen:Number(d.data().lastSeen)||0, friendCode:cleanStr(d.data().friendCode,20),
-      status:cleanStatus(d.data().status), statusAuto:!!d.data().statusAuto, statusAt:Number(d.data().statusAt)||0, isBot:!!d.data().isBot, achStats:sanitizeAchStats(d.data().achStats) }, sanitizeProfile(d.data())));
+      status:cleanStatus(d.data().status), statusAuto:!!d.data().statusAuto, statusAt:Number(d.data().statusAt)||0, isBot:!!d.data().isBot }, sanitizeProfile(d.data())));
     const selfDoc = cloudUsers.find(u=>u.uid===fbUser.uid);
     if(selfDoc && selfDoc.statusAt > myStatusAt){ myStatus = selfDoc.status; myStatusAuto = selfDoc.statusAuto; myStatusAt = selfDoc.statusAt; refreshMe(); renderStatusSettings(); }
     if(selfDoc && selfDoc.friendCode && !myFriendCode){ myFriendCode = selfDoc.friendCode; refreshSettingsExtra(); }
-    if(selfDoc && selfDoc.achStats && selfDoc.achStats.callSec > myAchStats.callSec) myAchStats.callSec = selfDoc.achStats.callSec;
     renderCloudFriends(); refreshPresenceUI(); renderFriends();
     const stSig = cloudUsers.map(u=>u.uid+":"+statusOfUid(u.uid)).sort().join(",");
     if(stSig !== window.__bnetStatusSig){ window.__bnetStatusSig = stSig; renderSideChannels(); if(currentDmUid) renderDmHead(); }
@@ -8534,7 +8484,7 @@ async function ensureFriendCode(existing){
 function refreshSettingsExtra(){
   const el = $("#myFriendCode");
   if(el) el.textContent = fbUser ? (myFriendCode || "gerando… (se não aparecer, publica as regras novas)") : "precisa de conta";
-  renderNotifSettings(); renderStatusSettings(); renderAchievements(); renderFontPick();
+  renderNotifSettings(); renderStatusSettings(); renderFontPick();
 }
 async function copyFriendCode(){
   if(!myFriendCode){ toast("Seu código de amigo ainda não gerou. Confere se as regras novas do Firestore foram publicadas.", true); return; }
@@ -8809,8 +8759,8 @@ function renderDmMessages(){
   box.innerHTML = dmMessages.map((m,i)=>{
     const mine = fbUser && m.authorUid===fbUser.uid;
     return dateSepHTML(m.time, i ? dmMessages[i-1].time : 0) +
-      '<div class="msg'+(mine?" mine":"")+'" data-mid="'+esc(m.id)+'">' + avatarHTML(m.author,"sm","",xpFrameOf(g,m.authorUid)) +
-      '<div class="msgcol"><div class="bubble"><span class="who"><span class="nm">' + xpNameHTML(g, m.authorUid, mine ? "Você" : m.author.name) + teamBadgeHTML(m.author) + '</span>' +
+      '<div class="msg'+(mine?" mine":"")+'" data-mid="'+esc(m.id)+'">' + avatarHTML(m.author,"sm") +
+      '<div class="msgcol"><div class="bubble"><span class="who"><span class="nm">' + esc(mine ? "Você" : m.author.name) + teamBadgeHTML(m.author) + '</span>' +
       '<span class="when">' + new Date(m.time).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + "</span>" +
       (m.pinned ? '<span class="pinchip">📌 fixada</span>' : "") + "</span>" +
       quoteHTML(m) + esc(m.text) +
@@ -9791,233 +9741,8 @@ setupChatTools("group");
 renderStickerGrids();
 
 
-/* ================= XP por grupo + enfeites + conquistas + fonte (28/12) =================
-   XP mora no documento do grupo: xpMembers { uid: {count,lastHash,
-   lastAt,recent[],equip:{color,frame,icon,title,effect}} }. Cada
-   grupo tem o seu — nada vaza pro outro. A contagem vai de carona
-   na MESMA escrita do lastMessage que já existia ao enviar (zero
-   escrita/leitura nova pra galera; o snapshot do grupo já chega).
-   Equipar é uma escrita só na própria chave. Nível = floor(count/20).
-   Conquistas: estatísticas no doc do usuário (achStats), escritas
-   com parcimônia (1x/dia pro streak, ao sair da call / a cada 5min
-   pro tempo de call). Fonte: preferência deste aparelho. */
-const XP_CATALOG = {
-  color: { label:"🎨 Cor do nome", items:[
-    {id:"roxo",level:1,name:"Roxo",value:"#a78bfa"},
-    {id:"azul",level:2,name:"Azul",value:"#60a5fa"},
-    {id:"verde",level:3,name:"Verde",value:"#34d399"},
-    {id:"rosa",level:5,name:"Rosa",value:"#f472b6"},
-    {id:"dourado",level:7,name:"Dourado",value:"#fbbf24"},
-    {id:"vermelho",level:9,name:"Vermelho fogo",value:"#fb7185"} ]},
-  frame: { label:"🖼️ Moldura do avatar", items:[
-    {id:"bronze",level:1,name:"Bronze"},
-    {id:"prata",level:2,name:"Prata"},
-    {id:"ouro",level:4,name:"Ouro"},
-    {id:"neon",level:6,name:"Neon roxo"},
-    {id:"fogo",level:8,name:"Fogo"},
-    {id:"diamante",level:12,name:"Diamante"} ]},
-  icon: { label:"✨ Ícone ao lado do nome", items:[
-    {id:"estrela",level:1,name:"⭐ Estrela",value:"⭐"},
-    {id:"fogo",level:3,name:"🔥 Fogo",value:"🔥"},
-    {id:"pantera",level:5,name:"🐆 Pantera",value:"🐆"},
-    {id:"coroa",level:8,name:"👑 Coroa",value:"👑"},
-    {id:"diamante",level:12,name:"💎 Diamante",value:"💎"} ]},
-  title: { label:"🏷️ Título", items:[
-    {id:"dacasa",level:2,name:"Da casa"},
-    {id:"resenha",level:4,name:"Resenha"},
-    {id:"lendadogrupo",level:6,name:"Lenda do grupo"},
-    {id:"mito",level:9,name:"Mito"},
-    {id:"panterasuprema",level:15,name:"Pantera Suprema"} ]},
-  effect: { label:"💫 Efeito no nome", items:[
-    {id:"glow",level:3,name:"Brilho"},
-    {id:"neon",level:6,name:"Neon sublinhado"},
-    {id:"rainbow",level:10,name:"Arco-íris"},
-    {id:"pulse",level:14,name:"Pulsar"} ]}
-};
-function xpLevel(count){ return Math.floor(Math.max(0, Number(count)||0) / 20); }
-function sanitizeXpMembers(obj){
-  const out = {};
-  if(!obj || typeof obj !== "object") return out;
-  Object.entries(obj).slice(0,100).forEach(([uidv,v])=>{
-    if(!v || typeof v !== "object") return;
-    const equip = {};
-    if(v.equip && typeof v.equip === "object"){
-      Object.keys(XP_CATALOG).forEach(cat=>{
-        const id = cleanStr(v.equip[cat], 32);
-        if(XP_CATALOG[cat].items.some(i=>i.id===id)) equip[cat] = id;
-      });
-    }
-    out[cleanStr(uidv,64)] = {
-      count: Math.max(0, Math.min(1000000, Math.floor(Number(v.count)||0))),
-      lastHash: cleanStr(v.lastHash, 32),
-      lastAt: Number(v.lastAt) || 0,
-      recent: Array.isArray(v.recent) ? v.recent.map(Number).filter(Boolean).slice(-20) : [],
-      equip
-    };
-  });
-  return out;
-}
-function xpEntry(g, uidv){
-  const e = g && g.xpMembers && uidv ? g.xpMembers[uidv] : null;
-  return e || { count:0, lastHash:"", lastAt:0, recent:[], equip:{} };
-}
-function xpEquipped(g, uidv, cat){
-  const e = xpEntry(g, uidv), lvl = xpLevel(e.count);
-  const item = XP_CATALOG[cat].items.find(i=>i.id === (e.equip||{})[cat]);
-  return (item && lvl >= item.level) ? item : null;
-}
-function xpFrameOf(g, uidv){ const f = xpEquipped(g, uidv, "frame"); return f ? f.id : ""; }
-function xpNameHTML(g, uidv, displayName){
-  const e = xpEntry(g, uidv), lvl = xpLevel(e.count);
-  const color = xpEquipped(g, uidv, "color");
-  const icon = xpEquipped(g, uidv, "icon");
-  const title = xpEquipped(g, uidv, "title");
-  const effect = xpEquipped(g, uidv, "effect");
-  const cls = effect ? ' class="xpeffect-' + effect.id + '"' : "";
-  const style = (color && !(effect && effect.id==="rainbow")) ? ' style="color:' + color.value + '"' : "";
-  return '<span' + cls + style + '>' + esc(displayName) + "</span>" +
-    (icon ? '<span class="xpicon">' + icon.value + "</span>" : "") +
-    (lvl > 0 ? '<span class="xpbadge">Nv ' + lvl + "</span>" : "") +
-    (title ? '<span class="xptitle">' + esc(title.name) + "</span>" : "");
-}
-function xpHash(str){
-  let h = 5381;
-  for(let i=0;i<str.length;i++) h = ((h<<5)+h+str.charCodeAt(i)) >>> 0;
-  return h.toString(36);
-}
-/* Detector de spam: não conta XP se for enquete/áudio/figurinha,
-   texto lixo (1 caractere, caractere repetido, só pontuação),
-   mesma mensagem repetida em 5min, flood (<3s da última válida)
-   ou 8+ válidas em 60s. Foto conta (hash da imagem). */
-function xpSpamCheck(entry, text, image, extra, now){
-  const no = reason=>({ valid:false, reason });
-  if(extra) return no("extra");
-  const norm = String(text||"").toLowerCase().replace(/\s+/g," ").trim();
-  let hash;
-  if(image) hash = "img" + xpHash(image.length + ":" + image.slice(0,200) + image.slice(-200));
-  else{
-    if([...norm].length < 2) return no("curta");
-    if(/^(.)\1{3,}$/u.test(norm) && /[\p{L}\p{N}\p{P}]/u.test(norm)) return no("repetida");
-    if(!/[\p{L}\p{N}]/u.test(norm) && [...norm].length < 4) return no("lixo");
-    hash = xpHash(norm);
-  }
-  if(entry.lastHash && entry.lastHash === hash && now - entry.lastAt < 5*60*1000) return no("igual");
-  if(entry.lastAt && now - entry.lastAt < 3000) return no("flood");
-  const recent = (entry.recent||[]).filter(t=> now - t < 60000);
-  if(recent.length >= 8) return no("flood60");
-  recent.push(now);
-  return { valid:true, hash, recent };
-}
-function renderGroupXp(g){
-  const card = $("#groupXpCard");
-  if(!card) return;
-  if(!g || !fbUser){ card.innerHTML = ""; return; }
-  const e = xpEntry(g, fbUser.uid), lvl = xpLevel(e.count), prog = e.count % 20;
-  const cats = Object.entries(XP_CATALOG).map(([cat, def])=>{
-    const items = def.items.map(item=>{
-      const locked = lvl < item.level;
-      const on = (e.equip||{})[cat] === item.id && !locked;
-      const sw = cat==="color" ? ' style="color:' + item.value + '"' : "";
-      return '<button type="button" class="xpitem' + (on?" on":"") + '" data-xpequip="' + cat + ":" + item.id + '"' +
-        (locked ? " disabled" : "") + '><span' + sw + '>' + esc(item.name) + "</span>" +
-        "<small>" + (locked ? "🔒 Nível " + item.level : on ? "equipado ✓" : "Nível " + item.level) + "</small></button>";
-    }).join("");
-    return '<div class="xpcat">' + def.label + '</div><div class="xpitems">' + items + "</div>";
-  }).join("");
-  card.innerHTML = '<div class="xpcard"><h3>⭐ Seu nível neste grupo: ' + lvl + "</h3>" +
-    '<div class="note">' + e.count + " mensagens válidas aqui · faltam " + (20-prog) + " pro nível " + (lvl+1) + "</div>" +
-    '<div class="xpbar"><i style="width:' + Math.round(prog/20*100) + '%"></i></div>' + cats + "</div>";
-  card.querySelectorAll("[data-xpequip]").forEach(b=> b.onclick = ()=>{
-    const [cat, id] = b.dataset.xpequip.split(":");
-    equipXpItem(g, cat, id);
-  });
-}
-async function equipXpItem(g, cat, id){
-  if(!fbUser || !FB) return;
-  const prev = xpEntry(g, fbUser.uid);
-  const item = XP_CATALOG[cat].items.find(i=>i.id===id);
-  if(!item || xpLevel(prev.count) < item.level) return;
-  const equip = Object.assign({}, prev.equip);
-  if(equip[cat] === id) delete equip[cat]; else equip[cat] = id;
-  const entry = Object.assign({}, prev, { equip });
-  try{
-    const patch = { updatedAt: Date.now() };
-    patch["xpMembers." + fbUser.uid] = entry;
-    await FB.updateDoc(FB.doc(fbDb, "groups", g.id), patch);
-    g.xpMembers = g.xpMembers || {}; g.xpMembers[fbUser.uid] = entry;
-    renderGroupXp(g); renderGroupMembers(g); renderGroupMessages();
-    toast(equip[cat] ? "Enfeite equipado neste grupo ✨" : "Enfeite tirado.");
-  }catch(e){
-    toast("Não consegui equipar: " + firestoreErrorMsg(e) + " (precisa das regras novas publicadas — Ajuda / configurar Firebase)", true);
-  }
-}
-/* ---- conquistas ---- */
-let myAchStats = { callSec:0, streak:0, lastDay:"" };
-function sanitizeAchStats(v){
-  v = (v && typeof v === "object") ? v : {};
-  return { callSec: Math.max(0, Math.floor(Number(v.callSec)||0)),
-           streak: Math.max(0, Math.floor(Number(v.streak)||0)),
-           lastDay: cleanStr(v.lastDay, 10) };
-}
-function achDayStr(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
-async function saveAchStats(){
-  if(!fbUser || !FB || !fbDb) return;
-  try{ await FB.setDoc(FB.doc(fbDb, "users", fbUser.uid), { achStats: myAchStats }, { merge:true }); }catch(e){}
-}
-function touchAchStreak(){
-  const today = achDayStr(new Date());
-  if(myAchStats.lastDay === today) return;
-  const y = new Date(); y.setDate(y.getDate()-1);
-  myAchStats.streak = myAchStats.lastDay === achDayStr(y) ? myAchStats.streak + 1 : 1;
-  myAchStats.lastDay = today;
-  saveAchStats();
-}
-let achCallSince = 0, achCallFlushedAt = 0;
-setInterval(()=>{
-  const now = Date.now();
-  if(typeof inCall !== "undefined" && inCall){
-    if(!achCallSince){ achCallSince = now; achCallFlushedAt = now; }
-    else if(now - achCallFlushedAt >= 5*60*1000){
-      myAchStats.callSec += Math.floor((now - achCallFlushedAt)/1000);
-      achCallFlushedAt = now; saveAchStats();
-    }
-  }else if(achCallSince){
-    myAchStats.callSec += Math.max(0, Math.floor((now - achCallFlushedAt)/1000));
-    achCallSince = 0; saveAchStats();
-  }
-}, 10000);
-function achievementsOf(){
-  const totalMsgs = fbUser ? myGroups.reduce((sum,g)=> sum + xpEntry(g, fbUser.uid).count, 0) : 0;
-  const bestLevel = fbUser ? myGroups.reduce((m,g)=> Math.max(m, xpLevel(xpEntry(g, fbUser.uid).count)), 0) : 0;
-  const callH = myAchStats.callSec / 3600;
-  const defs = [
-    ["💬","Primeiras palavras","20 mensagens válidas em grupos", totalMsgs, 20],
-    ["🗣️","Conversador","100 mensagens válidas em grupos", totalMsgs, 100],
-    ["🔥","Tagarela oficial","500 mensagens válidas em grupos", totalMsgs, 500],
-    ["🏆","Lenda das mensagens","1.000 mensagens válidas em grupos", totalMsgs, 1000],
-    ["⭐","Subiu de nível","Nível 1 em algum grupo", bestLevel, 1],
-    ["🌟","Veterano","Nível 5 em algum grupo", bestLevel, 5],
-    ["👑","Pantera de respeito","Nível 10 em algum grupo", bestLevel, 10],
-    ["📞","Oi, tá me ouvindo?","10 minutos de call", Math.floor(myAchStats.callSec/60), 10],
-    ["🎧","Morador da call","1 hora de call", Math.floor(callH*10)/10, 1],
-    ["🦉","Coruja da BNET","10 horas de call", Math.floor(callH*10)/10, 10],
-    ["📅","Cliente fiel","3 dias seguidos na BNET", myAchStats.streak, 3],
-    ["🗓️","Uma semana de BNET","7 dias seguidos na BNET", myAchStats.streak, 7],
-    ["🐆","Pantera raiz","30 dias seguidos na BNET", myAchStats.streak, 30]
-  ];
-  return defs.map(([icon,name,desc,val,target])=>({
-    icon, name, desc, val, target, done: val >= target
-  }));
-}
-function renderAchievements(){
-  const box = $("#achievementsList");
-  if(!box) return;
-  if(!fbUser){ box.innerHTML = '<p class="note" style="margin:0">Precisa de conta pra guardar conquistas.</p>'; return; }
-  box.innerHTML = '<div class="achgrid">' + achievementsOf().map(a=>
-    '<div class="ach' + (a.done?"":" locked") + '"><span class="ai">' + a.icon + '</span>' +
-    '<div class="an">' + esc(a.name) + '</div><div class="ad">' + esc(a.desc) + "</div>" +
-    '<div class="ad">' + (a.done ? "✅ conquistada" : a.val + " / " + a.target) + "</div></div>").join("") + "</div>";
-}
+/* ================= fonte do app (28/12) =================
+   Preferência deste aparelho (localStorage), aplica na hora. */
 /* ---- fonte do app (neste aparelho) ---- */
 const APP_FONTS = [
   ["padrao","Padrão",'"gg sans","Noto Sans","Helvetica Neue",Helvetica,Arial,sans-serif'],
@@ -10053,7 +9778,7 @@ function renderFontPick(){
   applyAppFont(appFontId, false);
 }
 applyAppFont(appFontId, false);
-window.__bnetXp = { XP_CATALOG, xpLevel, xpSpamCheck, sanitizeXpMembers, achievementsOf, applyAppFont, APP_FONTS };
+window.__bnetFont = { applyAppFont, APP_FONTS };
 
 /* ================= grupos (Firestore) ================= */
 const GROUP_EMOJIS = ["🎮","🔥","🚀","⚽","🎧","🍕","🦖","🤖","⭐","🌈","🏆","🎬","📚","🐾","💎","👑"];
@@ -10086,7 +9811,6 @@ function sanitizeGroup(id, d){
     customChannels: sanitizeCustomChannels(d.customChannels),
     customTopics: sanitizeCustomTopics(d.customTopics),
     channelTopics: sanitizeChannelTopics(d.channelTopics),
-    xpMembers: sanitizeXpMembers(d.xpMembers),
     createdAt: Number(d.createdAt) || 0,
     lastMessage: lm ? {
       id: cleanStr(lm.id, 64), text: cleanStr(lm.text, 200),
@@ -10912,7 +10636,6 @@ function renderGroupDetail(){
   if(!g){
     info.innerHTML = '<div class="empty"><span class="big">👥</span><h3>Grupo não encontrado</h3>Ele pode ter sido apagado, ou você não faz mais parte dele.<br><button class="btn small" type="button" id="groupGoneBack" style="margin-top:12px">Voltar pros meus grupos</button></div>';
     membersCard.innerHTML = "";
-    const xpCard0 = $("#groupXpCard"); if(xpCard0) xpCard0.innerHTML = "";
     const evCard = $("#groupEventsCard"); if(evCard) evCard.innerHTML = "";
     updateGroupChannelUI();
     const b = $("#groupGoneBack"); if(b) b.onclick = ()=> showView("grupos");
@@ -10956,7 +10679,6 @@ function renderGroupDetail(){
     "Sair do grupo “" + g.name + "”?",
     "Você para de ver as mensagens do grupo. Pra voltar, precisa do código de convite de novo.",
     "Sair do grupo", ()=> leaveGroup(g));
-  renderGroupXp(g);
   renderGroupMembers(g);
   renderGroupEvents(g);
 }
@@ -10982,8 +10704,8 @@ function renderGroupMembers(g){
       const p = groupMemberProfile(uidv);
       const st = statusOfUid(uidv);
       const self = fbUser && uidv===fbUser.uid;
-      return '<div class="friend'+(st==="offline"?" offline":"")+'">' + avatarHTML(p, "", st, xpFrameOf(g, uidv)) +
-        '<div class="info"><div class="nm">' + xpNameHTML(g, uidv, p.name) + teamBadgeHTML(p) + (self ? ' <span class="note">(você)</span>' : "") +
+      return '<div class="friend'+(st==="offline"?" offline":"")+'">' + avatarHTML(p, "", st) +
+        '<div class="info"><div class="nm">' + esc(p.name) + teamBadgeHTML(p) + (self ? ' <span class="note">(você)</span>' : "") +
         groupRoleBadge(g, uidv) + "</div>" +
         '<div class="st"><span class="stlabel-' + st + '">● ' + statusLabel(st) + '</span>' +
         (p.handle ? " · @" + esc(p.handle) : "") + "</div></div>" +
@@ -11068,35 +10790,13 @@ async function sendGroupMessage(text, extra, preview){
     await bnetWriteTimeout(FB.setDoc(ref, msg));
     notifyPushServer("group-message", { groupId:g.id }, preview||text||"📷 Foto");
     if(quote) clearReply("group");
-    const xpCheck = xpSpamCheck(xpEntry(g, fbUser.uid), text, image, extra, msg.time);
-    const lmPatch = {
-      lastMessage: { id:ref.id, text:(preview || text || "📷 Foto").slice(0,200), authorUid:fbUser.uid, authorName:me.name, time:msg.time },
-      updatedAt: msg.time
-    };
-    let xpEntryNew = null;
-    if(xpCheck.valid){
-      const prev = xpEntry(g, fbUser.uid);
-      xpEntryNew = Object.assign({}, prev, {
-        count: prev.count + 1, lastHash: xpCheck.hash, lastAt: msg.time,
-        recent: xpCheck.recent
-      });
-      lmPatch["xpMembers." + fbUser.uid] = xpEntryNew;
-    }
     try{
-      await FB.updateDoc(FB.doc(fbDb, "groups", g.id), lmPatch);
-      if(xpEntryNew){
-        const before = xpLevel(xpEntryNew.count - 1), after = xpLevel(xpEntryNew.count);
-        g.xpMembers = g.xpMembers || {}; g.xpMembers[fbUser.uid] = xpEntryNew;
-        if(after > before) toast("⭐ Subiu pro nível " + after + " em " + g.name + "! Enfeites novos nas configurações do grupo 🎉");
-        try{ renderGroupXp(g); }catch(e){}
-      }
+      await FB.updateDoc(FB.doc(fbDb, "groups", g.id), {
+        lastMessage: { id:ref.id, text:(preview || text || "📷 Foto").slice(0,200), authorUid:fbUser.uid, authorName:me.name, time:msg.time },
+        updatedAt: msg.time
+      });
     }catch(e){
-      console.warn("lastMessage/XP do grupo", e);
-      if(xpEntryNew){
-        /* regras antigas sem xpMembers: não perde o lastMessage */
-        try{ await FB.updateDoc(FB.doc(fbDb, "groups", g.id),
-          { lastMessage: lmPatch.lastMessage, updatedAt: msg.time }); }catch(e2){}
-      }
+      console.warn("lastMessage do grupo", e);
     }
     groupReads[g.id] = msg.time;
   }catch(e){
