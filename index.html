@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCABAAEADASIAAhEBAxEB/8QAGwABAQEAAwEBAAAAAAAAAAAABAUDAAECBgj/xAAyEAACAQMDAgMFBwUAAAAAAAABAgMABBESIUEFMRNhcQYyQlGRFCIjgYKiwVJyssLR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAQAC/8QAGhEBAQEBAQEBAAAAAAAAAAAAAAERMSFBUf/aAAwDAQACEQMRAD8A/KtJtFLR3JBA0xZJP9y0alWTYivF/qhx+9T/ABVEzQJgtkg429a3gkiW6UOuqI4yCeKLt2JIrrsaUolRLaaowysuz8gjjNAeMqd69pL4aFVyGz3ptpG9191VVpD2zsGHrV09DRROmAyoy9lPxennXI49Z0jbB3GeKe3TGkjlKhlmjP3lIo8MHhqZH+MELjj55pxYDSLMEx3RAziLP7lo9Ueh3gspp5WghuEMRVo5gSpBI+RBonVE6ucim9Ula6uWuWjt4RJ7scC6VXHAHf60cwnw0fBwxxVYGRO5pnTbe4uptNsjOyKzkLjIUDJO/bYZrOG1aSVYyQrscAE19Rd+0kln0qXp0Nl0y2kmjEU91aRMJZk5GSdK55KgZ+tMk+mT9eIOoCYQO8UilUaJ5G31jGpd/LFD69Gkd/8AgkGJkDrxsd6PZ3TvZ3RbIU6FQZ2Bz/zNHv5i04XJIVQozxTvjW+JtJtASlwF5jH+S0amdPIX7Qx4j/2FZjEZTph0QHJqpFZiYoeUA/VWFpZy310TbRPIFALaRnT51auLV4Xi0OVAwCAcimRqRH6vEYbuJlIUEDBxjB86x6lC3iI2Gwwzgjt5Ve63YPPBFcAExqQjSY93PJrJgl1YyRo340SA9/eHI+m/5U4bEezbxpIrZMBNW5PzPPoBSPaFI16tN4AKxHBTOe2Mc0aFUhXUXUk+ewFVL/TL0+CeNwrZYMFXHPp50Tg+Pm6RZnHjZGcpjH6hWFawHCzbfB/IrMZJgupYEJtJpIJcYJRiCy98GtF6zegBWlDEdiwBP1oKuoJ748q9GVdasE935nvTp1Wh6hclCLy7kMAYOIScBiOxx5V3bXXhGSQKFU6hnG7ZztjipJmBxgt55NevGAGlSCOxz2Ip1a1eXVsoi9dTZqhDMxto49m2Ow37/OoxYMe3bg8fnSrQguzE4AGAcVQyv//Z">
 <meta name="theme-color" content="#120e1d">
 <meta name="description" content="BNET — a rede dos amigos. Compartilhar é inevitável.">
-<meta name="bnet-version" content="2026-12-28.6">
+<meta name="bnet-version" content="2026-12-28.7">
 <title>BNET — Compartilhar é inevitável</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -2761,7 +2761,7 @@ let camOn = false, dummyVideoTrack = null;
 let remoteStreams = new Map(), remoteScreens = new Map(), activeScreenPid = "";
 let screenWatchPid = ""; /* tela remota que EU escolhi ver (opcional, igual cinema) */
 let speakerOn = true, audioOutId = "", audioOutLabel = "", lastFbUid = "";
-const BNET_VERSION = "2026-12-28.6";
+const BNET_VERSION = "2026-12-28.7";
 const BNET_UPDATED = "28/12/2026";
 /* Toque da ligação privada: MP3 do Miguel embutido abaixo
    (1,04s, loop até fechar os 30s da chamada ou atender/recusar).
@@ -5789,8 +5789,20 @@ const ICE = { iceCandidatePoolSize:4, bundlePolicy:"max-bundle", rtcpMuxPolicy:"
   { urls:"turn:openrelay.metered.ca:443?transport=tcp", username:"openrelayproject", credential:"openrelayproject" },
   { urls:"turns:openrelay.metered.ca:443?transport=tcp", username:"openrelayproject", credential:"openrelayproject" }
 ]};
+let brokerProbe = ""; /* "" | "ok" | "fail": o HTTPS do broker responde deste aparelho? */
 function prewarmPeerSignaling(){
-  try{ fetch("https://0.peerjs.com/", { mode:"no-cors", cache:"no-store" }).catch(()=>{}); }catch(e){}
+  try{
+    fetch("https://0.peerjs.com/peerjs/id?ts=" + Date.now(), { cache:"no-store" })
+      .then(r=>{ brokerProbe = r.ok ? "ok" : "fail"; })
+      .catch(()=>{ brokerProbe = "fail"; });
+  }catch(e){ brokerProbe = "fail"; }
+}
+function brokerNetworkHint(){
+  if(brokerProbe === "fail")
+    return " Deste aparelho nem o endereço do servidor de chamadas responde: rede, antivírus, VPN ou firewall pode estar bloqueando. Testa em outra rede (ex.: 4G do celular) pra confirmar.";
+  if(brokerProbe === "ok")
+    return " O servidor responde, mas a conexão ao vivo (WebSocket) foi recusada — antivírus/VPN/firewall pode estar barrando, ou o servidor limitou tentativas seguidas. Espera 1 minuto e tenta de novo; se persistir, testa em outra rede.";
+  return "";
 }
 const hostIdFor = code => "rede-dos-amigos-sala-" + code;
 let watchdog = null;
@@ -5811,7 +5823,7 @@ function newPeer(id, relayOnly){
   /* relayOnly: forca tudo pelo TURN (tentativa avancada quando o caminho
      direto/UDP do navegador esta quebrado por NAT, VPN ou firewall) */
   const cfg = relayOnly ? Object.assign({}, ICE, { iceTransportPolicy:"relay" }) : ICE;
-  const p = new Peer(id, { config: cfg, debug: 0, host:"0.peerjs.com", port:443, path:"/", secure:true });
+  const p = new Peer(id, { config: cfg, debug: 0 }); /* forma minima comprovada: defaults da lib = 0.peerjs.com:443 wss (secure forcado p/ cloud) */
   p.__bnetDead = false;
   p.on("call", onIncomingCall);
   p.on("error", err=>{
@@ -5860,7 +5872,7 @@ function newPeer(id, relayOnly){
         const att = groupRoomAttempts, gen = entryGeneration;
         setTimeout(()=>{ if(gen === entryGeneration && roomState === "wait" && roomKind === "grupo" && pendingGroupObj && groupRoomAttempts === att){
           if(groupJoining) tryJoinGroupRoom(); else becomeGroupHost();
-        }}, 2500);
+        }}, 4500 + Math.random()*2000); /* respiro maior: martelar o broker pode gerar limite por IP */
         return;
       }
       if(roomKind === "dm" && dmJoining && dmJoinAttempts < 8){
@@ -5878,8 +5890,9 @@ function newPeer(id, relayOnly){
       clearTimeout(watchdog);
       const m = err && err.type === "peer-unavailable"
         ? "Não achei essa sala. Confere o código e se seu amigo está com a sala aberta, depois tenta de novo."
-        : "A conexão com o servidor de chamadas falhou (" + (err && err.type || "erro") + "). Toca em tentar de novo em alguns segundos.";
-      setRoomState("err", m); toast(m, true); cleanupPeer();
+        : "A conexão com o servidor de chamadas falhou (" + (err && err.type || "erro") + ")." + brokerNetworkHint() + " Toca em tentar de novo em alguns segundos.";
+      if(roomKind === "grupo" && typeof groupEntryFailed === "function"){ pendingGroupObj = null; groupEntryFailed(m); }
+      else { setRoomState("err", m); toast(m, true); cleanupPeer(); }
     }else if(roomState === "on" && err && (err.type==="network" || err.type==="server-error" || err.type==="socket-error")){
       toast("A conexão caiu um instante — tentando reconectar sozinho…", true);
       try{ p.reconnect(); }catch(e){}
@@ -11406,6 +11419,7 @@ function enterGroupRoom(g, action, chan){
         toast("🎙️ O microfone está bloqueado neste navegador: clica no cadeado 🔒 na barra de endereço, libera o microfone pra este site e recarrega a página. Sem isso você entra no canal mas ninguém te ouve.", true);
     }).catch(()=>{});
   }
+  brokerProbe = ""; prewarmPeerSignaling();
   groupHostSeen = false; groupTokenRetried = false; groupForceFreshToken = false;
   groupTokenCandidates = []; groupTokenIdx = 0; groupTokenDenied = false;
   lastEntry = { kind:"group", gid:g.id, g, action, chan };
